@@ -53,6 +53,10 @@ class QRAlarmManager(
         )
     }
 
+    override fun stopRinging() {
+        AlarmService.stopRinging(context = context)
+    }
+
     override fun scheduleUpcomingAlarmNotification(
         alarmId: Long,
         upcomingAlarmNotificationTimeInMillis: Long
