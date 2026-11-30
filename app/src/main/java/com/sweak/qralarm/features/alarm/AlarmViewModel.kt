@@ -107,20 +107,22 @@ class AlarmViewModel @AssistedInject constructor(
                     return
                 }
 
-                _state.update { currentState ->
-                    if (currentState.permissionsDialogState.isVisible) {
-                        if (currentState.permissionsDialogState.cameraPermissionState == true) {
-                            viewModelScope.launch {
-                                backendEventsChannel.send(
-                                    AlarmScreenBackendEvent.RequestCodeScanToStopAlarm
-                                )
-                            }
+                if (state.value.permissionsDialogState.isVisible) {
+                    if (state.value.permissionsDialogState.cameraPermissionState == true) {
+                        viewModelScope.launch {
+                            backendEventsChannel.send(
+                                AlarmScreenBackendEvent.RequestCodeScanToStopAlarm
+                            )
+                        }
 
-                            return@update currentState.copy(
+                        _state.update { currentState ->
+                            currentState.copy(
                                 permissionsDialogState = PermissionsDialogState(isVisible = false)
                             )
-                        } else {
-                            return@update currentState.copy(
+                        }
+                    } else {
+                        _state.update { currentState ->
+                            currentState.copy(
                                 permissionsDialogState = currentState.permissionsDialogState.copy(
                                     cameraPermissionState =
                                         currentState.permissionsDialogState.cameraPermissionState?.let {
@@ -130,42 +132,43 @@ class AlarmViewModel @AssistedInject constructor(
                             )
                         }
                     }
+                    return
+                }
 
-                    if (!event.cameraPermissionStatus) {
-                        if (alarm.temporaryMuteDurationInSeconds > 0) {
-                            viewModelScope.launch {
-                                backendEventsChannel.send(
-                                    AlarmScreenBackendEvent.TryTemporarilyMuteAlarm(
-                                        muteDurationInSeconds = alarm.temporaryMuteDurationInSeconds
-                                    )
-                                )
-                            }
-                        }
-
-                        return@update currentState.copy(
-                            permissionsDialogState =
-                                PermissionsDialogState(
-                                    isVisible = true,
-                                    cameraPermissionState = false
-                                )
-                        )
-                    }
-
-                    viewModelScope.launch {
-                        if (alarm.temporaryMuteDurationInSeconds > 0) {
+                if (!event.cameraPermissionStatus) {
+                    if (alarm.temporaryMuteDurationInSeconds > 0) {
+                        viewModelScope.launch {
                             backendEventsChannel.send(
                                 AlarmScreenBackendEvent.TryTemporarilyMuteAlarm(
                                     muteDurationInSeconds = alarm.temporaryMuteDurationInSeconds
                                 )
                             )
                         }
+                    }
 
+                    _state.update { currentState ->
+                        currentState.copy(
+                            permissionsDialogState = PermissionsDialogState(
+                                isVisible = true,
+                                cameraPermissionState = false
+                            )
+                        )
+                    }
+                    return
+                }
+
+                viewModelScope.launch {
+                    if (alarm.temporaryMuteDurationInSeconds > 0) {
                         backendEventsChannel.send(
-                            AlarmScreenBackendEvent.RequestCodeScanToStopAlarm
+                            AlarmScreenBackendEvent.TryTemporarilyMuteAlarm(
+                                muteDurationInSeconds = alarm.temporaryMuteDurationInSeconds
+                            )
                         )
                     }
 
-                    return@update currentState
+                    backendEventsChannel.send(
+                        AlarmScreenBackendEvent.RequestCodeScanToStopAlarm
+                    )
                 }
             }
 

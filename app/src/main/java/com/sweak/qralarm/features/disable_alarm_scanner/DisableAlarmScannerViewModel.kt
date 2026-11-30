@@ -138,9 +138,10 @@ class DisableAlarmScannerViewModel @AssistedInject constructor(
 
             is DisableAlarmScannerScreenUserEvent.ToggleFlash -> {
                 camera?.let {
+                    val flashEnabled = !state.value.isFlashEnabled
+                    it.cameraControl.enableTorch(flashEnabled)
+
                     _state.update { currentState ->
-                        val flashEnabled = !currentState.isFlashEnabled
-                        it.cameraControl.enableTorch(flashEnabled)
                         currentState.copy(isFlashEnabled = flashEnabled)
                     }
                 }

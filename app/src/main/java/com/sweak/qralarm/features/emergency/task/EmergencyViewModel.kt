@@ -49,22 +49,23 @@ class EmergencyViewModel @AssistedInject constructor(
 
     init {
         viewModelScope.launch {
+            val requiredMatches = userDataRepository.emergencyRequiredMatches.first()
+            val valueRange = userDataRepository.emergencySliderRange.first()
+            val targetValue = Random.nextInt(range = valueRange)
+            var currentValue = Random.nextInt(range = valueRange)
+
+            while (currentValue == targetValue) {
+                // Ensure current value is not equal to target value
+                currentValue = Random.nextInt(range = valueRange)
+            }
+
             _state.update { currentState ->
-                val valueRange = userDataRepository.emergencySliderRange.first()
-                val targetValue = Random.nextInt(range = valueRange)
-                var currentValue = Random.nextInt(range = valueRange)
-
-                while (currentValue == targetValue) {
-                    // Ensure current value is not equal to target value
-                    currentValue = Random.nextInt(range = valueRange)
-                }
-
                 currentState.copy(
                     emergencyTaskConfig = currentState.emergencyTaskConfig.copy(
                         valueRange = valueRange,
                         targetValue = targetValue,
                         currentValue = currentValue,
-                        remainingMatches = userDataRepository.emergencyRequiredMatches.first(),
+                        remainingMatches = requiredMatches,
                         isCompleted = false
                     )
                 )

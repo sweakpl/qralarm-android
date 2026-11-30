@@ -49,11 +49,14 @@ class MainViewModel @Inject constructor(
             migrateCustomRingtonesToDeviceProtectedStorage()
             migrateToNewEmergencyRequiredMatches()
 
+            val isIntroductionFinished = userDataRepository.isIntroductionFinished.first()
+            val isWhatsNewDialogVisible = shouldShowWhatsNew()
+
             _state.update { currentState ->
                 currentState.copy(
                     shouldShowSplashScreen = false,
-                    isIntroductionFinished = userDataRepository.isIntroductionFinished.first(),
-                    isWhatsNewDialogVisible = shouldShowWhatsNew()
+                    isIntroductionFinished = isIntroductionFinished,
+                    isWhatsNewDialogVisible = isWhatsNewDialogVisible
                 )
             }
         }

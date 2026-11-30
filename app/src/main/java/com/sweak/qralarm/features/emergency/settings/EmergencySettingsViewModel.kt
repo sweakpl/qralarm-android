@@ -24,15 +24,19 @@ class EmergencySettingsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            val sliderRange = userDataRepository.emergencySliderRange.first()
+            val requiredMatches = userDataRepository.emergencyRequiredMatches.first()
+            val isDisableRepeatingAlarmsEnabled =
+                userDataRepository.isEmergencyDisableRepeatingAlarmsEnabled.first()
+
             _state.update { currentState ->
                 currentState.copy(
                     availableSliderRanges = EMERGENCY_AVAILABLE_SLIDER_RANGES,
-                    selectedSliderRangeIndex = EMERGENCY_AVAILABLE_SLIDER_RANGES.indexOf(
-                        userDataRepository.emergencySliderRange.first()
-                    ),
+                    selectedSliderRangeIndex =
+                        EMERGENCY_AVAILABLE_SLIDER_RANGES.indexOf(sliderRange),
                     availableRequiredMatches = EMERGENCY_AVAILABLE_REQUIRED_MATCHES,
                     selectedRequiredMatchesIndex = EMERGENCY_AVAILABLE_REQUIRED_MATCHES.indexOf(
-                        userDataRepository.emergencyRequiredMatches.first()
+                        requiredMatches
                     ).let {
                         if (it == -1) {
                             EMERGENCY_AVAILABLE_REQUIRED_MATCHES.indexOf(
@@ -40,8 +44,7 @@ class EmergencySettingsViewModel @Inject constructor(
                             )
                         } else it
                     },
-                    isDisableRepeatingAlarmsEnabled =
-                        userDataRepository.isEmergencyDisableRepeatingAlarmsEnabled.first()
+                    isDisableRepeatingAlarmsEnabled = isDisableRepeatingAlarmsEnabled
                 )
             }
         }
