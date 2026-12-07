@@ -84,6 +84,7 @@ class DisableAlarmScannerViewModel @AssistedInject constructor(
     fun onEvent(event: DisableAlarmScannerScreenUserEvent) {
         when (event) {
             is DisableAlarmScannerScreenUserEvent.InitializeCamera -> viewModelScope.launch {
+                val cameraPreviewUseCase = getCameraPreviewUseCase()
                 val imageAnalysisUseCase = getImageAnalysisUseCase()
                 val cameraExecutor = Executors.newSingleThreadExecutor()
 
@@ -101,7 +102,7 @@ class DisableAlarmScannerViewModel @AssistedInject constructor(
                     camera = processCameraProvider.bindToLifecycle(
                         event.lifecycleOwner,
                         DEFAULT_BACK_CAMERA,
-                        getCameraPreviewUseCase(),
+                        cameraPreviewUseCase,
                         imageAnalysisUseCase
                     ).apply {
                         configureAutoFocus(event.windowInfo)
@@ -116,6 +117,7 @@ class DisableAlarmScannerViewModel @AssistedInject constructor(
                     }
 
                     cleanUpCameraResources(
+                        cameraPreviewUseCase,
                         imageAnalysisUseCase,
                         processCameraProvider,
                         cameraExecutor
@@ -129,6 +131,7 @@ class DisableAlarmScannerViewModel @AssistedInject constructor(
                     awaitCancellation()
                 } finally {
                     cleanUpCameraResources(
+                        cameraPreviewUseCase,
                         imageAnalysisUseCase,
                         processCameraProvider,
                         cameraExecutor
@@ -153,13 +156,18 @@ class DisableAlarmScannerViewModel @AssistedInject constructor(
     }
 
     private fun cleanUpCameraResources(
+        cameraPreviewUseCase: Preview,
         imageAnalysisUseCase: ImageAnalysis,
-        processCameraProvider: ProcessCameraProvider,
+        processCameraProvider: ProcessCameraProvider?,
         cameraExecutor: ExecutorService?
     ) {
-        turnOffFlash()
+        // A newer scanner may have taken the camera over by now (its unbindAll() on start
+        // removed our use cases), so release only what is still ours to not stop its camera.
+        if (processCameraProvider?.isBound(imageAnalysisUseCase) == true) {
+            turnOffFlash()
+        }
         imageAnalysisUseCase.clearAnalyzer()
-        processCameraProvider.unbindAll()
+        processCameraProvider?.unbind(cameraPreviewUseCase, imageAnalysisUseCase)
         camera = null
         cameraExecutor?.let { if (!it.isShutdown) it.shutdownNow() }
     }
