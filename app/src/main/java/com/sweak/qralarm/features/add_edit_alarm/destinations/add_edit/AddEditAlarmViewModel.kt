@@ -10,6 +10,7 @@ import com.sweak.qralarm.core.domain.alarm.DeleteAlarm
 import com.sweak.qralarm.core.domain.alarm.SetAlarm
 import com.sweak.qralarm.core.domain.user.UserDataRepository
 import com.sweak.qralarm.core.domain.user.model.OptimizationGuideState
+import com.sweak.qralarm.core.ui.AlarmSaveMarker
 import com.sweak.qralarm.core.ui.getDaysHoursAndMinutesUntilAlarm
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper.AlarmRepeatingMode.ONLY_ONCE
 import com.sweak.qralarm.core.ui.model.Code
@@ -50,6 +51,7 @@ class AddEditAlarmViewModel @AssistedInject constructor(
     private val codesRepository: CodesRepository,
     private val qrAlarmManager: QRAlarmManager,
     private val addOrEditAlarm: AddOrEditAlarm,
+    private val alarmSaveMarker: AlarmSaveMarker,
     private val deleteAlarm: DeleteAlarm,
     private val setAlarm: SetAlarm,
     private val alarmScheduleCalculator: AlarmScheduleCalculator,
@@ -568,6 +570,8 @@ class AddEditAlarmViewModel @AssistedInject constructor(
                 state = OptimizationGuideState.SHOULD_BE_SEEN
             )
         }
+
+        alarmSaveMarker.markSaveStarted(idOfAlarmToEdit = idOfAlarm)
 
         val addOrEditAlarmResult = addOrEditAlarm(
             alarm = alarmToSave,

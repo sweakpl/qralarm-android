@@ -4,11 +4,18 @@ import assertk.assertThat
 import assertk.assertions.containsExactly
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
+import assertk.assertions.isNull
 import assertk.assertions.isTrue
+import com.sweak.qralarm.core.domain.alarm.AddOrEditAlarm
 import com.sweak.qralarm.core.domain.alarm.Alarm.Ringtone
+import com.sweak.qralarm.core.domain.alarm.AlarmScheduler
 import com.sweak.qralarm.core.domain.alarm.CodesRepository
+import com.sweak.qralarm.core.domain.alarm.SetAlarm
 import com.sweak.qralarm.core.domain.fixture.fixedClock
 import com.sweak.qralarm.core.domain.user.UserDataRepository
+import com.sweak.qralarm.core.domain.user.model.OptimizationGuideState
+import com.sweak.qralarm.core.ui.AlarmSaveMarker
+import com.sweak.qralarm.core.ui.permissions.RequiredPermissionsGate
 import com.sweak.qralarm.core.ui.sound.AlarmRingtonePlayer
 import com.sweak.qralarm.features.add_edit_alarm.fake.FakeAlarmDraftHandle
 import com.sweak.qralarm.features.add_edit_alarm.model.AlarmDraft
@@ -16,6 +23,7 @@ import com.sweak.qralarm.features.add_edit_alarm.util.AlarmDraftMapper
 import com.sweak.qralarm.features.add_edit_alarm.util.AlarmScheduleCalculator
 import com.sweak.qralarm.features.add_edit_alarm.util.RingtonePreviewController
 import com.sweak.qralarm.fixture.MainDispatcherRule
+import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
@@ -48,9 +56,17 @@ class AddEditAlarmViewModelTest {
     }
     private val userDataRepository = mockk<UserDataRepository>(relaxed = true) {
         every { temporaryScannedCode } returns MutableStateFlow(null)
+        every { optimizationGuideState } returns flowOf(OptimizationGuideState.HAS_BEEN_SEEN)
     }
     private val codesRepository = mockk<CodesRepository> {
         every { getDefaultAlarmCodeFlow() } returns flowOf(null)
+    }
+    private val alarmSaveMarker = AlarmSaveMarker()
+    private val addOrEditAlarm = mockk<AddOrEditAlarm>()
+    private val setAlarm = mockk<SetAlarm>()
+    private val alarmScheduler = mockk<AlarmScheduler> {
+        every { canScheduleExactAlarms() } returns true
+        every { canUseFullScreenIntent() } returns true
     }
 
     private fun viewModel(
@@ -67,12 +83,13 @@ class AddEditAlarmViewModelTest {
             userDataRepository = userDataRepository,
             codesRepository = codesRepository,
             qrAlarmManager = mockk(relaxed = true),
-            addOrEditAlarm = mockk(),
+            addOrEditAlarm = addOrEditAlarm,
+            alarmSaveMarker = alarmSaveMarker,
             deleteAlarm = mockk(),
-            setAlarm = mockk(),
+            setAlarm = setAlarm,
             alarmScheduleCalculator = alarmScheduleCalculator,
             alarmDraftMapper = AlarmDraftMapper(alarmScheduleCalculator, clock),
-            requiredPermissionsGate = mockk()
+            requiredPermissionsGate = RequiredPermissionsGate(alarmScheduler = alarmScheduler)
         )
     }
 
@@ -145,6 +162,58 @@ class AddEditAlarmViewModelTest {
             assertThat(backendEvents).containsExactly(
                 AddEditAlarmScreenBackendEvent.AlarmChangesDiscarded
             )
+        }
+
+    @Test
+    fun `given a new alarm, when it is saved, then it is marked as saved before it is written`() =
+        runTest {
+            // Given
+            var markerAtWrite: AlarmSaveMarker.SavedAlarm? = null
+            coEvery {
+                addOrEditAlarm(alarm = any(), temporaryCustomRingtoneContentUriString = any())
+            } answers {
+                markerAtWrite = alarmSaveMarker.consume()
+                AddOrEditAlarm.Result.Success(alarmId = 7)
+            }
+            coEvery { setAlarm(alarmId = 7, isReschedulingMissedAlarm = false) } returns
+                    SetAlarm.Result.Success(alarmTimInMillis = 0)
+            val viewModel = viewModel(
+                idOfAlarmToEdit = 0,
+                alarmDraftHandle = FakeAlarmDraftHandle(
+                    AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0)
+                )
+            )
+            val backendEvents = collectBackendEvents(viewModel)
+
+            // When
+            viewModel.onEvent(
+                AddEditAlarmScreenUserEvent.TrySaveAlarm(
+                    cameraPermissionStatus = true,
+                    notificationsPermissionStatus = true
+                )
+            )
+
+            // Then
+            assertThat(markerAtWrite).isEqualTo(AlarmSaveMarker.SavedAlarm.New)
+            assertThat(backendEvents).containsExactly(AddEditAlarmScreenBackendEvent.AlarmSaved)
+        }
+
+    @Test
+    fun `given an existing alarm with unsaved changes, when its changes are discarded, then nothing is marked as saved`() =
+        runTest {
+            // Given
+            val alarmDraftHandle = FakeAlarmDraftHandle(
+                AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0)
+            )
+            alarmDraftHandle.hasUnsavedChanges = true
+            val viewModel = viewModel(idOfAlarmToEdit = 5, alarmDraftHandle = alarmDraftHandle)
+            viewModel.onEvent(AddEditAlarmScreenUserEvent.OnCancelClicked)
+
+            // When
+            viewModel.onEvent(AddEditAlarmScreenUserEvent.ConfirmDiscardAlarmChanges)
+
+            // Then
+            assertThat(alarmSaveMarker.consume()).isNull()
         }
 
     @Test

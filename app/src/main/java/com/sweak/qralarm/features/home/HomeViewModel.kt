@@ -13,6 +13,7 @@ import com.sweak.qralarm.core.domain.alarm.RescheduleAlarms
 import com.sweak.qralarm.core.domain.alarm.SetAlarm
 import com.sweak.qralarm.core.domain.user.UserDataRepository
 import com.sweak.qralarm.core.domain.user.model.OptimizationGuideState
+import com.sweak.qralarm.core.ui.AlarmSaveMarker
 import com.sweak.qralarm.core.ui.getDaysHoursAndMinutesUntilAlarm
 import com.sweak.qralarm.core.ui.model.PermissionsDialogState
 import com.sweak.qralarm.core.ui.permissions.RequiredPermissionsGate
@@ -41,6 +42,7 @@ class HomeViewModel @Inject constructor(
     private val canManipulateAlarm: CanManipulateAlarm,
     private val deleteAlarm: DeleteAlarm,
     private val copyAlarm: CopyAlarm,
+    private val alarmSaveMarker: AlarmSaveMarker,
     private val requiredPermissionsGate: RequiredPermissionsGate,
     private val alarmWrapperMapper: AlarmWrapperMapper,
     private val clock: Clock
@@ -54,17 +56,16 @@ class HomeViewModel @Inject constructor(
 
     private var isTogglingAlarm = false
     private var alarmIdAwaitingPermissions: Long? = null
-    private var justEditedAlarm: JustEditedAlarm? = null
 
     init {
         viewModelScope.launch {
             alarmsRepository.getAllAlarms().collect { allAlarms ->
-                val newlyEnabledAlarm = justEditedAlarm?.let { justEditedAlarm ->
+                val newlyEnabledAlarm = alarmSaveMarker.consume()?.let { savedAlarm ->
                     // Delay added for the alarms list animation to be visible as the Flow update
                     // Comes while the HomeScreen is still hidden behind AddEditAlarmScreen:
                     delay(500.milliseconds)
 
-                    findNewlyEnabledAlarm(allAlarms, justEditedAlarm)
+                    findNewlyEnabledAlarm(allAlarms, savedAlarm)
                 }
 
                 val (activeAlarms, nonActiveAlarms) = allAlarms.partition { it.isAlarmEnabled }
@@ -81,8 +82,6 @@ class HomeViewModel @Inject constructor(
                             newUpcomingAlarmMessage ?: currentState.upcomingAlarmMessage
                     )
                 }
-
-                justEditedAlarm = null
             }
         }
 
@@ -116,19 +115,19 @@ class HomeViewModel @Inject constructor(
 
     private fun findNewlyEnabledAlarm(
         allAlarms: List<Alarm>,
-        justEditedAlarm: JustEditedAlarm
+        savedAlarm: AlarmSaveMarker.SavedAlarm
     ): Alarm? {
-        return when (justEditedAlarm) {
-            is JustEditedAlarm.New -> {
+        return when (savedAlarm) {
+            is AlarmSaveMarker.SavedAlarm.New -> {
                 val previousAlarmIds =
                     (state.value.activeAlarmWrappers + state.value.nonActiveAlarmWrappers)
                         .map { it.alarmId }
 
-                allAlarms.find { it.alarmId !in previousAlarmIds }
+                allAlarms.find { it.alarmId !in previousAlarmIds && it.isAlarmEnabled }
             }
 
-            is JustEditedAlarm.Existing -> {
-                allAlarms.find { it.alarmId == justEditedAlarm.alarmId && it.isAlarmEnabled }
+            is AlarmSaveMarker.SavedAlarm.Existing -> {
+                allAlarms.find { it.alarmId == savedAlarm.alarmId && it.isAlarmEnabled }
             }
         }
     }
@@ -147,13 +146,11 @@ class HomeViewModel @Inject constructor(
     fun onEvent(event: HomeScreenUserEvent) {
         when (event) {
             is HomeScreenUserEvent.AddNewAlarm -> viewModelScope.launch {
-                justEditedAlarm = JustEditedAlarm.New
                 backendEventsChannel.send(HomeScreenBackendEvent.RedirectToAddEditAlarm())
             }
 
             is HomeScreenUserEvent.EditAlarmClicked -> viewModelScope.launch {
                 if (canManipulateAlarm(alarmId = event.alarmId)) {
-                    justEditedAlarm = JustEditedAlarm.Existing(event.alarmId)
                     backendEventsChannel.send(
                         HomeScreenBackendEvent.RedirectToAddEditAlarm(alarmId = event.alarmId)
                     )
@@ -378,10 +375,5 @@ class HomeViewModel @Inject constructor(
         }.invokeOnCompletion {
             isTogglingAlarm = false
         }
-    }
-
-    private sealed interface JustEditedAlarm {
-        data object New : JustEditedAlarm
-        data class Existing(val alarmId: Long) : JustEditedAlarm
     }
 }

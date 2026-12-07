@@ -22,6 +22,7 @@ import com.sweak.qralarm.core.domain.fixture.epochMillisAt
 import com.sweak.qralarm.core.domain.fixture.fixedClock
 import com.sweak.qralarm.core.domain.user.UserDataRepository
 import com.sweak.qralarm.core.domain.user.model.OptimizationGuideState
+import com.sweak.qralarm.core.ui.AlarmSaveMarker
 import com.sweak.qralarm.core.ui.model.PermissionsDialogState
 import com.sweak.qralarm.core.ui.permissions.RequiredPermissionsGate
 import com.sweak.qralarm.features.home.util.AlarmWrapperMapper
@@ -66,6 +67,7 @@ class HomeViewModelTest {
         every { canUseFullScreenIntent() } returns true
     }
     private val setAlarm = mockk<SetAlarm>()
+    private val alarmSaveMarker = AlarmSaveMarker()
     private val canManipulateAlarm = mockk<CanManipulateAlarm> {
         coEvery { this@mockk(alarmId = any()) } returns true
     }
@@ -80,6 +82,7 @@ class HomeViewModelTest {
         canManipulateAlarm = canManipulateAlarm,
         deleteAlarm = mockk<DeleteAlarm>(),
         copyAlarm = mockk<CopyAlarm>(),
+        alarmSaveMarker = alarmSaveMarker,
         requiredPermissionsGate = RequiredPermissionsGate(alarmScheduler = alarmScheduler),
         alarmWrapperMapper = AlarmWrapperMapper(
             canManipulateAlarm = canManipulateAlarm,
@@ -126,7 +129,7 @@ class HomeViewModelTest {
         }
 
     @Test
-    fun `given a new alarm was being added, when it appears, then its upcoming message shows after the delay`() =
+    fun `given a new alarm is being saved, when it appears, then its upcoming message shows after the delay`() =
         runTest(testDispatcher) {
             // Given
             val existingAlarm = alarm(isAlarmEnabled = true).copy(alarmId = 1)
@@ -136,8 +139,7 @@ class HomeViewModelTest {
             ).copy(alarmId = 2)
             alarms.value = listOf(existingAlarm)
             val viewModel = viewModel()
-            collectBackendEvents(viewModel)
-            viewModel.onEvent(HomeScreenUserEvent.AddNewAlarm)
+            alarmSaveMarker.markSaveStarted(idOfAlarmToEdit = 0)
 
             // When
             alarms.value = listOf(existingAlarm, newAlarm)
@@ -156,15 +158,14 @@ class HomeViewModelTest {
         }
 
     @Test
-    fun `given an alarm was being edited, when the alarms change, then its upcoming message shows`() =
+    fun `given an edited alarm is being saved, when the alarms change, then its upcoming message shows`() =
         runTest(testDispatcher) {
             // Given
             val editedAlarm = alarm(isAlarmEnabled = false).copy(alarmId = 1)
             val otherAlarm = alarm(isAlarmEnabled = true).copy(alarmId = 2)
             alarms.value = listOf(otherAlarm, editedAlarm)
             val viewModel = viewModel()
-            collectBackendEvents(viewModel)
-            viewModel.onEvent(HomeScreenUserEvent.EditAlarmClicked(alarmId = 1))
+            alarmSaveMarker.markSaveStarted(idOfAlarmToEdit = 1)
 
             // When
             alarms.value = listOf(otherAlarm, editedAlarm.copy(isAlarmEnabled = true))
@@ -186,6 +187,47 @@ class HomeViewModelTest {
             // Then
             assertThat(viewModel.state.value.activeAlarmWrappers)
                 .extracting { it.alarmId }.containsExactly(1L)
+            assertThat(viewModel.state.value.upcomingAlarmMessage).isNull()
+        }
+
+    @Test
+    fun `given adding an alarm was left without saving, when an alarm is copied, then no upcoming message shows`() =
+        runTest(testDispatcher) {
+            // Given
+            val sourceAlarm = alarm(isAlarmEnabled = true).copy(alarmId = 1)
+            alarms.value = listOf(sourceAlarm)
+            val viewModel = viewModel()
+            collectBackendEvents(viewModel)
+            viewModel.onEvent(HomeScreenUserEvent.AddNewAlarm)
+
+            // When
+            alarms.value = listOf(sourceAlarm, sourceAlarm.copy(alarmId = 2, isAlarmEnabled = false))
+            advanceTimeBy(501.milliseconds)
+
+            // Then
+            assertThat(viewModel.state.value.nonActiveAlarmWrappers)
+                .extracting { it.alarmId }.containsExactly(2L)
+            assertThat(viewModel.state.value.upcomingAlarmMessage).isNull()
+        }
+
+    @Test
+    fun `given editing an alarm was left without saving, when another alarm is disabled, then no upcoming message shows`() =
+        runTest(testDispatcher) {
+            // Given
+            val notEditedAlarm = alarm(isAlarmEnabled = true).copy(alarmId = 1)
+            val otherAlarm = alarm(isAlarmEnabled = true).copy(alarmId = 2)
+            alarms.value = listOf(notEditedAlarm, otherAlarm)
+            val viewModel = viewModel()
+            collectBackendEvents(viewModel)
+            viewModel.onEvent(HomeScreenUserEvent.EditAlarmClicked(alarmId = 1))
+
+            // When
+            alarms.value = listOf(notEditedAlarm, otherAlarm.copy(isAlarmEnabled = false))
+            advanceTimeBy(501.milliseconds)
+
+            // Then
+            assertThat(viewModel.state.value.nonActiveAlarmWrappers)
+                .extracting { it.alarmId }.containsExactly(2L)
             assertThat(viewModel.state.value.upcomingAlarmMessage).isNull()
         }
 
