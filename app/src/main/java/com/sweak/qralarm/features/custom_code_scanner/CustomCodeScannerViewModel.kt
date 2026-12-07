@@ -7,6 +7,7 @@ import androidx.camera.core.CameraInfoUnavailableException
 import androidx.camera.core.CameraSelector.DEFAULT_BACK_CAMERA
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.InitializationException
 import androidx.camera.core.Preview
 import androidx.camera.core.SurfaceOrientedMeteringPointFactory
 import androidx.camera.core.resolutionselector.ResolutionSelector
@@ -71,11 +72,15 @@ class CustomCodeScannerViewModel @AssistedInject constructor(
                 } catch (_: IllegalStateException) { /* no-op */
                 }
 
-                val processCameraProvider =
-                    ProcessCameraProvider.awaitInstance(event.appContext).also { it.unbindAll() }
+                var processCameraProvider: ProcessCameraProvider? = null
 
                 try {
-                    camera = processCameraProvider.bindToLifecycle(
+                    // Fails with InitializationException when CameraX finds no usable camera
+                    val provider = ProcessCameraProvider.awaitInstance(event.appContext)
+                        .also { it.unbindAll() }
+                    processCameraProvider = provider
+
+                    camera = provider.bindToLifecycle(
                         event.lifecycleOwner,
                         DEFAULT_BACK_CAMERA,
                         cameraPreviewUseCase,
@@ -87,7 +92,8 @@ class CustomCodeScannerViewModel @AssistedInject constructor(
                     if (exception !is IllegalStateException &&
                         exception !is IllegalArgumentException &&
                         exception !is UnsupportedOperationException &&
-                        exception !is CameraInfoUnavailableException
+                        exception !is CameraInfoUnavailableException &&
+                        exception !is InitializationException
                     ) {
                         throw exception
                     }
