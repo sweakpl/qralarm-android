@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.sweak.qralarm.R
+import com.sweak.qralarm.core.domain.alarm.Alarm.Ringtone
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper.AlarmRepeatingMode
 import com.sweak.qralarm.core.ui.shortName
@@ -63,6 +64,63 @@ fun getAlarmRepeatingScheduleString(
             } else {
                 days.joinToString { it.shortName() }
             }
+        }
+    }
+}
+
+@Composable
+fun getAlarmRingtoneString(ringtone: Ringtone): String {
+    return when (ringtone) {
+        Ringtone.GENTLE_GUITAR -> stringResource(R.string.gentle_guitar)
+        Ringtone.KALIMBA -> stringResource(R.string.kalimba)
+        Ringtone.CLASSIC_ALARM -> stringResource(R.string.classic_alarm)
+        Ringtone.ALARM_CLOCK -> stringResource(R.string.alarm_clock)
+        Ringtone.ROOSTER -> stringResource(R.string.rooster)
+        Ringtone.AIR_HORN -> stringResource(R.string.air_horn)
+        Ringtone.SYSTEM_DEFAULT -> stringResource(R.string.system_default_ringtone)
+        Ringtone.CUSTOM_SOUND -> stringResource(R.string.custom_sound)
+    }
+}
+
+@Composable
+fun getSecondsDurationString(durationInSeconds: Int): String {
+    return if (durationInSeconds == 0) {
+        stringResource(R.string.disabled)
+    } else {
+        pluralStringResource(R.plurals.seconds_abbreviated, durationInSeconds, durationInSeconds)
+    }
+}
+
+@Composable
+fun getCancelLockDurationString(durationInMinutes: Int): String {
+    return when {
+        durationInMinutes == 0 -> stringResource(R.string.disabled)
+        durationInMinutes >= 60 && durationInMinutes % 60 == 0 -> {
+            val hours = durationInMinutes / 60
+            pluralStringResource(R.plurals.hours, hours, hours)
+        }
+
+        else -> {
+            pluralStringResource(R.plurals.minutes, durationInMinutes, durationInMinutes)
+        }
+    }
+}
+
+@Composable
+fun getCancelLockDurationAbbreviatedString(durationInMinutes: Int): String {
+    return when {
+        durationInMinutes == 0 -> stringResource(R.string.disabled)
+        durationInMinutes >= 60 && durationInMinutes % 60 == 0 -> {
+            val hours = durationInMinutes / 60
+            pluralStringResource(R.plurals.hours_abbreviated, hours, hours)
+        }
+
+        else -> {
+            pluralStringResource(
+                R.plurals.minutes_abbreviated,
+                durationInMinutes,
+                durationInMinutes
+            )
         }
     }
 }

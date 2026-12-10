@@ -10,11 +10,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -24,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
@@ -34,9 +30,10 @@ import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
 import com.sweak.qralarm.core.ui.components.ToggleSetting
+import com.sweak.qralarm.core.ui.compose_util.getCancelLockDurationAbbreviatedString
+import com.sweak.qralarm.core.ui.compose_util.getSecondsDurationString
 import com.sweak.qralarm.features.add_edit_alarm.components.ChoiceSetting
-import com.sweak.qralarm.features.add_edit_alarm.destinations.add_edit.getCancelLockDurationAbbreviatedString
-import com.sweak.qralarm.features.add_edit_alarm.destinations.add_edit.getSecondsDurationString
+import com.sweak.qralarm.features.add_edit_alarm.components.SettingDivider
 import com.sweak.qralarm.features.add_edit_alarm.destinations.advanced.components.ChooseCancelLockDurationBottomSheet
 import com.sweak.qralarm.features.add_edit_alarm.destinations.advanced.components.ChooseGentleWakeUpDurationBottomSheet
 import com.sweak.qralarm.features.add_edit_alarm.destinations.advanced.components.ChooseTemporaryMuteDurationBottomSheet
@@ -59,7 +56,6 @@ fun AdvancedAlarmSettingsScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AdvancedAlarmSettingsScreenContent(
     state: AdvancedAlarmSettingsState,
@@ -123,11 +119,7 @@ private fun AdvancedAlarmSettingsScreenContent(
                         )
                     )
 
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = LocalContentColor.current,
-                        modifier = Modifier.padding(horizontal = MaterialTheme.space.medium)
-                    )
+                    SettingDivider()
 
                     ChoiceSetting(
                         onClick = {
@@ -168,11 +160,7 @@ private fun AdvancedAlarmSettingsScreenContent(
                             )
                         )
 
-                        HorizontalDivider(
-                            thickness = 1.dp,
-                            color = LocalContentColor.current,
-                            modifier = Modifier.padding(horizontal = MaterialTheme.space.medium)
-                        )
+                        SettingDivider()
 
                         ToggleSetting(
                             isChecked = state.draft.isEmergencyTaskEnabled,
@@ -188,11 +176,7 @@ private fun AdvancedAlarmSettingsScreenContent(
                             )
                         )
 
-                        HorizontalDivider(
-                            thickness = 1.dp,
-                            color = LocalContentColor.current,
-                            modifier = Modifier.padding(horizontal = MaterialTheme.space.medium)
-                        )
+                        SettingDivider()
 
                         ToggleSetting(
                             isChecked = state.draft.isOpenCodeLinkEnabled,

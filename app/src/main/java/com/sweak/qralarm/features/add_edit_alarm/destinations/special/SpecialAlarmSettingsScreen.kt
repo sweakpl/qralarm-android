@@ -11,10 +11,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -23,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
 import com.sweak.qralarm.core.designsystem.theme.BlueZodiac
@@ -32,6 +29,7 @@ import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
 import com.sweak.qralarm.core.ui.components.ToggleSetting
+import com.sweak.qralarm.features.add_edit_alarm.components.SettingDivider
 
 @Composable
 fun SpecialAlarmSettingsScreen(
@@ -111,11 +109,7 @@ fun SpecialAlarmSettingsScreenContent(
                         description = stringResource(R.string.do_not_leave_alarm_description)
                     )
 
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = LocalContentColor.current,
-                        modifier = Modifier.padding(horizontal = MaterialTheme.space.medium)
-                    )
+                    SettingDivider()
 
                     ToggleSetting(
                         isChecked = false,
@@ -126,11 +120,7 @@ fun SpecialAlarmSettingsScreenContent(
                         description = stringResource(R.string.power_off_guard_description)
                     )
 
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = LocalContentColor.current,
-                        modifier = Modifier.padding(horizontal = MaterialTheme.space.medium)
-                    )
+                    SettingDivider()
 
                     ToggleSetting(
                         isChecked = false,
@@ -141,11 +131,7 @@ fun SpecialAlarmSettingsScreenContent(
                         description = stringResource(R.string.block_volume_down_description)
                     )
 
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = LocalContentColor.current,
-                        modifier = Modifier.padding(horizontal = MaterialTheme.space.medium)
-                    )
+                    SettingDivider()
 
                     ToggleSetting(
                         isChecked = false,

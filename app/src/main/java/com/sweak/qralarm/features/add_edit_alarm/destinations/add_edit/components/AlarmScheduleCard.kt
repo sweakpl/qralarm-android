@@ -10,9 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,13 +19,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
 import com.sweak.qralarm.core.ui.compose_util.getAlarmInString
 import com.sweak.qralarm.core.ui.getDayString
+import com.sweak.qralarm.features.add_edit_alarm.components.SettingDivider
 
 @Composable
 fun AlarmScheduleCard(
@@ -66,11 +64,7 @@ fun AlarmScheduleCard(
 
         AnimatedVisibility(visible = isOnlyOnce) {
             Column {
-                HorizontalDivider(
-                    thickness = 1.dp,
-                    color = LocalContentColor.current,
-                    modifier = Modifier.padding(horizontal = MaterialTheme.space.medium)
-                )
+                SettingDivider()
 
                 Box(
                     modifier = Modifier.clickable { onAlarmDateClicked() }

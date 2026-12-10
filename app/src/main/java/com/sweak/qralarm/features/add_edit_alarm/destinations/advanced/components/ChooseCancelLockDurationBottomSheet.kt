@@ -26,7 +26,7 @@ import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.component.QRAlarmRadioButton
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
-import com.sweak.qralarm.features.add_edit_alarm.destinations.add_edit.getCancelLockDurationString
+import com.sweak.qralarm.core.ui.compose_util.getCancelLockDurationString
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
