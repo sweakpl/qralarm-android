@@ -106,7 +106,7 @@ class AddEditAlarmViewModelTest {
     @Test
     fun `given the flow is still loading, when it finishes, then the screen leaves loading with the available ringtones`() {
         // Given
-        every { alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable() } returns false
+        coEvery { alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable() } returns false
         val alarmDraftHandle = FakeAlarmDraftHandle(AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0))
         alarmDraftHandle.isLoading.value = true
         val viewModel = viewModel(idOfAlarmToEdit = 5, alarmDraftHandle = alarmDraftHandle)
@@ -219,7 +219,7 @@ class AddEditAlarmViewModelTest {
     @Test
     fun `given a ringtone preview is playing, when a ringtone config is selected, then the preview stops`() {
         // Given
-        every { alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable() } returns true
+        coEvery { alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable() } returns true
         val alarmDraftHandle = FakeAlarmDraftHandle(
             AlarmDraft(
                 alarmHourOfDay = 7,
@@ -254,7 +254,7 @@ class AddEditAlarmViewModelTest {
     fun `given a ringtone preview is playing, when its playback fails, then the error is reported and nothing is playing`() =
         runTest {
             // Given
-            every { alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable() } returns true
+            coEvery { alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable() } returns true
             val alarmDraftHandle = FakeAlarmDraftHandle(
                 AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0)
             )

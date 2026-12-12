@@ -13,6 +13,7 @@ import com.sweak.qralarm.core.ui.model.Code
 import com.sweak.qralarm.features.add_edit_alarm.util.AlarmDraftMapper
 import com.sweak.qralarm.features.add_edit_alarm.util.AlarmScheduleCalculator
 import com.sweak.qralarm.fixture.MainDispatcherRule
+import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.Flow
@@ -44,7 +45,7 @@ class AddEditAlarmFlowViewModelTest {
             idOfAlarmToEdit = idOfAlarmToEdit,
             savedStateHandle = savedStateHandle,
             alarmRingtonePlayer = mockk {
-                every { isSystemDefaultAlarmRingtoneAvailable() } returns true
+                coEvery { isSystemDefaultAlarmRingtoneAvailable() } returns true
             },
             alarmsRepository = alarmsRepository,
             codesRepository = mockk { every { getCodesFlow() } returns savedCodesFlow },

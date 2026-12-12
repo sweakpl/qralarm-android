@@ -14,7 +14,7 @@ class RingtonePreviewController @Inject constructor(
     private val _playingRingtone = MutableStateFlow<Ringtone?>(null)
     val playingRingtone: StateFlow<Ringtone?> = _playingRingtone.asStateFlow()
 
-    fun getAvailableRingtones(): List<Ringtone> {
+    suspend fun getAvailableRingtones(): List<Ringtone> {
         val isSystemDefaultAvailable = alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable()
 
         return Ringtone.entries.filter { it != Ringtone.SYSTEM_DEFAULT || isSystemDefaultAvailable }

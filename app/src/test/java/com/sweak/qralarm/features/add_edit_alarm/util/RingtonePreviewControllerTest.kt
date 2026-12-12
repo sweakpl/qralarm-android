@@ -7,10 +7,12 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
 import com.sweak.qralarm.core.domain.alarm.Alarm.Ringtone
 import com.sweak.qralarm.core.ui.sound.AlarmRingtonePlayer
+import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
 import io.mockk.verify
+import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
 class RingtonePreviewControllerTest {
@@ -33,9 +35,9 @@ class RingtonePreviewControllerTest {
     private val controller = RingtonePreviewController(alarmRingtonePlayer)
 
     @Test
-    fun `given the system default ringtone is unavailable, when the available ringtones are read, then it is left out`() {
+    fun `given the system default ringtone is unavailable, when the available ringtones are read, then it is left out`() = runTest {
         // Given
-        every { alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable() } returns false
+        coEvery { alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable() } returns false
 
         // When
         val availableRingtones = controller.getAvailableRingtones()

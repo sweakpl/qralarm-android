@@ -22,10 +22,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.pow
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -35,6 +38,8 @@ class AlarmRingtonePlayer(
     private val vibrator: Vibrator
 ) {
     private val playerScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+
+    private var systemDefaultRingtoneLookupJob: Job? = null
 
     private var player: ExoPlayer? = null
 
@@ -52,23 +57,41 @@ class AlarmRingtonePlayer(
         }
     }
 
-    fun isSystemDefaultAlarmRingtoneAvailable(): Boolean =
-        getSystemDefaultAlarmRingtoneUri() != null
+    suspend fun isSystemDefaultAlarmRingtoneAvailable(): Boolean =
+        withContext(Dispatchers.IO) { querySystemDefaultAlarmRingtoneUri() != null }
 
     fun playAlarmRingtone(ringtone: Ringtone, volumeIncreaseSeconds: Int) {
-        val alarmRingtoneUri: Uri = when (ringtone) {
-            Ringtone.CUSTOM_SOUND -> getOriginalAlarmRingtoneUri(Ringtone.GENTLE_GUITAR)
-            Ringtone.SYSTEM_DEFAULT ->
-                getSystemDefaultAlarmRingtoneUri()
-                    ?: getOriginalAlarmRingtoneUri(Ringtone.GENTLE_GUITAR)
+        cancelSystemDefaultRingtoneLookup()
 
-            else -> getOriginalAlarmRingtoneUri(ringtone)
+        when (ringtone) {
+            Ringtone.CUSTOM_SOUND -> startAlarmRingtone(
+                alarmRingtoneUri = getOriginalAlarmRingtoneUri(Ringtone.GENTLE_GUITAR),
+                volumeIncreaseSeconds = volumeIncreaseSeconds
+            )
+
+            Ringtone.SYSTEM_DEFAULT -> {
+                systemDefaultRingtoneLookupJob = playerScope.launch {
+                    startAlarmRingtone(
+                        alarmRingtoneUri = lookUpSystemDefaultAlarmRingtoneUri()
+                            ?: getOriginalAlarmRingtoneUri(Ringtone.GENTLE_GUITAR),
+                        volumeIncreaseSeconds = volumeIncreaseSeconds
+                    )
+                }
+            }
+
+            else -> startAlarmRingtone(
+                alarmRingtoneUri = getOriginalAlarmRingtoneUri(ringtone),
+                volumeIncreaseSeconds = volumeIncreaseSeconds
+            )
         }
-
-        playAlarmRingtone(alarmRingtoneUri, volumeIncreaseSeconds)
     }
 
     fun playAlarmRingtone(alarmRingtoneUri: Uri, volumeIncreaseSeconds: Int) {
+        cancelSystemDefaultRingtoneLookup()
+        startAlarmRingtone(alarmRingtoneUri, volumeIncreaseSeconds)
+    }
+
+    private fun startAlarmRingtone(alarmRingtoneUri: Uri, volumeIncreaseSeconds: Int) {
         initializePlayer()
         ensureAlarmPlaybackListener()
 
@@ -133,24 +156,24 @@ class AlarmRingtonePlayer(
         ringtone: Ringtone,
         onPreviewCompleted: (hasErrorOccurred: Boolean) -> Unit
     ) {
+        cancelSystemDefaultRingtoneLookup()
+
         when (ringtone) {
-            Ringtone.CUSTOM_SOUND -> {
-                onPreviewCompleted(true)
-                return
-            }
+            Ringtone.CUSTOM_SOUND -> onPreviewCompleted(true)
 
             Ringtone.SYSTEM_DEFAULT -> {
-                val systemDefaultUri = getSystemDefaultAlarmRingtoneUri()
+                systemDefaultRingtoneLookupJob = playerScope.launch {
+                    val systemDefaultUri = lookUpSystemDefaultAlarmRingtoneUri()
 
-                if (systemDefaultUri == null) {
-                    onPreviewCompleted(true)
-                    return
+                    if (systemDefaultUri == null) {
+                        onPreviewCompleted(true)
+                    } else {
+                        startAlarmRingtonePreview(systemDefaultUri, onPreviewCompleted)
+                    }
                 }
-
-                playAlarmRingtonePreview(systemDefaultUri, onPreviewCompleted)
             }
 
-            else -> playAlarmRingtonePreview(
+            else -> startAlarmRingtonePreview(
                 getOriginalAlarmRingtoneUri(ringtone),
                 onPreviewCompleted
             )
@@ -158,6 +181,14 @@ class AlarmRingtonePlayer(
     }
 
     fun playAlarmRingtonePreview(
+        alarmRingtoneUri: Uri,
+        onPreviewCompleted: (hasErrorOccurred: Boolean) -> Unit
+    ) {
+        cancelSystemDefaultRingtoneLookup()
+        startAlarmRingtonePreview(alarmRingtoneUri, onPreviewCompleted)
+    }
+
+    private fun startAlarmRingtonePreview(
         alarmRingtoneUri: Uri,
         onPreviewCompleted: (hasErrorOccurred: Boolean) -> Unit
     ) {
@@ -206,6 +237,7 @@ class AlarmRingtonePlayer(
     }
 
     fun stop() {
+        cancelSystemDefaultRingtoneLookup()
         if (::volumeIncreaseJob.isInitialized) volumeIncreaseJob.cancel()
         if (::vibrationJob.isInitialized) vibrationJob.cancel()
 
@@ -262,12 +294,24 @@ class AlarmRingtonePlayer(
                 + getOriginalRingtoneResourceId(ringtone)).toUri()
     }
 
-    private fun getSystemDefaultAlarmRingtoneUri(): Uri? {
+    // The query is a binder call that can't be interrupted. Launching it in playerScope rather than
+    // with withContext keeps it out of the timeout block, so the timeout only abandons waiting:
+    private suspend fun lookUpSystemDefaultAlarmRingtoneUri(): Uri? =
+        withTimeoutOrNull(SYSTEM_DEFAULT_RINGTONE_LOOKUP_TIMEOUT) {
+            playerScope.async(Dispatchers.IO) { querySystemDefaultAlarmRingtoneUri() }.await()
+        }
+
+    private fun querySystemDefaultAlarmRingtoneUri(): Uri? {
         return try {
             RingtoneManager.getActualDefaultRingtoneUri(context, RingtoneManager.TYPE_ALARM)
         } catch (_: Exception) {
             null
         }
+    }
+
+    private fun cancelSystemDefaultRingtoneLookup() {
+        systemDefaultRingtoneLookupJob?.cancel()
+        systemDefaultRingtoneLookupJob = null
     }
 
     @RawRes
@@ -290,5 +334,9 @@ class AlarmRingtonePlayer(
         player = null
         alarmPlaybackListener = null
         previewPlaybackListener = null
+    }
+
+    companion object {
+        private val SYSTEM_DEFAULT_RINGTONE_LOOKUP_TIMEOUT = 3.seconds
     }
 }
