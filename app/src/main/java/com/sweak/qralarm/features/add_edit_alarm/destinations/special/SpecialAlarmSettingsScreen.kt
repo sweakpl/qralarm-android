@@ -127,6 +127,17 @@ fun SpecialAlarmSettingsScreenContent(
                         onCheckedChange = {
                             onEvent(SpecialAlarmSettingsScreenUserEvent.TryUseSpecialAlarmSettings)
                         },
+                        title = stringResource(R.string.wait_guard),
+                        description = stringResource(R.string.wait_guard_description)
+                    )
+
+                    SettingDivider()
+
+                    ToggleSetting(
+                        isChecked = false,
+                        onCheckedChange = {
+                            onEvent(SpecialAlarmSettingsScreenUserEvent.TryUseSpecialAlarmSettings)
+                        },
                         title = stringResource(R.string.block_volume_down),
                         description = stringResource(R.string.block_volume_down_description)
                     )
