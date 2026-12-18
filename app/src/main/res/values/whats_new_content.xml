@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">What\'s new?</string>
-    <string name="whats_new_entry_1">Backup feature</string>
-    <string name="whats_new_entry_1_note_1">Save all your data to a file</string>
-    <string name="whats_new_entry_1_note_2">Import your data on e.g. a new phone</string>
-    <string name="whats_new_entry_2">Ringtone playback improvements</string>
+    <string name="whats_new_entry_1">Non-stop mode</string>
+    <string name="whats_new_entry_1_note_1">The alarm screen stays up during snooze and between chained alarms</string>
+    <string name="whats_new_entry_1_note_2">No more cheating while you wait for the next ring</string>
+    <string name="whats_new_entry_2">Improved efficiency of Power-off guard</string>
+    <string name="whats_new_entry_3">Chain alarms up to 60 minutes apart</string>
 </resources>
