@@ -36,8 +36,8 @@ android {
         applicationId = "com.sweak.qralarm"
         minSdk = 26
         targetSdk = 37
-        versionCode = 98
-        versionName = "2.11.9"
+        versionCode = 99
+        versionName = "2.11.10"
 
         vectorDrawables {
             useSupportLibrary = true
