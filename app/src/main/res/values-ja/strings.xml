@@ -257,4 +257,6 @@
     <string name="backup_too_new">このバックアップはQRAlarmの新しいバージョンで作成されました。アプリを更新して再試行してください。</string>
     <string name="backup_import_failed">バックアップを読み取れませんでした。再試行してください。</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">キャンセルロックが有効です。トグルボタンで無効にしてください。</string>
+    <string name="non_stop_mode">ノンストップモード</string>
+    <string name="non_stop_mode_description">スヌーズ中や連続するアラームの間もアラーム画面を表示したままにし、待機中も特別な設定が機能するようにします。</string>
 </resources>

@@ -267,4 +267,6 @@
     <string name="backup_import_failed">Varmuuskopion lukeminen epäonnistui. Yritä uudelleen.</string>
     <string name="standalone_app">Erillinen sovellus</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Peruutuslukko käytössä – poista käytöstä kytkinpainikkeella</string>
+    <string name="non_stop_mode">Keskeytymätön tila</string>
+    <string name="non_stop_mode_description">Pidä herätysnäyttö näkyvissä torkun aikana ja ketjutettujen herätysten välillä, jotta erikoisasetukset toimivat odottaessasi.</string>
 </resources>

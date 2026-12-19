@@ -257,4 +257,6 @@
     <string name="backup_import_failed">Không thể đọc bản sao lưu. Vui lòng thử lại.</string>
     <string name="standalone_app">Ứng dụng độc lập</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Khóa chống hủy đang bật — dùng nút bật/tắt để tắt.</string>
+    <string name="non_stop_mode">Chế độ liên tục</string>
+    <string name="non_stop_mode_description">Giữ màn hình báo thức hiển thị trong lúc báo lại và giữa các báo thức nối tiếp, để các cài đặt đặc biệt tiếp tục hoạt động trong khi chờ.</string>
 </resources>

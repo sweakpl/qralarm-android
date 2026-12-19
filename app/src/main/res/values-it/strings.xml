@@ -277,4 +277,6 @@
     <string name="backup_too_new">Questo backup è stato creato con una versione più recente di QRAlarm. Aggiorna l\'app e riprova.</string>
     <string name="backup_import_failed">Impossibile leggere il backup. Riprova.</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Blocco di annullamento attivo: usa l’interruttore per disattivarlo.</string>
+    <string name="non_stop_mode">Modalità continua</string>
+    <string name="non_stop_mode_description">Mantieni aperta la schermata della sveglia durante il posticipo e tra sveglie concatenate, così le impostazioni speciali continuano a funzionare mentre aspetti.</string>
 </resources>

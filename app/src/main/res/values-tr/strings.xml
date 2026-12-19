@@ -267,4 +267,6 @@
     <string name="backup_too_new">Bu yedek QRAlarm\'ın daha yeni bir sürümüyle oluşturulmuş. Uygulamayı güncelleyin ve tekrar deneyin.</string>
     <string name="backup_import_failed">Yedek okunamadı. Lütfen tekrar deneyin.</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">İptal kilidi etkin. Devre dışı bırakmak için açma/kapatma düğmesini kullanın.</string>
+    <string name="non_stop_mode">Kesintisiz mod</string>
+    <string name="non_stop_mode_description">Erteleme sırasında ve art arda kurulan alarmlar arasında, beklerken özel ayarların çalışmaya devam etmesi için alarm ekranı açık kalır.</string>
 </resources>

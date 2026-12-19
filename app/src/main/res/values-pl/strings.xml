@@ -287,4 +287,6 @@
     <string name="backup_too_new">Ta kopia zapasowa została utworzona przy użyciu nowszej wersji QRAlarm. Zaktualizuj aplikację i spróbuj ponownie.</string>
     <string name="backup_import_failed">Nie udało się odczytać kopii zapasowej. Spróbuj ponownie.</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Blokada anulowania aktywna — użyj przełącznika, aby ją wyłączyć</string>
+    <string name="non_stop_mode">Tryb ciągły</string>
+    <string name="non_stop_mode_description">Ekran alarmu pozostaje otwarty podczas drzemki i między alarmami ustawionymi jeden po drugim, dzięki czemu specjalne ustawienia działają podczas oczekiwania.</string>
 </resources>

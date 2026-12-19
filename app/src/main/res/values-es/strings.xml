@@ -277,4 +277,6 @@
     <string name="backup_too_new">Esta copia de seguridad se realizó con una versión más reciente de QRAlarm. Actualiza la app y vuelve a intentarlo.</string>
     <string name="backup_import_failed">No se pudo leer la copia de seguridad. Por favor, intenta de nuevo.</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Bloqueo de cancelación activo: usa el interruptor para desactivarlo.</string>
+    <string name="non_stop_mode">Modo continuo</string>
+    <string name="non_stop_mode_description">Mantiene visible la pantalla de la alarma mientras está pospuesta y entre alarmas encadenadas, para que los ajustes especiales sigan funcionando mientras esperas.</string>
 </resources>

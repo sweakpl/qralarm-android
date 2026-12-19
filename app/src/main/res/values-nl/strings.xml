@@ -267,4 +267,6 @@
     <string name="backup_too_new">Deze back-up is gemaakt met een nieuwere versie van QRAlarm. Update de app en probeer opnieuw.</string>
     <string name="backup_import_failed">Kon de back-up niet lezen. Probeer het opnieuw.</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Annuleringsslot actief — gebruik de schakelaar om het uit te schakelen.</string>
+    <string name="non_stop_mode">Non-stopmodus</string>
+    <string name="non_stop_mode_description">Houd het alarmscherm open tijdens het sluimeren en tussen opeenvolgende alarmen, zodat speciale instellingen actief blijven terwijl je wacht.</string>
 </resources>

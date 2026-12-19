@@ -287,4 +287,6 @@
     <string name="backup_too_new">Эта резервная копия была создана в более новой версии QRAlarm. Обновите приложение и попробуйте снова.</string>
     <string name="backup_import_failed">Не удалось прочитать резервную копию. Попробуйте ещё раз.</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Блокировка отмены активна — отключите её переключателем.</string>
+    <string name="non_stop_mode">Непрерывный режим</string>
+    <string name="non_stop_mode_description">Экран будильника остаётся открытым, пока будильник отложен и между последовательными будильниками, чтобы специальные настройки продолжали работать, пока вы ждёте.</string>
 </resources>

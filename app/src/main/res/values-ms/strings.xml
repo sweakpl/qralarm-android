@@ -257,4 +257,6 @@
     <string name="backup_import_failed">Sandaran tidak dapat dibaca. Sila cuba lagi.</string>
     <string name="standalone_app">Aplikasi kendiri</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Kunci pembatalan aktif — gunakan butang togol untuk menyahaktifkannya.</string>
+    <string name="non_stop_mode">Mod tanpa henti</string>
+    <string name="non_stop_mode_description">Kekalkan skrin penggera semasa tunda dan antara penggera berturutan supaya tetapan khas terus berfungsi sementara anda menunggu.</string>
 </resources>

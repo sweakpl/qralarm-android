@@ -257,4 +257,6 @@
     <string name="backup_too_new">此备份是用较新版本的QRAlarm创建的。请更新应用程序后再试。</string>
     <string name="backup_import_failed">无法读取备份。请重试。</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">取消锁定已启用，请使用开关按钮将其关闭</string>
+    <string name="non_stop_mode">持续模式</string>
+    <string name="non_stop_mode_description">稍后再响期间及连续闹钟之间保持闹钟界面显示，让特殊设置在等待期间继续生效。</string>
 </resources>
