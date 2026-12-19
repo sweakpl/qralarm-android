@@ -25,6 +25,12 @@ val qrAlarmProCarouselFeatures = listOf(
         animationDurationMillis = 4020L
     ),
     CarouselFeature(
+        titleResourceId = R.string.non_stop_mode,
+        descriptionResourceId = R.string.non_stop_mode_description,
+        animatedResourceId = R.drawable.non_stop_mode,
+        animationDurationMillis = 8810L
+    ),
+    CarouselFeature(
         titleResourceId = R.string.power_off_guard,
         descriptionResourceId = R.string.power_off_guard_description,
         animatedResourceId = R.drawable.power_off_guard,
