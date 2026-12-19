@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Yenilikler neler?</string>
+    <string name="whats_new_entry_1">Kesintisiz mod</string>
+    <string name="whats_new_entry_1_note_1">Erteleme sırasında ve zincirleme alarmlar arasında alarm ekranı açık kalır</string>
+    <string name="whats_new_entry_1_note_2">Bir sonraki alarmı beklerken artık hile yapamazsınız</string>
+    <string name="whats_new_entry_2">Kapatma koruması daha verimli hale getirildi</string>
+    <string name="whats_new_entry_3">Alarmları 60 dakikaya kadar aralıklarla zincirleyin</string>
 </resources>

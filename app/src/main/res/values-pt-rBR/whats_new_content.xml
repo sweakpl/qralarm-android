@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">O que há de novo?</string>
+    <string name="whats_new_entry_1">Modo contínuo</string>
+    <string name="whats_new_entry_2">Proteção contra desligamento mais eficiente</string>
+    <string name="whats_new_entry_1_note_1">A tela do alarme permanece aberta durante a soneca e entre alarmes encadeados</string>
+    <string name="whats_new_entry_1_note_2">Chega de trapacear enquanto espera o próximo toque</string>
+    <string name="whats_new_entry_3">Encadeie alarmes com até 60 minutos de intervalo</string>
 </resources>

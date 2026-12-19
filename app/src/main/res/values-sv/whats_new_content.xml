@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Vad är nytt?</string>
+    <string name="whats_new_entry_1_note_2">Inget mer fusk medan du väntar på nästa ringsignal</string>
+    <string name="whats_new_entry_2">Effektivare avstängningsskydd</string>
+    <string name="whats_new_entry_3">Kedja alarm med upp till 60 minuters mellanrum</string>
+    <string name="whats_new_entry_1">Oavbrutet läge</string>
+    <string name="whats_new_entry_1_note_1">Alarmvyn visas fortfarande under snoozning och mellan seriekopplade alarm</string>
 </resources>

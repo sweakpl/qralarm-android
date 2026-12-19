@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Có gì mới?</string>
+    <string name="whats_new_entry_1">Chế độ liên tục</string>
+    <string name="whats_new_entry_1_note_1">Màn hình báo thức vẫn hiển thị khi báo lại và giữa các báo thức liên tiếp</string>
+    <string name="whats_new_entry_1_note_2">Không còn gian lận trong lúc chờ chuông tiếp theo</string>
+    <string name="whats_new_entry_2">Cải thiện hiệu quả của tính năng bảo vệ chống tắt nguồn</string>
+    <string name="whats_new_entry_3">Liên kết các báo thức cách nhau tối đa 60 phút</string>
 </resources>

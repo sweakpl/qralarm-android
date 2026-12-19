@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Hva er nytt?</string>
+    <string name="whats_new_entry_1">Kontinuerlig modus</string>
+    <string name="whats_new_entry_1_note_2">Nå kan du ikke lenger jukse mens du venter på neste alarm</string>
+    <string name="whats_new_entry_2">Forbedret effektivitet for avslåingsvern</string>
+    <string name="whats_new_entry_3">Seriekoble alarmer med opptil 60 minutters mellomrom</string>
+    <string name="whats_new_entry_1_note_1">Alarmvisningen forblir åpen mens du slumrer og mellom seriekoblede alarmer</string>
 </resources>

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">מה חדש?</string>
+    <string name="whats_new_entry_1_note_2">אין יותר לעקוף את האזעקה בזמן ההמתנה לצלצול הבא</string>
+    <string name="whats_new_entry_3">אפשר לשרשר שעונים מעוררים בהפרש של עד 60 דקות</string>
+    <string name="whats_new_entry_1">מצב רציף</string>
+    <string name="whats_new_entry_1_note_1">מסך השעון המעורר נשאר פתוח במהלך הנודניק ובין שעונים מעוררים משורשרים</string>
+    <string name="whats_new_entry_2">שיפור היעילות של ההגנה מפני כיבוי</string>
 </resources>

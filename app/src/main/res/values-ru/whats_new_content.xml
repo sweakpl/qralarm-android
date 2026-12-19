@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Что нового?</string>
+    <string name="whats_new_entry_1">Непрерывный режим</string>
+    <string name="whats_new_entry_1_note_2">Больше не получится схитрить, пока ждете следующего сигнала</string>
+    <string name="whats_new_entry_1_note_1">Экран будильника остается открытым, пока он отложен, и между последовательными будильниками</string>
+    <string name="whats_new_entry_2">Повышена эффективность защиты от выключения</string>
+    <string name="whats_new_entry_3">Объединяйте будильники в цепочку с интервалом до 60 минут</string>
 </resources>

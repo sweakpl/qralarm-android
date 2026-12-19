@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Apa yang baru?</string>
+    <string name="whats_new_entry_1">Mode tanpa henti</string>
+    <string name="whats_new_entry_1_note_1">Layar alarm tetap terbuka saat alarm ditunda dan di antara alarm berantai</string>
+    <string name="whats_new_entry_1_note_2">Tidak bisa lagi curang saat menunggu alarm berikutnya berbunyi</string>
+    <string name="whats_new_entry_2">Efisiensi penjaga mati daya ditingkatkan</string>
+    <string name="whats_new_entry_3">Rangkai alarm dengan jeda hingga 60 menit</string>
 </resources>

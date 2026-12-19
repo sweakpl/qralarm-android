@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Novità?</string>
+    <string name="whats_new_entry_1">Modalità continua</string>
+    <string name="whats_new_entry_1_note_1">La schermata della sveglia resta aperta durante il posticipo e tra sveglie concatenate</string>
+    <string name="whats_new_entry_1_note_2">Niente più trucchi mentre aspetti il prossimo squillo</string>
+    <string name="whats_new_entry_2">Protezione spegnimento più efficiente</string>
+    <string name="whats_new_entry_3">Concatena sveglie con intervalli fino a 60 minuti</string>
 </resources>

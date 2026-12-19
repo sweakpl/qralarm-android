@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">새로운 기능</string>
+    <string name="whats_new_entry_1_note_1">스누즈 중이나 연속 알람 사이에도 알람 화면이 계속 표시됩니다</string>
+    <string name="whats_new_entry_2">전원 차단 보호 효율 개선</string>
+    <string name="whats_new_entry_1">중단 없는 모드</string>
+    <string name="whats_new_entry_1_note_2">다음 알람이 울릴 때까지 기다리는 동안 더 이상 편법을 쓸 수 없습니다</string>
+    <string name="whats_new_entry_3">최대 60분 간격으로 알람을 연속 설정하세요</string>
 </resources>

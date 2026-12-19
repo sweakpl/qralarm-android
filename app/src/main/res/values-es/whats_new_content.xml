@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">¿Qué hay de nuevo?</string>
+    <string name="whats_new_entry_1">Modo continuo</string>
+    <string name="whats_new_entry_1_note_1">La pantalla de la alarma permanece activa mientras está pospuesta y entre alarmas encadenadas</string>
+    <string name="whats_new_entry_1_note_2">Se acabó hacer trampa mientras esperas el próximo timbre</string>
+    <string name="whats_new_entry_2">Mayor eficiencia de la protección contra apagado</string>
+    <string name="whats_new_entry_3">Encadena alarmas con hasta 60 minutos de diferencia</string>
 </resources>

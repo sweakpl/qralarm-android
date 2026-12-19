@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Wat is nieuw?</string>
+    <string name="whats_new_entry_1">Non-stopmodus</string>
+    <string name="whats_new_entry_1_note_1">Het alarmscherm blijft zichtbaar tijdens het sluimeren en tussen gekoppelde alarmen</string>
+    <string name="whats_new_entry_1_note_2">Niet meer valsspelen terwijl je wacht tot het volgende alarm afgaat</string>
+    <string name="whats_new_entry_2">De uitschakelbeveiliging werkt efficiënter</string>
+    <string name="whats_new_entry_3">Koppel alarmen met maximaal 60 minuten ertussen</string>
 </resources>

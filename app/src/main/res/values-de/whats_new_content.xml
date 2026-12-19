@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Was ist neu?</string>
+    <string name="whats_new_entry_1">Dauerbetrieb</string>
+    <string name="whats_new_entry_1_note_1">Der Alarmbildschirm bleibt während des Schlummerns und zwischen verketteten Alarmen geöffnet</string>
+    <string name="whats_new_entry_1_note_2">Kein Schummeln mehr, während du auf den nächsten Alarmton wartest</string>
+    <string name="whats_new_entry_2">Verbesserte Effizienz des Abschaltschutzes</string>
+    <string name="whats_new_entry_3">Alarme mit bis zu 60 Minuten Abstand verketten</string>
 </resources>
