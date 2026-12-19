@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">ما الجديد؟</string>
+    <string name="whats_new_entry_3">اربط المنبهات بفواصل تصل إلى 60 دقيقة</string>
+    <string name="whats_new_entry_1">وضع الاستمرار</string>
+    <string name="whats_new_entry_1_note_1">تظل شاشة المنبه مفتوحة أثناء الغفوة وبين المنبهات المتتابعة</string>
+    <string name="whats_new_entry_1_note_2">لا مزيد من التحايل أثناء انتظار الرنين التالي</string>
+    <string name="whats_new_entry_2">تحسين كفاءة الحماية من إيقاف التشغيل</string>
 </resources>

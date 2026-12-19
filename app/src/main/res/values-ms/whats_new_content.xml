@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Apa yang baharu?</string>
+    <string name="whats_new_entry_1_note_1">Skrin penggera kekal dipaparkan semasa tunda dan antara penggera berantai</string>
+    <string name="whats_new_entry_3">Rantaikan penggera dengan jarak sehingga 60 minit</string>
+    <string name="whats_new_entry_1">Mod tanpa henti</string>
+    <string name="whats_new_entry_1_note_2">Tiada lagi jalan pintas sementara menunggu penggera berbunyi lagi</string>
+    <string name="whats_new_entry_2">Kecekapan pelindung matikan kuasa dipertingkatkan</string>
 </resources>

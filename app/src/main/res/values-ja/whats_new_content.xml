@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">新機能のお知らせ</string>
+    <string name="whats_new_entry_1">ノンストップモード</string>
+    <string name="whats_new_entry_2">電源オフガードの効率を改善</string>
+    <string name="whats_new_entry_1_note_1">スヌーズ中や連続アラームの間もアラーム画面が表示されます</string>
+    <string name="whats_new_entry_1_note_2">次のアラームが鳴るまでの間にズルはできません</string>
+    <string name="whats_new_entry_3">最大60分間隔でアラームを連続設定</string>
 </resources>

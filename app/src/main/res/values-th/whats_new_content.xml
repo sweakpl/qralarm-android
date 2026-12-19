@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">มีอะไรใหม่</string>
+    <string name="whats_new_entry_1">โหมดต่อเนื่อง</string>
+    <string name="whats_new_entry_1_note_1">หน้าจอการปลุกยังคงแสดงระหว่างเลื่อนปลุกและระหว่างการปลุกที่ตั้งต่อเนื่องกัน</string>
+    <string name="whats_new_entry_1_note_2">ไม่ต้องแอบเลี่ยงการสแกนระหว่างรอเสียงปลุกครั้งถัดไปอีกต่อไป</string>
+    <string name="whats_new_entry_2">ปรับปรุงประสิทธิภาพของการป้องกันการปิดเครื่อง</string>
+    <string name="whats_new_entry_3">ตั้งปลุกต่อเนื่องโดยเว้นช่วงได้สูงสุด 60 นาที</string>
 </resources>

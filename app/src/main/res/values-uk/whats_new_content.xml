@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Що нового?</string>
+    <string name="whats_new_entry_1_note_2">Більше не вдасться схитрувати, чекаючи на наступний дзвінок</string>
+    <string name="whats_new_entry_1">Безперервний режим</string>
+    <string name="whats_new_entry_1_note_1">Екран будильника залишається відкритим під час відкладання та між послідовними будильниками</string>
+    <string name="whats_new_entry_2">Покращено ефективність захисту від вимкнення</string>
+    <string name="whats_new_entry_3">Об’єднуйте будильники в ланцюжок із проміжком до 60 хвилин</string>
 </resources>

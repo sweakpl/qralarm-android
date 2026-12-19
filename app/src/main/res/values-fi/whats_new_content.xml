@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Mitä uutta?</string>
+    <string name="whats_new_entry_1_note_1">Herätysnäyttö pysyy näkyvissä torkun aikana ja ketjutettujen herätysten välillä</string>
+    <string name="whats_new_entry_3">Ketjuta herätyksiä, joiden väli on enintään 60 minuuttia</string>
+    <string name="whats_new_entry_1">Keskeytymätön tila</string>
+    <string name="whats_new_entry_1_note_2">Ei enää huijaamista seuraavaa soittoa odotellessa</string>
+    <string name="whats_new_entry_2">Virrankatkaisusuojan tehokkuutta parannettu</string>
 </resources>

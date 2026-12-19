@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Co nowego?</string>
+    <string name="whats_new_entry_1">Tryb ciągły</string>
+    <string name="whats_new_entry_1_note_2">Koniec z oszukiwaniem podczas czekania na następny dzwonek</string>
+    <string name="whats_new_entry_1_note_1">Ekran alarmu pozostaje widoczny podczas drzemki i między połączonymi alarmami</string>
+    <string name="whats_new_entry_2">Ulepszono działanie ochrony przed wyłączeniem</string>
+    <string name="whats_new_entry_3">Łącz alarmy oddalone od siebie maksymalnie o 60 minut</string>
 </resources>

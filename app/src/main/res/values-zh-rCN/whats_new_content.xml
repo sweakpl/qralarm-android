@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">更新内容？</string>
+    <string name="whats_new_entry_1">持续模式</string>
+    <string name="whats_new_entry_1_note_2">等待下一次响铃时，再也不能耍小聪明了</string>
+    <string name="whats_new_entry_1_note_1">闹钟界面会在稍后再响期间及连续闹钟之间保持显示</string>
+    <string name="whats_new_entry_2">提升关机保护效率</string>
+    <string name="whats_new_entry_3">可串联间隔最长 60 分钟的闹钟</string>
 </resources>

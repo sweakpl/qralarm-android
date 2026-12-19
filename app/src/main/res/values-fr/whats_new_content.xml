@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_title">Quoi de neuf ?</string>
+    <string name="whats_new_entry_1">Mode continu</string>
+    <string name="whats_new_entry_1_note_1">L’écran de l’alarme reste affiché pendant le rappel et entre les alarmes enchaînées</string>
+    <string name="whats_new_entry_1_note_2">Ne trichez plus en attendant la prochaine sonnerie</string>
+    <string name="whats_new_entry_2">Protection contre l’arrêt plus efficace</string>
+    <string name="whats_new_entry_3">Enchaînez des alarmes espacées de 60 minutes maximum</string>
 </resources>
