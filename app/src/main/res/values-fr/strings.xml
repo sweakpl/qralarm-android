@@ -277,4 +277,6 @@
     <string name="backup_too_new">Cette sauvegarde a été créée avec une version plus récente de QRAlarm. Mettez l\'application à jour et réessayez.</string>
     <string name="backup_import_failed">Impossible de lire la sauvegarde. Veuillez réessayer.</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Verrouillage d’annulation actif — utilisez le bouton à bascule pour le désactiver</string>
+    <string name="non_stop_mode">Mode continu</string>
+    <string name="non_stop_mode_description">L’écran de l’alarme reste affiché pendant le rappel et entre les alarmes enchaînées, pour que les paramètres spéciaux restent actifs pendant l’attente.</string>
 </resources>

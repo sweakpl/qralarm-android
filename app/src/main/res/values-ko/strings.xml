@@ -257,4 +257,6 @@
     <string name="backup_too_new">이 백업은 최신 버전 QRAlarm으로 만들어졌습니다. 앱을 업데이트하고 다시 시도하세요.</string>
     <string name="backup_import_failed">백업을 읽을 수 없습니다. 다시 시도해 주세요.</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">취소 잠금 활성화됨 — 토글 버튼을 눌러 해제하세요.</string>
+    <string name="non_stop_mode">중단 없는 모드</string>
+    <string name="non_stop_mode_description">스누즈 중이거나 연속 알람 사이에도 알람 화면을 계속 표시해 대기 중에도 특수 설정이 작동하도록 합니다.</string>
 </resources>

@@ -267,4 +267,6 @@
     <string name="backup_import_failed">Kunne ikke lese sikkerhetskopien. Prøv igjen.</string>
     <string name="standalone_app">Frittstående app</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Kanselleringslås aktiv – bruk bryteren for å deaktivere</string>
+    <string name="non_stop_mode">Kontinuerlig modus</string>
+    <string name="non_stop_mode_description">Behold alarmskjermen åpen mens alarmen slumrer og mellom alarmer i rekke, slik at spesialinnstillingene fortsetter å virke mens du venter.</string>
 </resources>

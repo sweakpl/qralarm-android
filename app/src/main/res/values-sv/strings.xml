@@ -267,4 +267,6 @@
     <string name="backup_import_failed">Det gick inte att läsa säkerhetskopian. Försök igen.</string>
     <string name="standalone_app">Fristående app</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">Avbrytningsspärr aktiv – använd växlingsknappen för att inaktivera den</string>
+    <string name="non_stop_mode">Oavbrutet läge</string>
+    <string name="non_stop_mode_description">Låt alarmskärmen vara öppen när du snoozar och mellan seriekopplade alarm, så fortsätter specialinställningarna att fungera medan du väntar.</string>
 </resources>

@@ -277,4 +277,6 @@
     <string name="backup_too_new">הגיבוי הזה נוצר בגרסה חדשה יותר של QRAlarm. עדכן את האפליקציה ונסה שוב.</string>
     <string name="backup_import_failed">לא ניתן לקרוא את הגיבוי. נסה שוב.</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">נעילת ביטול פעילה — יש להשתמש במתג כדי להשבית אותה</string>
+    <string name="non_stop_mode">מצב רציף</string>
+    <string name="non_stop_mode_description">מסך השעון המעורר נשאר פתוח בזמן נודניק ובין שעונים מעוררים עוקבים, כדי שההגדרות המיוחדות ימשיכו לפעול בזמן ההמתנה.</string>
 </resources>

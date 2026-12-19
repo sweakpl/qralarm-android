@@ -257,4 +257,6 @@
     <string name="backup_import_failed">อ่านข้อมูลสำรองไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="standalone_app">แอปแยกต่างหาก</string>
     <string name="cancellation_lock_active_use_toggle_to_disable">ล็อกการยกเลิกเปิดอยู่ — ใช้ปุ่มสลับเพื่อปิด</string>
+    <string name="non_stop_mode">โหมดต่อเนื่อง</string>
+    <string name="non_stop_mode_description">คงหน้าจอการปลุกไว้ระหว่างเลื่อนปลุกและระหว่างการปลุกที่ตั้งต่อเนื่อง เพื่อให้การตั้งค่าพิเศษยังทำงานระหว่างรอ</string>
 </resources>
