@@ -21,7 +21,7 @@ val qrAlarmProChipFeatures = listOf(
         icon = { QRAlarmIcons.DoNotLeaveAlarm }
     ),
     ChipFeature(
-        titleResourceId = R.string.wait_guard,
+        titleResourceId = R.string.non_stop_mode,
         icon = { QRAlarmIcons.WaitGuard }
     ),
     ChipFeature(

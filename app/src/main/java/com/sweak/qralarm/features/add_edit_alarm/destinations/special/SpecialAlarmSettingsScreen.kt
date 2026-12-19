@@ -127,8 +127,8 @@ fun SpecialAlarmSettingsScreenContent(
                         onCheckedChange = {
                             onEvent(SpecialAlarmSettingsScreenUserEvent.TryUseSpecialAlarmSettings)
                         },
-                        title = stringResource(R.string.wait_guard),
-                        description = stringResource(R.string.wait_guard_description)
+                        title = stringResource(R.string.non_stop_mode),
+                        description = stringResource(R.string.non_stop_mode_description)
                     )
 
                     SettingDivider()

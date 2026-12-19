@@ -280,6 +280,6 @@
     <string name="backup_not_recognized">This file is not a QRAlarm backup.</string>
     <string name="backup_too_new">This backup was made with a newer version of QRAlarm. Update the app and try again.</string>
     <string name="backup_import_failed">Couldn\'t read the backup. Please try again.</string>
-    <string name="wait_guard">Non-stop mode</string>
-    <string name="wait_guard_description">Keep alarm screen up during snooze and between chained alarms, so that special settings keep working while you wait.</string>
+    <string name="non_stop_mode">Non-stop mode</string>
+    <string name="non_stop_mode_description">Keep alarm screen up during snooze and between chained alarms, so that special settings keep working while you wait.</string>
 </resources>
