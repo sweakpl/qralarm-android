@@ -5,11 +5,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import com.sweak.qralarm.core.designsystem.component.QRAlarmSwitch
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
@@ -24,7 +27,13 @@ fun ToggleSetting(
     description: String? = null,
     compactHeight: Boolean = false
 ) {
-    Box(modifier = modifier) {
+    Box(
+        modifier = modifier.toggleable(
+            value = isChecked,
+            onValueChange = onCheckedChange,
+            role = Role.Switch
+        )
+    ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
@@ -56,7 +65,8 @@ fun ToggleSetting(
 
             QRAlarmSwitch(
                 checked = isChecked,
-                onCheckedChange = onCheckedChange
+                onCheckedChange = null,
+                modifier = Modifier.minimumInteractiveComponentSize()
             )
         }
     }
