@@ -27,6 +27,7 @@ import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.component.QRAlarmRadioButton
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.components.BottomSheetContent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,14 +49,7 @@ fun ChooseGentleWakeUpDurationBottomSheet(
         onDismissRequest = { onDismissRequest(selectedGentleWakeUpDurationInSeconds) },
         sheetState = modalBottomSheetState
     ) {
-        Column(
-            modifier = Modifier
-                .padding(
-                    start = MaterialTheme.space.mediumLarge,
-                    end = MaterialTheme.space.mediumLarge,
-                    bottom = MaterialTheme.space.xLarge
-                )
-        ) {
+        BottomSheetContent {
             Text(
                 text = stringResource(R.string.gentle_wake_up),
                 style = MaterialTheme.typography.displaySmall,

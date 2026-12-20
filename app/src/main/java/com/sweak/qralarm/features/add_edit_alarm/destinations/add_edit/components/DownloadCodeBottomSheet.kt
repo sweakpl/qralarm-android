@@ -1,6 +1,5 @@
 package com.sweak.qralarm.features.add_edit_alarm.destinations.add_edit.components
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,6 +22,7 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.components.BottomSheetContent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,14 +39,7 @@ fun DownloadCodeBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = modalBottomSheetState
     ) {
-        Column(
-            modifier = Modifier
-                .padding(
-                    start = MaterialTheme.space.mediumLarge,
-                    end = MaterialTheme.space.mediumLarge,
-                    bottom = MaterialTheme.space.xLarge
-                )
-        ) {
+        BottomSheetContent {
             Text(
                 text = stringResource(R.string.download_your_qr_code),
                 style = MaterialTheme.typography.displaySmall,

@@ -26,6 +26,7 @@ import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.component.QRAlarmRadioButton
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.components.BottomSheetContent
 import com.sweak.qralarm.core.ui.compose_util.getCancelLockDurationString
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,14 +49,7 @@ fun ChooseCancelLockDurationBottomSheet(
         onDismissRequest = { onDismissRequest(selectedCancelLockDurationInMinutes) },
         sheetState = modalBottomSheetState
     ) {
-        Column(
-            modifier = Modifier
-                .padding(
-                    start = MaterialTheme.space.mediumLarge,
-                    end = MaterialTheme.space.mediumLarge,
-                    bottom = MaterialTheme.space.xLarge
-                )
-        ) {
+        BottomSheetContent {
             Text(
                 text = stringResource(R.string.cancellation_lock),
                 style = MaterialTheme.typography.displaySmall,

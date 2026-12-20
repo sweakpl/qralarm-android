@@ -2,6 +2,7 @@ package com.sweak.qralarm.features.add_edit_alarm.destinations.add_edit.componen
 
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,15 +26,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.sweak.qralarm.R
+import com.sweak.qralarm.core.designsystem.component.verticalScrollWithScrollbar
 import com.sweak.qralarm.core.designsystem.theme.ButterflyBush
 import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.ScreenLayout
+import com.sweak.qralarm.core.ui.adaptive.rememberScreenLayout
 
 @Composable
 fun DialerTimePickerDialog(
@@ -42,11 +46,14 @@ fun DialerTimePickerDialog(
     onDismissRequest: () -> Unit,
     onTimeConfirmed: (hourOfDay: Int, minute: Int) -> Unit
 ) {
+    val isHorizontalLayout = rememberScreenLayout() == ScreenLayout.TwoPane
+
     Dialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(
             dismissOnBackPress = true,
-            dismissOnClickOutside = true
+            dismissOnClickOutside = true,
+            usePlatformDefaultWidth = !isHorizontalLayout
         )
     ) {
         Surface(
@@ -56,7 +63,13 @@ fun DialerTimePickerDialog(
             },
             modifier = Modifier.clip(MaterialTheme.shapes.medium)
         ) {
-            Column(modifier = Modifier.wrapContentSize()) {
+            Column(
+                modifier = if (isHorizontalLayout) {
+                    Modifier.width(IntrinsicSize.Max)
+                } else {
+                    Modifier.wrapContentSize()
+                }
+            ) {
                 val timePickerState = rememberTimePickerState(
                     initialHour = initialHourOfDay,
                     initialMinute = initialMinute,
@@ -79,14 +92,28 @@ fun DialerTimePickerDialog(
                     )
                 } else TimePickerDefaults.colors()
 
-                TimePicker(
-                    state = timePickerState,
-                    colors = timePickerColors,
-                    layoutType = TimePickerLayoutType.Vertical,
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
-                        .padding(top = MaterialTheme.space.medium)
                         .align(Alignment.CenterHorizontally)
-                )
+                        .weight(1f, fill = false)
+                        .verticalScrollWithScrollbar()
+                ) {
+                    TimePicker(
+                        state = timePickerState,
+                        colors = timePickerColors,
+                        layoutType = if (isHorizontalLayout) {
+                            TimePickerLayoutType.Horizontal
+                        } else {
+                            TimePickerLayoutType.Vertical
+                        },
+                        modifier = Modifier.padding(
+                            start = MaterialTheme.space.medium,
+                            top = MaterialTheme.space.medium,
+                            end = MaterialTheme.space.medium
+                        )
+                    )
+                }
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -133,7 +160,7 @@ fun DialerTimePickerDialog(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun DialerTimePickerDialogPreview() {
     QRAlarmTheme {

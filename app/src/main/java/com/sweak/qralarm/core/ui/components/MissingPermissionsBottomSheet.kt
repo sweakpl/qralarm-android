@@ -55,14 +55,7 @@ fun MissingPermissionsBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = modalBottomSheetState
     ) {
-        Column(
-            modifier = Modifier
-                .padding(
-                    start = MaterialTheme.space.mediumLarge,
-                    end = MaterialTheme.space.mediumLarge,
-                    bottom = MaterialTheme.space.xLarge
-                )
-        ) {
+        BottomSheetContent {
             Text(
                 text = stringResource(R.string.permissions_required),
                 style = MaterialTheme.typography.displaySmall,

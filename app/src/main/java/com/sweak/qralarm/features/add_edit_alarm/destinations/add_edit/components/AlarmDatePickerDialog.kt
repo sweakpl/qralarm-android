@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
@@ -22,14 +23,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.sweak.qralarm.R
+import com.sweak.qralarm.core.designsystem.component.verticalScrollWithScrollbar
 import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptiveDefaults
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 import com.sweak.qralarm.core.ui.getEarliestOnlyOnceAlarmDate
 import java.time.Instant
 import java.time.ZoneId
@@ -85,6 +88,7 @@ fun AlarmDatePickerDialog(
                 else colorScheme.surfaceContainerHigh
             },
             modifier = Modifier
+                .widthIn(max = AdaptiveDefaults.MaxContentWidth)
                 .fillMaxWidth()
                 .clip(MaterialTheme.shapes.medium)
         ) {
@@ -116,7 +120,10 @@ fun AlarmDatePickerDialog(
                     title = null,
                     headline = null,
                     showModeToggle = false,
-                    modifier = Modifier.padding(top = MaterialTheme.space.medium)
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .verticalScrollWithScrollbar()
+                        .padding(top = MaterialTheme.space.medium)
                 )
 
                 Row(
@@ -173,7 +180,7 @@ fun AlarmDatePickerDialog(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun AlarmDatePickerDialogPreview() {
     QRAlarmTheme {

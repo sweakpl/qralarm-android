@@ -20,13 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 
 @Composable
 fun QRAlarmDialog(
@@ -73,11 +73,14 @@ fun QRAlarmDialog(
                     Text(
                         text = message,
                         style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.padding(
-                            start = MaterialTheme.space.medium,
-                            top = MaterialTheme.space.small,
-                            end = MaterialTheme.space.medium
-                        )
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .verticalScrollWithScrollbar()
+                            .padding(
+                                start = MaterialTheme.space.medium,
+                                top = MaterialTheme.space.small,
+                                end = MaterialTheme.space.medium
+                            )
                     )
                 }
 
@@ -126,13 +129,13 @@ fun QRAlarmDialog(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun DialogPreview() {
     QRAlarmTheme {
         QRAlarmDialog(
             title = "Example Dialog",
-            message = "Example dialog's body is here.",
+            message = List(20) { "Example dialog's body is here." }.joinToString(" "),
             onDismissRequest = { /* no-op */ },
             onPositiveClick = { /* no-op */ },
             positiveButtonText = "Yes",

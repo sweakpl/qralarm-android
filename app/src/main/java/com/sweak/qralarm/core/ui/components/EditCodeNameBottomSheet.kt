@@ -1,6 +1,5 @@
 package com.sweak.qralarm.core.ui.components
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -63,14 +62,7 @@ fun EditCodeNameBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = modalBottomSheetState
     ) {
-        Column(
-            modifier = Modifier
-                .padding(
-                    start = MaterialTheme.space.mediumLarge,
-                    end = MaterialTheme.space.mediumLarge,
-                    bottom = MaterialTheme.space.xLarge
-                )
-        ) {
+        BottomSheetContent {
             Text(
                 text = stringResource(R.string.edit_code_name),
                 style = MaterialTheme.typography.displaySmall,

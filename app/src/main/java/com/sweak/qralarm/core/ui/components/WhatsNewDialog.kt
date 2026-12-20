@@ -16,14 +16,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.sweak.qralarm.R
+import com.sweak.qralarm.core.designsystem.component.verticalScrollWithScrollbar
 import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 
 private data class WhatsNewEntry(
     val text: String,
@@ -64,6 +65,8 @@ fun WhatsNewDialog(onDismissRequest: () -> Unit) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(MaterialTheme.space.small),
                     modifier = Modifier
+                        .weight(1f, fill = false)
+                        .verticalScrollWithScrollbar()
                         .padding(
                             start = MaterialTheme.space.medium,
                             top = MaterialTheme.space.small,
@@ -134,7 +137,7 @@ private fun WhatsNewEntryItem(entry: WhatsNewEntry) {
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun WhatsNewDialogPreview() {
     QRAlarmTheme {

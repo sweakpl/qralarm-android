@@ -7,11 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -43,6 +41,7 @@ import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
 import com.sweak.qralarm.core.domain.alarm.Alarm.Ringtone
+import com.sweak.qralarm.core.ui.components.BottomSheetContent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -77,14 +76,7 @@ fun ChooseAlarmRingtoneConfigDialogBottomSheet(
         },
         sheetState = modalBottomSheetState
     ) {
-        Column(
-            modifier = Modifier
-                .padding(
-                    start = MaterialTheme.space.mediumLarge,
-                    end = MaterialTheme.space.mediumLarge,
-                    bottom = MaterialTheme.space.xLarge
-                )
-        ) {
+        BottomSheetContent {
             Text(
                 text = stringResource(R.string.ringtone),
                 style = MaterialTheme.typography.displaySmall,
@@ -147,11 +139,7 @@ fun ChooseAlarmRingtoneConfigDialogBottomSheet(
                 modifier = Modifier.padding(vertical = MaterialTheme.space.mediumLarge)
             )
 
-            Column(
-                modifier = Modifier
-                    .selectableGroup()
-                    .verticalScroll(state = rememberScrollState())
-            ) {
+            Column(modifier = Modifier.selectableGroup()) {
                 availableRingtonesWithPlaybackState.forEach { (alarmRingtone, playbackState) ->
                     Row(
                         horizontalArrangement = Arrangement.SpaceBetween,
