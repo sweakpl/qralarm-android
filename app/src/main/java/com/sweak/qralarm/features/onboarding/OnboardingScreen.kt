@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
@@ -28,12 +27,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.theme.BlueZodiac
 import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.features.onboarding.how_it_works.HowItWorksPage
 import com.sweak.qralarm.features.onboarding.oversleeping_problem.OversleepingProblemPage
 import com.sweak.qralarm.features.onboarding.permissions.PermissionsPage
@@ -129,7 +129,7 @@ fun OnboardingScreen(
                     }
                 },
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .adaptiveContentWidth()
                     .padding(
                         start = MaterialTheme.space.mediumLarge,
                         end = MaterialTheme.space.mediumLarge,
@@ -145,7 +145,7 @@ fun OnboardingScreen(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun OnboardingScreenPreview() {
     QRAlarmTheme {

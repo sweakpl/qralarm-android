@@ -8,7 +8,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -25,7 +24,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.net.toUri
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
@@ -33,6 +31,8 @@ import com.sweak.qralarm.core.designsystem.theme.BlueZodiac
 import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.features.menu.components.MenuEntry
 
 @Composable
@@ -149,7 +149,7 @@ fun MenuScreenContent(
             Column(
                 modifier = Modifier
                     .padding(paddingValues = paddingValues)
-                    .fillMaxWidth()
+                    .adaptiveContentWidth()
             ) {
                 MenuEntry(
                     title = stringResource(R.string.optimization_guide),
@@ -195,7 +195,7 @@ fun MenuScreenContent(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun MenuScreenContentPreview() {
     QRAlarmTheme {
