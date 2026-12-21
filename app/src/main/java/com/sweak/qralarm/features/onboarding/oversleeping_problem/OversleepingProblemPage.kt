@@ -9,9 +9,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.AdaptiveScreen
+import com.sweak.qralarm.core.ui.adaptive.TwoPaneRow
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.features.onboarding.oversleeping_problem.components.SoundsFamiliarCard
 import com.sweak.qralarm.features.onboarding.oversleeping_problem.components.StatisticCard
 
@@ -20,10 +23,26 @@ fun OversleepingProblemPage(
     isActive: Boolean,
     modifier: Modifier = Modifier
 ) {
+    AdaptiveScreen(
+        singlePane = {
+            OversleepingProblemPageSinglePane(isActive = isActive, modifier = modifier)
+        },
+        twoPane = {
+            OversleepingProblemPageTwoPane(isActive = isActive, modifier = modifier)
+        }
+    )
+}
+
+@Composable
+private fun OversleepingProblemPageSinglePane(
+    isActive: Boolean,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .adaptiveContentWidth()
             .padding(
                 start = MaterialTheme.space.medium,
                 top = MaterialTheme.space.xLarge,
@@ -43,8 +62,34 @@ fun OversleepingProblemPage(
     }
 }
 
+@Composable
+private fun OversleepingProblemPageTwoPane(
+    isActive: Boolean,
+    modifier: Modifier = Modifier
+) {
+    TwoPaneRow(
+        start = {
+            StatisticCard(
+                isActive = isActive,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = MaterialTheme.space.medium)
+            )
+        },
+        end = {
+            SoundsFamiliarCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = MaterialTheme.space.medium)
+            )
+        },
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = MaterialTheme.space.mediumLarge)
+    )
+}
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun OversleepingProblemPagePreview() {
     QRAlarmTheme {

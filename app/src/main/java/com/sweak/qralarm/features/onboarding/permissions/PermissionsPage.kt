@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,6 +39,10 @@ import com.sweak.qralarm.core.designsystem.component.QRAlarmDialog
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.AdaptiveScreen
+import com.sweak.qralarm.core.ui.adaptive.TwoPaneRow
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.compose_util.OnResume
 import com.sweak.qralarm.features.onboarding.permissions.components.PermissionCard
 import com.sweak.qralarm.features.onboarding.permissions.util.PermissionsPagePermissionKey
@@ -187,104 +190,14 @@ private fun PermissionsPageContent(
     onEvent: (PermissionsPageUserEvent) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(
-                start = MaterialTheme.space.medium,
-                top = MaterialTheme.space.xLarge,
-                end = MaterialTheme.space.medium,
-                bottom = MaterialTheme.space.small
-            )
-    ) {
-        Text(
-            text = stringResource(R.string.almost_ready),
-            style = MaterialTheme.typography.displayLarge,
-            modifier = Modifier.padding(bottom = MaterialTheme.space.small)
-        )
-
-        Text(
-            text = stringResource(R.string.permissions_screen_description),
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(bottom = MaterialTheme.space.mediumLarge)
-        )
-
-        Card(modifier = Modifier.fillMaxWidth()) {
-            PermissionCard(
-                icon = QRAlarmIcons.Camera,
-                iconContentDescription = stringResource(R.string.content_description_camera_icon),
-                title = stringResource(R.string.camera),
-                subtitle = stringResource(R.string.camera_usage),
-                isGranted = state.cameraPermissionGranted,
-                isClickable = !state.cameraPermissionGranted,
-                onClick = { onEvent(PermissionsPageUserEvent.CameraPermissionClicked) },
-                showDivider = true
-            )
-
-            if (state.alarmsPermissionVisible) {
-                PermissionCard(
-                    icon = QRAlarmIcons.Alarm,
-                    iconContentDescription = stringResource(
-                        R.string.content_description_alarm_icon
-                    ),
-                    title = stringResource(R.string.alarms),
-                    subtitle = stringResource(R.string.alarms_usage),
-                    isGranted = state.alarmsPermissionGranted,
-                    isClickable = !state.alarmsPermissionGranted,
-                    onClick = { onEvent(PermissionsPageUserEvent.AlarmsPermissionClicked) },
-                    showDivider = true
-                )
-            }
-
-            if (state.notificationsPermissionVisible) {
-                PermissionCard(
-                    icon = QRAlarmIcons.Notification,
-                    iconContentDescription = stringResource(
-                        R.string.content_description_notification_icon
-                    ),
-                    title = stringResource(R.string.notifications),
-                    subtitle = stringResource(R.string.notifications_usage),
-                    isGranted = state.notificationsPermissionGranted,
-                    isClickable = !state.notificationsPermissionGranted,
-                    onClick = { onEvent(PermissionsPageUserEvent.NotificationsPermissionClicked) },
-                    showDivider = true
-                )
-            }
-
-            if (state.fullScreenIntentPermissionVisible) {
-                PermissionCard(
-                    icon = QRAlarmIcons.FullScreen,
-                    iconContentDescription = stringResource(
-                        R.string.content_description_full_screen_icon
-                    ),
-                    title = stringResource(R.string.full_screen_display),
-                    subtitle = stringResource(R.string.full_screen_display_usage),
-                    isGranted = state.fullScreenIntentPermissionGranted,
-                    isClickable = !state.fullScreenIntentPermissionGranted,
-                    onClick = {
-                        onEvent(PermissionsPageUserEvent.FullScreenIntentPermissionClicked)
-                    },
-                    showDivider = true
-                )
-            }
-
-            PermissionCard(
-                icon = QRAlarmIcons.AutomaticSettings,
-                iconContentDescription = stringResource(
-                    R.string.content_description_automatic_settings_icon
-                ),
-                title = stringResource(R.string.background_work),
-                subtitle = stringResource(R.string.enable_background_work_description),
-                isGranted = state.backgroundWorkPermissionGranted,
-                isClickable = !state.backgroundWorkPermissionGranted,
-                onClick = { onEvent(PermissionsPageUserEvent.BackgroundWorkPermissionClicked) },
-                showDivider = false
-            )
+    AdaptiveScreen(
+        singlePane = {
+            PermissionsPageSinglePane(state = state, onEvent = onEvent, modifier = modifier)
+        },
+        twoPane = {
+            PermissionsPageTwoPane(state = state, onEvent = onEvent, modifier = modifier)
         }
-
-        Spacer(modifier = Modifier.height(MaterialTheme.space.medium))
-    }
+    )
 
     if (state.isCameraPermissionDeniedDialogVisible) {
         QRAlarmDialog(
@@ -325,7 +238,158 @@ private fun PermissionsPageContent(
     }
 }
 
-@Preview
+@Composable
+private fun PermissionsPageSinglePane(
+    state: PermissionsPageState,
+    onEvent: (PermissionsPageUserEvent) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .adaptiveContentWidth()
+            .padding(
+                start = MaterialTheme.space.medium,
+                top = MaterialTheme.space.xLarge,
+                end = MaterialTheme.space.medium,
+                bottom = MaterialTheme.space.small
+            )
+    ) {
+        PermissionsTexts(
+            modifier = Modifier.padding(bottom = MaterialTheme.space.mediumLarge)
+        )
+
+        PermissionsList(state = state, onEvent = onEvent)
+
+        Spacer(modifier = Modifier.height(MaterialTheme.space.medium))
+    }
+}
+
+@Composable
+private fun PermissionsPageTwoPane(
+    state: PermissionsPageState,
+    onEvent: (PermissionsPageUserEvent) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    TwoPaneRow(
+        start = {
+            PermissionsTexts(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = MaterialTheme.space.medium)
+            )
+        },
+        end = {
+            PermissionsList(
+                state = state,
+                onEvent = onEvent,
+                modifier = Modifier.padding(vertical = MaterialTheme.space.medium)
+            )
+        },
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = MaterialTheme.space.mediumLarge)
+    )
+}
+
+@Composable
+private fun PermissionsTexts(modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(
+            text = stringResource(R.string.almost_ready),
+            style = MaterialTheme.typography.displayLarge,
+            modifier = Modifier.padding(bottom = MaterialTheme.space.small)
+        )
+
+        Text(
+            text = stringResource(R.string.permissions_screen_description),
+            style = MaterialTheme.typography.bodyLarge
+        )
+    }
+}
+
+@Composable
+private fun PermissionsList(
+    state: PermissionsPageState,
+    onEvent: (PermissionsPageUserEvent) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(modifier = modifier.fillMaxWidth()) {
+        PermissionCard(
+            icon = QRAlarmIcons.Camera,
+            iconContentDescription = stringResource(R.string.content_description_camera_icon),
+            title = stringResource(R.string.camera),
+            subtitle = stringResource(R.string.camera_usage),
+            isGranted = state.cameraPermissionGranted,
+            isClickable = !state.cameraPermissionGranted,
+            onClick = { onEvent(PermissionsPageUserEvent.CameraPermissionClicked) },
+            showDivider = true
+        )
+
+        if (state.alarmsPermissionVisible) {
+            PermissionCard(
+                icon = QRAlarmIcons.Alarm,
+                iconContentDescription = stringResource(
+                    R.string.content_description_alarm_icon
+                ),
+                title = stringResource(R.string.alarms),
+                subtitle = stringResource(R.string.alarms_usage),
+                isGranted = state.alarmsPermissionGranted,
+                isClickable = !state.alarmsPermissionGranted,
+                onClick = { onEvent(PermissionsPageUserEvent.AlarmsPermissionClicked) },
+                showDivider = true
+            )
+        }
+
+        if (state.notificationsPermissionVisible) {
+            PermissionCard(
+                icon = QRAlarmIcons.Notification,
+                iconContentDescription = stringResource(
+                    R.string.content_description_notification_icon
+                ),
+                title = stringResource(R.string.notifications),
+                subtitle = stringResource(R.string.notifications_usage),
+                isGranted = state.notificationsPermissionGranted,
+                isClickable = !state.notificationsPermissionGranted,
+                onClick = { onEvent(PermissionsPageUserEvent.NotificationsPermissionClicked) },
+                showDivider = true
+            )
+        }
+
+        if (state.fullScreenIntentPermissionVisible) {
+            PermissionCard(
+                icon = QRAlarmIcons.FullScreen,
+                iconContentDescription = stringResource(
+                    R.string.content_description_full_screen_icon
+                ),
+                title = stringResource(R.string.full_screen_display),
+                subtitle = stringResource(R.string.full_screen_display_usage),
+                isGranted = state.fullScreenIntentPermissionGranted,
+                isClickable = !state.fullScreenIntentPermissionGranted,
+                onClick = {
+                    onEvent(PermissionsPageUserEvent.FullScreenIntentPermissionClicked)
+                },
+                showDivider = true
+            )
+        }
+
+        PermissionCard(
+            icon = QRAlarmIcons.AutomaticSettings,
+            iconContentDescription = stringResource(
+                R.string.content_description_automatic_settings_icon
+            ),
+            title = stringResource(R.string.background_work),
+            subtitle = stringResource(R.string.enable_background_work_description),
+            isGranted = state.backgroundWorkPermissionGranted,
+            isClickable = !state.backgroundWorkPermissionGranted,
+            onClick = { onEvent(PermissionsPageUserEvent.BackgroundWorkPermissionClicked) },
+            showDivider = false
+        )
+    }
+}
+
+@AdaptivePreviews
 @Composable
 private fun PermissionsPageContentPreview() {
     QRAlarmTheme {

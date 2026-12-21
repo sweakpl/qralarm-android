@@ -1,6 +1,5 @@
 package com.sweak.qralarm.features.onboarding.social_proof
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,14 +9,16 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.AdaptiveScreen
+import com.sweak.qralarm.core.ui.adaptive.TwoPaneRow
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.features.onboarding.social_proof.components.ReviewsCarousel
 
 @Composable
@@ -25,8 +26,18 @@ fun SocialProofPage(
     isActive: Boolean,
     modifier: Modifier = Modifier
 ) {
+    AdaptiveScreen(
+        singlePane = { SocialProofPageSinglePane(isActive = isActive, modifier = modifier) },
+        twoPane = { SocialProofPageTwoPane(isActive = isActive, modifier = modifier) }
+    )
+}
+
+@Composable
+private fun SocialProofPageSinglePane(
+    isActive: Boolean,
+    modifier: Modifier = Modifier
+) {
     Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
@@ -35,29 +46,61 @@ fun SocialProofPage(
                 bottom = MaterialTheme.space.small
             )
     ) {
-        Text(
-            text = stringResource(R.string.thousands_of_mornings_changed),
-            style = MaterialTheme.typography.displayLarge,
-            textAlign = TextAlign.Center,
+        SocialProofTitle(
             modifier = Modifier
+                .adaptiveContentWidth()
                 .padding(
                     start = MaterialTheme.space.mediumLarge,
                     end = MaterialTheme.space.mediumLarge,
                     bottom = MaterialTheme.space.mediumLarge
                 )
-                .fillMaxWidth()
         )
 
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            ReviewsCarousel(isActive = isActive)
-        }
+        ReviewsCarousel(
+            isActive = isActive,
+            modifier = Modifier.adaptiveContentWidth()
+        )
     }
 }
 
-@Preview
+@Composable
+private fun SocialProofPageTwoPane(
+    isActive: Boolean,
+    modifier: Modifier = Modifier
+) {
+    TwoPaneRow(
+        start = {
+            SocialProofTitle(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        start = MaterialTheme.space.mediumLarge,
+                        top = MaterialTheme.space.medium,
+                        bottom = MaterialTheme.space.medium
+                    )
+            )
+        },
+        end = {
+            ReviewsCarousel(
+                isActive = isActive,
+                modifier = Modifier.padding(vertical = MaterialTheme.space.medium)
+            )
+        },
+        modifier = modifier.fillMaxSize()
+    )
+}
+
+@Composable
+private fun SocialProofTitle(modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(R.string.thousands_of_mornings_changed),
+        style = MaterialTheme.typography.displayLarge,
+        textAlign = TextAlign.Center,
+        modifier = modifier
+    )
+}
+
+@AdaptivePreviews
 @Composable
 private fun SocialProofPagePreview() {
     QRAlarmTheme {
