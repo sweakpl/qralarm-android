@@ -16,6 +16,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
+import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 import com.sweak.qralarm.core.ui.components.code_scanner.compose.CodeScanner
 import com.sweak.qralarm.core.ui.compose_util.ObserveAsEvents
 import com.sweak.qralarm.features.disable_alarm_scanner.components.Toast
@@ -107,5 +109,16 @@ fun DisableAlarmScannerScreenContent(
         exit = fadeOut()
     ) {
         Toast(stringResource(R.string.incorrect_code_scanned))
+    }
+}
+
+@AdaptivePreviews
+@Composable
+private fun DisableAlarmScannerScreenContentPreview() {
+    QRAlarmTheme {
+        DisableAlarmScannerScreenContent(
+            state = DisableAlarmScannerScreenState(codeName = "Coffee bag code"),
+            onEvent = {}
+        )
     }
 }

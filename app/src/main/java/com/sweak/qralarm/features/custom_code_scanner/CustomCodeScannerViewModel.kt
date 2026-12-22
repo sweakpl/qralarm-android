@@ -14,6 +14,8 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,6 +36,8 @@ class CustomCodeScannerViewModel @AssistedInject constructor(
         fun create(shouldScanForDefaultCode: Boolean): CustomCodeScannerViewModel
     }
 
+    private var cameraJob: Job? = null
+
     private var _state = MutableStateFlow(CustomCodeScannerScreenState())
     var state = _state.asStateFlow()
 
@@ -44,23 +48,28 @@ class CustomCodeScannerViewModel @AssistedInject constructor(
 
     fun onEvent(event: CustomCodeScannerScreenUserEvent) {
         when (event) {
-            is CustomCodeScannerScreenUserEvent.InitializeCamera -> viewModelScope.launch {
-                try {
-                    codeScannerCamera.run(
-                        context = event.appContext,
-                        lifecycleOwner = event.lifecycleOwner,
-                        windowInfo = event.windowInfo,
-                        analyzer = getCodeAnalyzer(),
-                        onSurfaceRequest = { surfaceRequest ->
-                            _state.update { currentState ->
-                                currentState.copy(surfaceRequest = surfaceRequest)
+            is CustomCodeScannerScreenUserEvent.InitializeCamera -> {
+                val previousCameraJob = cameraJob
+                cameraJob = viewModelScope.launch {
+                    previousCameraJob?.cancelAndJoin()
+
+                    try {
+                        codeScannerCamera.run(
+                            context = event.appContext,
+                            lifecycleOwner = event.lifecycleOwner,
+                            windowInfo = event.windowInfo,
+                            analyzer = getCodeAnalyzer(),
+                            onSurfaceRequest = { surfaceRequest ->
+                                _state.update { currentState ->
+                                    currentState.copy(surfaceRequest = surfaceRequest)
+                                }
                             }
-                        }
-                    )
-                } catch (_: CodeScannerCameraInitializationException) {
-                    backendEventsChannel.send(
-                        CustomCodeScannerScreenBackendEvent.CameraInitializationError
-                    )
+                        )
+                    } catch (_: CodeScannerCameraInitializationException) {
+                        backendEventsChannel.send(
+                            CustomCodeScannerScreenBackendEvent.CameraInitializationError
+                        )
+                    }
                 }
             }
 

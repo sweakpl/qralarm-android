@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +29,8 @@ import androidx.compose.ui.res.stringResource
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.ScreenLayout
+import com.sweak.qralarm.core.ui.adaptive.rememberScreenLayout
 import com.sweak.qralarm.core.ui.components.CodeNameChip
 import com.sweak.qralarm.core.ui.components.code_scanner.ScanOverlay
 
@@ -67,8 +70,11 @@ fun CodeScanner(
                             MaterialTheme.space.mediumLarge
                 )
         ) {
+            val isTwoPane = rememberScreenLayout() == ScreenLayout.TwoPane
+
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 IconButton(onClick = onCloseClicked) {
@@ -78,6 +84,15 @@ fun CodeScanner(
                             stringResource(R.string.content_description_close_icon),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(MaterialTheme.space.xLarge)
+                    )
+                }
+
+                if (isTwoPane) {
+                    CodeName(
+                        codeName = codeName,
+                        modifier = Modifier
+                            .weight(1f)
+                            .wrapContentWidth()
                     )
                 }
 
@@ -94,14 +109,27 @@ fun CodeScanner(
                 }
             }
 
-            AnimatedVisibility(
-                visible = codeName != null,
-                enter = fadeIn(),
-                exit = fadeOut(),
-                modifier = Modifier.padding(top = MaterialTheme.space.medium)
-            ) {
-                CodeNameChip(codeName = codeName ?: "")
+            if (!isTwoPane) {
+                CodeName(
+                    codeName = codeName,
+                    modifier = Modifier.padding(top = MaterialTheme.space.medium)
+                )
             }
         }
+    }
+}
+
+@Composable
+private fun CodeName(
+    codeName: String?,
+    modifier: Modifier = Modifier
+) {
+    AnimatedVisibility(
+        visible = codeName != null,
+        enter = fadeIn(),
+        exit = fadeOut(),
+        modifier = modifier
+    ) {
+        CodeNameChip(codeName = codeName ?: "")
     }
 }

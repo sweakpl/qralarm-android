@@ -55,6 +55,7 @@
 
         <activity
             android:name=".alarm.activity.AlarmActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:launchMode="singleTop"

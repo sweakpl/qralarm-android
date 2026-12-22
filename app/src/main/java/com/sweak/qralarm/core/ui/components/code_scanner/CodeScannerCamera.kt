@@ -1,7 +1,11 @@
 package com.sweak.qralarm.core.ui.components.code_scanner
 
 import android.content.Context
+import android.hardware.display.DisplayManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.view.Display
 import androidx.annotation.MainThread
 import androidx.camera.camera2.Camera2Config
 import androidx.camera.core.Camera
@@ -46,6 +50,20 @@ class CodeScannerCamera @Inject constructor() {
         val imageAnalysisUseCase = getImageAnalysisUseCase()
         val analyzerExecutor = Executors.newSingleThreadExecutor()
         var processCameraProvider: ProcessCameraProvider? = null
+        val displayManager = context.getSystemService(DisplayManager::class.java)
+        val displayListener = object : DisplayManager.DisplayListener {
+            override fun onDisplayChanged(displayId: Int) {
+                if (displayId != Display.DEFAULT_DISPLAY) return
+
+                val rotation = displayManager.getDisplay(displayId)?.rotation ?: return
+                previewUseCase.targetRotation = rotation
+                imageAnalysisUseCase.targetRotation = rotation
+            }
+
+            override fun onDisplayAdded(displayId: Int) = Unit
+
+            override fun onDisplayRemoved(displayId: Int) = Unit
+        }
 
         try {
             imageAnalysisUseCase.setAnalyzer(analyzerExecutor, analyzer)
@@ -66,6 +84,9 @@ class CodeScannerCamera @Inject constructor() {
                     imageAnalysisUseCase
                 ).apply {
                     configureAutoFocus(windowInfo)
+                    if (isTorchEnabled) {
+                        cameraControl.enableTorch(true)
+                    }
                 }
             } catch (exception: Exception) {
                 throw if (exception.isCameraInitializationError()) {
@@ -75,8 +96,14 @@ class CodeScannerCamera @Inject constructor() {
                 }
             }
 
+            displayManager.registerDisplayListener(
+                displayListener,
+                Handler(Looper.getMainLooper())
+            )
+
             awaitCancellation()
         } finally {
+            displayManager.unregisterDisplayListener(displayListener)
             // A newer scanner may have taken the camera over by now (its unbindAll() on start
             // removed our use cases), so release only what is still ours to not stop its camera.
             if (processCameraProvider?.isBound(imageAnalysisUseCase) == true) {

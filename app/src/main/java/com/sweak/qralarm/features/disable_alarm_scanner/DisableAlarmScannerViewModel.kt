@@ -14,6 +14,8 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -45,6 +47,8 @@ class DisableAlarmScannerViewModel @AssistedInject constructor(
 
     private var shouldScan = true
 
+    private var cameraJob: Job? = null
+
     private var _state = MutableStateFlow(DisableAlarmScannerScreenState())
     val state = _state.asStateFlow()
 
@@ -68,23 +72,28 @@ class DisableAlarmScannerViewModel @AssistedInject constructor(
 
     fun onEvent(event: DisableAlarmScannerScreenUserEvent) {
         when (event) {
-            is DisableAlarmScannerScreenUserEvent.InitializeCamera -> viewModelScope.launch {
-                try {
-                    codeScannerCamera.run(
-                        context = event.appContext,
-                        lifecycleOwner = event.lifecycleOwner,
-                        windowInfo = event.windowInfo,
-                        analyzer = getCodeAnalyzer(),
-                        onSurfaceRequest = { surfaceRequest ->
-                            _state.update { currentState ->
-                                currentState.copy(surfaceRequest = surfaceRequest)
+            is DisableAlarmScannerScreenUserEvent.InitializeCamera -> {
+                val previousCameraJob = cameraJob
+                cameraJob = viewModelScope.launch {
+                    previousCameraJob?.cancelAndJoin()
+
+                    try {
+                        codeScannerCamera.run(
+                            context = event.appContext,
+                            lifecycleOwner = event.lifecycleOwner,
+                            windowInfo = event.windowInfo,
+                            analyzer = getCodeAnalyzer(),
+                            onSurfaceRequest = { surfaceRequest ->
+                                _state.update { currentState ->
+                                    currentState.copy(surfaceRequest = surfaceRequest)
+                                }
                             }
-                        }
-                    )
-                } catch (_: CodeScannerCameraInitializationException) {
-                    backendEventsChannel.send(
-                        DisableAlarmScannerScreenBackendEvent.CameraInitializationError
-                    )
+                        )
+                    } catch (_: CodeScannerCameraInitializationException) {
+                        backendEventsChannel.send(
+                            DisableAlarmScannerScreenBackendEvent.CameraInitializationError
+                        )
+                    }
                 }
             }
 

@@ -1,7 +1,6 @@
 package com.sweak.qralarm.features.alarm
 
 import android.content.Intent
-import android.content.res.Configuration
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -29,7 +28,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -43,6 +41,11 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.AdaptiveScreen
+import com.sweak.qralarm.core.ui.adaptive.FillOrScrollColumn
+import com.sweak.qralarm.core.ui.adaptive.TwoPaneRow
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.components.CodeNameChip
 import com.sweak.qralarm.core.ui.components.MissingPermissionsBottomSheet
 import com.sweak.qralarm.core.ui.compose_util.ObserveAsEvents
@@ -159,81 +162,28 @@ private fun AlarmScreenContent(
                 )
                 .padding(paddingValues = paddingValues)
         ) {
-            Column(
-                verticalArrangement = Arrangement.SpaceEvenly,
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxSize()
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    AnimatedVisibility(
-                        visible = state.codeName != null,
-                        modifier = Modifier.padding(bottom = MaterialTheme.space.large)
+            AdaptiveScreen(
+                singlePane = {
+                    FillOrScrollColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.SpaceEvenly,
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        CodeNameChip(codeName = state.codeName ?: "")
-                    }
+                        AlarmInfo(state = state)
 
-                    AnimatedVisibility(visible = state.alarmLabel != null) {
-                        Text(
-                            text = state.alarmLabel?.asString() ?: "",
-                            textAlign = TextAlign.Center,
-                            style = MaterialTheme.typography.displayLarge,
-                            modifier = Modifier.padding(bottom = MaterialTheme.space.xLarge)
-                        )
+                        AlarmActions(state = state, onEvent = onEvent)
                     }
-
-                    Text(
-                        text = getTimeString(
-                            timeInMillis = state.timeToShow,
-                            is24HourFormat = DateFormat.is24HourFormat(LocalContext.current)
-                        ),
-                        style = MaterialTheme.typography.displayLarge.copy(fontSize = 64.sp),
-                        maxLines = 1
+                },
+                twoPane = {
+                    TwoPaneRow(
+                        start = { AlarmInfo(state = state) },
+                        end = { AlarmActions(state = state, onEvent = onEvent) },
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = MaterialTheme.space.medium)
                     )
                 }
-
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Button(
-                        onClick = { onEvent(AlarmScreenUserEvent.StopAlarmClicked) },
-                        enabled = state.isInteractionEnabled
-                    ) {
-                        Text(
-                            text = stringResource(R.string.stop),
-                            style = MaterialTheme.typography.displayLarge,
-                            autoSize = TextAutoSize.StepBased(
-                                minFontSize = MaterialTheme.typography.displaySmall.fontSize,
-                                maxFontSize = MaterialTheme.typography.displayLarge.fontSize
-                            ),
-                            maxLines = 1,
-                            modifier = Modifier
-                                .padding(
-                                    vertical = MaterialTheme.space.mediumLarge,
-                                    horizontal = MaterialTheme.space.xxLarge
-                                )
-                        )
-                    }
-
-                    AnimatedVisibility(visible = state.isSnoozeAvailable) {
-                        val snoozeButtonColor =
-                            if (MaterialTheme.isQRAlarmTheme) Color.White
-                            else LocalContentColor.current
-
-                        TextButton(
-                            onClick = { onEvent(AlarmScreenUserEvent.SnoozeAlarmClicked) },
-                            enabled = state.isInteractionEnabled,
-                            colors = ButtonDefaults.textButtonColors(
-                                contentColor = snoozeButtonColor
-                            ),
-                            modifier = Modifier.padding(top = MaterialTheme.space.medium)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.snooze_capitals),
-                                style = MaterialTheme.typography.displaySmall,
-                                modifier = Modifier.padding(all = MaterialTheme.space.small)
-                            )
-                        }
-                    }
-                }
-            }
+            )
 
             if (state.isEmergencyAvailable) {
                 IconButton(
@@ -278,7 +228,92 @@ private fun AlarmScreenContent(
     }
 }
 
-@Preview(uiMode = Configuration.UI_MODE_TYPE_NORMAL)
+@Composable
+private fun AlarmInfo(state: AlarmScreenState) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.adaptiveContentWidth()
+    ) {
+        AnimatedVisibility(
+            visible = state.codeName != null,
+            modifier = Modifier.padding(bottom = MaterialTheme.space.large)
+        ) {
+            CodeNameChip(codeName = state.codeName ?: "")
+        }
+
+        AnimatedVisibility(visible = state.alarmLabel != null) {
+            Text(
+                text = state.alarmLabel?.asString() ?: "",
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.displayLarge,
+                modifier = Modifier.padding(bottom = MaterialTheme.space.xLarge)
+            )
+        }
+
+        Text(
+            text = getTimeString(
+                timeInMillis = state.timeToShow,
+                is24HourFormat = DateFormat.is24HourFormat(LocalContext.current)
+            ),
+            style = MaterialTheme.typography.displayLarge.copy(fontSize = 64.sp),
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
+private fun AlarmActions(
+    state: AlarmScreenState,
+    onEvent: (AlarmScreenUserEvent) -> Unit
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.adaptiveContentWidth()
+    ) {
+        Button(
+            onClick = { onEvent(AlarmScreenUserEvent.StopAlarmClicked) },
+            enabled = state.isInteractionEnabled
+        ) {
+            Text(
+                text = stringResource(R.string.stop),
+                style = MaterialTheme.typography.displayLarge,
+                autoSize = TextAutoSize.StepBased(
+                    minFontSize = MaterialTheme.typography.displaySmall.fontSize,
+                    maxFontSize = MaterialTheme.typography.displayLarge.fontSize
+                ),
+                maxLines = 1,
+                modifier = Modifier
+                    .padding(
+                        vertical = MaterialTheme.space.mediumLarge,
+                        horizontal = MaterialTheme.space.xxLarge
+                    )
+            )
+        }
+
+        AnimatedVisibility(visible = state.isSnoozeAvailable) {
+            val snoozeButtonColor =
+                if (MaterialTheme.isQRAlarmTheme) Color.White
+                else LocalContentColor.current
+
+            TextButton(
+                onClick = { onEvent(AlarmScreenUserEvent.SnoozeAlarmClicked) },
+                enabled = state.isInteractionEnabled,
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = snoozeButtonColor
+                ),
+                modifier = Modifier.padding(top = MaterialTheme.space.medium)
+            ) {
+                Text(
+                    text = stringResource(R.string.snooze_capitals),
+                    style = MaterialTheme.typography.displaySmall,
+                    modifier = Modifier.padding(all = MaterialTheme.space.small)
+                )
+            }
+        }
+    }
+}
+
+@AdaptivePreviews
 @Composable
 private fun AlarmScreenContentPreview() {
     QRAlarmTheme {
