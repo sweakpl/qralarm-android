@@ -40,7 +40,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
@@ -49,6 +48,8 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.compose_util.ObserveAsEvents
 import com.sweak.qralarm.core.ui.compose_util.OnResume
 import com.sweak.qralarm.core.ui.compose_util.rememberAlarmPermissionsRequester
@@ -360,7 +361,7 @@ private fun AddEditAlarmScreenContent(
                     onEvent = onEvent,
                     modifier = Modifier
                         .padding(paddingValues = paddingValues)
-                        .fillMaxWidth()
+                        .adaptiveContentWidth()
                 )
             }
         }
@@ -517,7 +518,7 @@ private fun AddEditAlarmSections(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun AddEditAlarmScreenContentPreview() {
     QRAlarmTheme {
