@@ -1,4 +1,4 @@
-package com.sweak.qralarm.core.ui.adaptive
+package com.sweak.qralarm.core.designsystem.preview
 
 import androidx.compose.ui.tooling.preview.Preview
 

@@ -12,10 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.sweak.qralarm.R
+import com.sweak.qralarm.core.designsystem.preview.AdaptivePreviews
 import com.sweak.qralarm.core.designsystem.theme.Gold
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
-import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 import com.sweak.qralarm.core.ui.adaptive.AdaptiveScreen
 import com.sweak.qralarm.core.ui.adaptive.TwoPaneRow
 import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth

@@ -12,8 +12,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
+import com.sweak.qralarm.core.designsystem.preview.AdaptivePreviews
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
-import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 import com.sweak.qralarm.core.ui.components.code_scanner.compose.CodeScanner
 import com.sweak.qralarm.core.ui.compose_util.ObserveAsEvents
 

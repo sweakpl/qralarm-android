@@ -28,11 +28,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import com.sweak.qralarm.R
+import com.sweak.qralarm.core.designsystem.preview.AdaptivePreviews
 import com.sweak.qralarm.core.designsystem.theme.BlueZodiac
 import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
-import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.features.onboarding.how_it_works.HowItWorksPage
 import com.sweak.qralarm.features.onboarding.oversleeping_problem.OversleepingProblemPage
