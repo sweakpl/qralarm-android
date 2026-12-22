@@ -64,7 +64,7 @@ class AddEditAlarmViewModelTest {
     private val alarmSaveMarker = AlarmSaveMarker()
     private val addOrEditAlarm = mockk<AddOrEditAlarm>()
     private val setAlarm = mockk<SetAlarm>()
-    private val alarmScheduler = mockk<AlarmScheduler> {
+    private val alarmScheduler = mockk<AlarmScheduler>(relaxUnitFun = true) {
         every { canScheduleExactAlarms() } returns true
         every { canUseFullScreenIntent() } returns true
     }
@@ -82,7 +82,7 @@ class AddEditAlarmViewModelTest {
             ringtonePreviewController = RingtonePreviewController(alarmRingtonePlayer),
             userDataRepository = userDataRepository,
             codesRepository = codesRepository,
-            qrAlarmManager = mockk(relaxed = true),
+            alarmScheduler = alarmScheduler,
             addOrEditAlarm = addOrEditAlarm,
             alarmSaveMarker = alarmSaveMarker,
             deleteAlarm = mockk(),

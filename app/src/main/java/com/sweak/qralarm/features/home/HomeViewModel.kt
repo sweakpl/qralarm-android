@@ -2,8 +2,8 @@ package com.sweak.qralarm.features.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sweak.qralarm.alarm.QRAlarmManager
 import com.sweak.qralarm.core.domain.alarm.Alarm
+import com.sweak.qralarm.core.domain.alarm.AlarmScheduler
 import com.sweak.qralarm.core.domain.alarm.AlarmsRepository
 import com.sweak.qralarm.core.domain.alarm.CanManipulateAlarm
 import com.sweak.qralarm.core.domain.alarm.CopyAlarm
@@ -34,7 +34,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val alarmsRepository: AlarmsRepository,
-    private val qrAlarmManager: QRAlarmManager,
+    private val alarmScheduler: AlarmScheduler,
     private val userDataRepository: UserDataRepository,
     private val rescheduleAlarms: RescheduleAlarms,
     private val setAlarm: SetAlarm,
@@ -300,7 +300,7 @@ class HomeViewModel @Inject constructor(
                         alarmId = event.alarmId,
                         skip = event.skip
                     )
-                    qrAlarmManager.cancelUpcomingAlarmNotification(alarmId = event.alarmId)
+                    alarmScheduler.cancelUpcomingAlarmNotification(alarmId = event.alarmId)
                     rescheduleAlarms()
                 } else {
                     backendEventsChannel.send(HomeScreenBackendEvent.CanNotEditAlarm)

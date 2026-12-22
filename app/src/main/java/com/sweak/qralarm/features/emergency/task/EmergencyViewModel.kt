@@ -3,7 +3,7 @@ package com.sweak.qralarm.features.emergency.task
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sweak.qralarm.alarm.EMERGENCY_TASK_ALARM_MUTE_DURATION_SECONDS
-import com.sweak.qralarm.alarm.QRAlarmManager
+import com.sweak.qralarm.core.domain.alarm.AlarmNotifier
 import com.sweak.qralarm.core.domain.alarm.AlarmRingingState
 import com.sweak.qralarm.core.domain.alarm.DismissAlarm
 import com.sweak.qralarm.core.domain.user.UserDataRepository
@@ -31,7 +31,7 @@ class EmergencyViewModel @AssistedInject constructor(
     private val dismissAlarm: DismissAlarm,
     private val alarmRingingState: AlarmRingingState,
     private val userDataRepository: UserDataRepository,
-    private val qrAlarmManager: QRAlarmManager
+    private val alarmNotifier: AlarmNotifier
 ) : ViewModel() {
 
     @AssistedFactory
@@ -152,7 +152,7 @@ class EmergencyViewModel @AssistedInject constructor(
         delay(1500.milliseconds)
 
         if (dismissalResult is DismissAlarm.Result.RepeatingAlarmDisabled) {
-            qrAlarmManager.notifyAboutEmergencyDisabledRepeatingAlarm()
+            alarmNotifier.notifyAboutEmergencyDisabledRepeatingAlarm()
         }
 
         backendEventsChannel.send(EmergencyScreenBackendEvent.EmergencyTaskCompleted)

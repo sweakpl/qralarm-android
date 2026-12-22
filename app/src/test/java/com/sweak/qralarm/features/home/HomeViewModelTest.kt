@@ -7,7 +7,6 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isNull
 import assertk.assertions.isTrue
-import com.sweak.qralarm.alarm.QRAlarmManager
 import com.sweak.qralarm.core.domain.alarm.Alarm
 import com.sweak.qralarm.core.domain.alarm.AlarmScheduler
 import com.sweak.qralarm.core.domain.alarm.AlarmsRepository
@@ -74,7 +73,7 @@ class HomeViewModelTest {
 
     private fun viewModel() = HomeViewModel(
         alarmsRepository = alarmsRepository,
-        qrAlarmManager = mockk<QRAlarmManager>(),
+        alarmScheduler = alarmScheduler,
         userDataRepository = userDataRepository,
         rescheduleAlarms = mockk<RescheduleAlarms>(),
         setAlarm = setAlarm,

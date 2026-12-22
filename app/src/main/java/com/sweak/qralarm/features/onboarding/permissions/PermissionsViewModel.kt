@@ -4,7 +4,7 @@ import android.os.Build
 import android.os.PowerManager
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sweak.qralarm.alarm.QRAlarmManager
+import com.sweak.qralarm.core.domain.alarm.AlarmScheduler
 import com.sweak.qralarm.core.domain.user.UserDataRepository
 import com.sweak.qralarm.features.onboarding.permissions.util.PermissionsPagePermissionKey
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,7 +19,7 @@ import javax.inject.Named
 
 @HiltViewModel
 class PermissionsViewModel @Inject constructor(
-    private val qrAlarmManager: QRAlarmManager,
+    private val alarmScheduler: AlarmScheduler,
     private val powerManager: PowerManager,
     @param:Named("PackageName") private val packageName: String,
     private val userDataRepository: UserDataRepository
@@ -57,12 +57,12 @@ class PermissionsViewModel @Inject constructor(
         _state.update { current ->
             current.copy(
                 alarmsPermissionGranted = if (current.alarmsPermissionVisible) {
-                    qrAlarmManager.canScheduleExactAlarms()
+                    alarmScheduler.canScheduleExactAlarms()
                 } else {
                     true
                 },
                 fullScreenIntentPermissionGranted = if (current.fullScreenIntentPermissionVisible) {
-                    qrAlarmManager.canUseFullScreenIntent()
+                    alarmScheduler.canUseFullScreenIntent()
                 } else {
                     true
                 },

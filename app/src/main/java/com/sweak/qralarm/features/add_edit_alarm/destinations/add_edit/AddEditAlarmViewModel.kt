@@ -2,9 +2,9 @@ package com.sweak.qralarm.features.add_edit_alarm.destinations.add_edit
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sweak.qralarm.alarm.QRAlarmManager
 import com.sweak.qralarm.core.domain.alarm.AddOrEditAlarm
 import com.sweak.qralarm.core.domain.alarm.Alarm.Ringtone
+import com.sweak.qralarm.core.domain.alarm.AlarmScheduler
 import com.sweak.qralarm.core.domain.alarm.CodesRepository
 import com.sweak.qralarm.core.domain.alarm.DeleteAlarm
 import com.sweak.qralarm.core.domain.alarm.SetAlarm
@@ -49,7 +49,7 @@ class AddEditAlarmViewModel @AssistedInject constructor(
     private val ringtonePreviewController: RingtonePreviewController,
     private val userDataRepository: UserDataRepository,
     private val codesRepository: CodesRepository,
-    private val qrAlarmManager: QRAlarmManager,
+    private val alarmScheduler: AlarmScheduler,
     private val addOrEditAlarm: AddOrEditAlarm,
     private val alarmSaveMarker: AlarmSaveMarker,
     private val deleteAlarm: DeleteAlarm,
@@ -587,7 +587,7 @@ class AddEditAlarmViewModel @AssistedInject constructor(
 
         val alarmId = addOrEditAlarmResult.alarmId
 
-        qrAlarmManager.cancelUpcomingAlarmNotification(alarmId = alarmId)
+        alarmScheduler.cancelUpcomingAlarmNotification(alarmId = alarmId)
 
         val setAlarmResult = setAlarm(
             alarmId = alarmId,
