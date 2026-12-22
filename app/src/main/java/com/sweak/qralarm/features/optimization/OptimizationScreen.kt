@@ -6,15 +6,15 @@ import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,7 +39,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -51,6 +50,11 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.FillOrScrollColumn
+import com.sweak.qralarm.core.ui.adaptive.ScreenLayout
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
+import com.sweak.qralarm.core.ui.adaptive.rememberScreenLayout
 import com.sweak.qralarm.core.ui.compose_util.OnResume
 import com.sweak.qralarm.features.optimization.components.BackgroundWorkPage
 import com.sweak.qralarm.features.optimization.components.BestSettingsPage
@@ -157,6 +161,22 @@ fun OptimizationScreenContent(
             )
         }
     ) { paddingValues ->
+        val pagerState = rememberPagerState(pageCount = { 3 })
+        val composableScope = rememberCoroutineScope()
+        var buttonsDisabledTimeout by remember { mutableIntStateOf(0) }
+        val screenLayout = rememberScreenLayout()
+
+        LaunchedEffect(true) {
+            if (state.shouldDelayInstructionsTransitions) {
+                buttonsDisabledTimeout = 5
+
+                repeat(5) {
+                    delay(1.seconds)
+                    buttonsDisabledTimeout -= 1
+                }
+            }
+        }
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -169,92 +189,62 @@ fun OptimizationScreenContent(
                 )
                 .padding(paddingValues = paddingValues)
         ) {
-            Text(
-                text = stringResource(R.string.ensure_the_best_performance),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier
-                    .padding(
-                        start = MaterialTheme.space.medium,
-                        top = MaterialTheme.space.mediumLarge,
-                        end = MaterialTheme.space.medium,
-                        bottom = MaterialTheme.space.small
-                    )
-            )
-
-            Text(
-                text = stringResource(R.string.optimization_screen_description),
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier
-                    .padding(
-                        start = MaterialTheme.space.medium,
-                        end = MaterialTheme.space.medium,
-                        bottom = MaterialTheme.space.mediumLarge
-                    )
-            )
-
-            HorizontalDivider(
-                thickness = 1.dp,
-                color = LocalContentColor.current,
-                modifier = Modifier.padding(horizontal = MaterialTheme.space.medium)
-            )
-
-            val pagerState = rememberPagerState(pageCount = { 3 })
-            val composableScope = rememberCoroutineScope()
-
-            HorizontalPager(
-                state = pagerState,
-                userScrollEnabled = false,
-                modifier = Modifier.weight(1f)
-            ) { page ->
-                Box(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    when (page) {
-                        0 -> BackgroundWorkPage(
-                            isIgnoringBatteryOptimizations = state.isIgnoringBatteryOptimizations,
-                            onClick = {
-                                onEvent(OptimizationScreenUserEvent.EnableBackgroundWork)
-                            },
-                            modifier = Modifier.padding(all = MaterialTheme.space.medium)
-                        )
-
-                        1 -> BestSettingsPage(
-                            onClick = {
-                                onEvent(OptimizationScreenUserEvent.ApplicationSettingsClicked)
-                            },
-                            modifier = Modifier.padding(all = MaterialTheme.space.medium)
-                        )
-
-                        2 -> FullyOptimizePage(
-                            onClick = {
-                                onEvent(OptimizationScreenUserEvent.BackgroundWorkWebsiteClicked)
-                            },
-                            modifier = Modifier.padding(all = MaterialTheme.space.medium)
-                        )
+            if (screenLayout == ScreenLayout.TwoPane) {
+                Row(
+                    horizontalArrangement =
+                        Arrangement.spacedBy(MaterialTheme.space.mediumLarge),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    FillOrScrollColumn(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        OptimizationHeader(modifier = Modifier.adaptiveContentWidth())
                     }
+
+                    OptimizationPager(
+                        state = state,
+                        pagerState = pagerState,
+                        verticalArrangement = Arrangement.Center,
+                        onEvent = onEvent,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
                 }
+            } else {
+                OptimizationHeader(modifier = Modifier.adaptiveContentWidth())
+
+                HorizontalDivider(
+                    thickness = 1.dp,
+                    color = LocalContentColor.current,
+                    modifier = Modifier
+                        .adaptiveContentWidth()
+                        .padding(horizontal = MaterialTheme.space.medium)
+                )
+
+                OptimizationPager(
+                    state = state,
+                    pagerState = pagerState,
+                    verticalArrangement = Arrangement.Top,
+                    onEvent = onEvent,
+                    modifier = Modifier.weight(1f)
+                )
             }
 
             HorizontalDivider(
                 thickness = 1.dp,
                 color = LocalContentColor.current,
-                modifier = Modifier.padding(horizontal = MaterialTheme.space.medium)
+                modifier = Modifier
+                    .adaptiveContentWidth()
+                    .padding(horizontal = MaterialTheme.space.medium)
             )
 
             Row(
-                modifier = Modifier.padding(all = MaterialTheme.space.medium)
+                modifier = Modifier
+                    .adaptiveContentWidth()
+                    .padding(all = MaterialTheme.space.medium)
             ) {
-                var buttonsDisabledTimeout by remember { mutableIntStateOf(0) }
-
-                LaunchedEffect(true) {
-                    if (state.shouldDelayInstructionsTransitions) {
-                        buttonsDisabledTimeout = 5
-
-                        repeat(5) {
-                            delay(1.seconds)
-                            buttonsDisabledTimeout -= 1
-                        }
-                    }
-                }
-
                 TextButton(
                     onClick = {
                         if (pagerState.currentPage != 0) {
@@ -305,7 +295,85 @@ fun OptimizationScreenContent(
     }
 }
 
-@Preview
+@Composable
+private fun OptimizationHeader(modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(
+            text = stringResource(R.string.ensure_the_best_performance),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier
+                .padding(
+                    start = MaterialTheme.space.medium,
+                    top = MaterialTheme.space.mediumLarge,
+                    end = MaterialTheme.space.medium,
+                    bottom = MaterialTheme.space.small
+                )
+        )
+
+        Text(
+            text = stringResource(R.string.optimization_screen_description),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier
+                .padding(
+                    start = MaterialTheme.space.medium,
+                    end = MaterialTheme.space.medium,
+                    bottom = MaterialTheme.space.mediumLarge
+                )
+        )
+    }
+}
+
+@Composable
+private fun OptimizationPager(
+    state: OptimizationScreenState,
+    pagerState: PagerState,
+    verticalArrangement: Arrangement.Vertical,
+    onEvent: (OptimizationScreenUserEvent) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    HorizontalPager(
+        state = pagerState,
+        userScrollEnabled = false,
+        modifier = modifier
+    ) { page ->
+        FillOrScrollColumn(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = verticalArrangement
+        ) {
+            when (page) {
+                0 -> BackgroundWorkPage(
+                    isIgnoringBatteryOptimizations = state.isIgnoringBatteryOptimizations,
+                    onClick = {
+                        onEvent(OptimizationScreenUserEvent.EnableBackgroundWork)
+                    },
+                    modifier = Modifier
+                        .adaptiveContentWidth()
+                        .padding(all = MaterialTheme.space.medium)
+                )
+
+                1 -> BestSettingsPage(
+                    onClick = {
+                        onEvent(OptimizationScreenUserEvent.ApplicationSettingsClicked)
+                    },
+                    modifier = Modifier
+                        .adaptiveContentWidth()
+                        .padding(all = MaterialTheme.space.medium)
+                )
+
+                2 -> FullyOptimizePage(
+                    onClick = {
+                        onEvent(OptimizationScreenUserEvent.BackgroundWorkWebsiteClicked)
+                    },
+                    modifier = Modifier
+                        .adaptiveContentWidth()
+                        .padding(all = MaterialTheme.space.medium)
+                )
+            }
+        }
+    }
+}
+
+@AdaptivePreviews
 @Composable
 private fun OptimizationScreenContentPreview() {
     QRAlarmTheme {

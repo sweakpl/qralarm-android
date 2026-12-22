@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.net.toUri
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.theme.BlueZodiac
@@ -44,6 +43,10 @@ import com.sweak.qralarm.core.designsystem.theme.ButterflyBush
 import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.AdaptiveScreen
+import com.sweak.qralarm.core.ui.adaptive.TwoPaneRow
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.features.qralarm_pro.components.ProductPlanCard
 import com.sweak.qralarm.features.qralarm_pro.components.QRAlarmProFeaturesCarousel
 import com.sweak.qralarm.features.qralarm_pro.components.QRAlarmProFeaturesRows
@@ -99,134 +102,185 @@ fun QRAlarmProScreen(
 @Composable
 fun QRAlarmProScreenContent(onEvent: (QRAlarmProScreenUserEvent) -> Unit) {
     Scaffold { paddingValues ->
-        Box(
+        val backgroundBrush = Brush.verticalGradient(listOf(Jacarta, BlueZodiac))
+        var selectedQRAlarmProDistributionSource by remember {
+            mutableStateOf<QRAlarmProDistributionSource>(QRAlarmProDistributionSource.GooglePlay)
+        }
+
+        AdaptiveScreen(
+            singlePane = {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .background(brush = backgroundBrush)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .padding(paddingValues = paddingValues)
+                            .fillMaxWidth()
+                            .align(Alignment.Center)
+                    ) {
+                        ProHeader(modifier = Modifier.adaptiveContentWidth())
+
+                        QRAlarmProFeaturesRows(
+                            modifier = Modifier.padding(bottom = MaterialTheme.space.xLarge)
+                        )
+
+                        ProOptions(
+                            selectedDistributionSource = selectedQRAlarmProDistributionSource,
+                            onDistributionSourceSelected = {
+                                selectedQRAlarmProDistributionSource = it
+                            },
+                            onEvent = onEvent,
+                            modifier = Modifier.adaptiveContentWidth()
+                        )
+                    }
+                }
+            },
+            twoPane = {
+                TwoPaneRow(
+                    start = {
+                        ProHeader()
+
+                        QRAlarmProFeaturesRows(
+                            modifier = Modifier.padding(bottom = MaterialTheme.space.large)
+                        )
+                    },
+                    end = {
+                        ProOptions(
+                            selectedDistributionSource = selectedQRAlarmProDistributionSource,
+                            onDistributionSourceSelected = {
+                                selectedQRAlarmProDistributionSource = it
+                            },
+                            onEvent = onEvent,
+                            modifier = Modifier.padding(top = MaterialTheme.space.large)
+                        )
+                    },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(brush = backgroundBrush)
+                        .padding(paddingValues = paddingValues)
+                )
+            }
+        )
+    }
+}
+
+@Composable
+private fun ProHeader(modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Spacer(modifier = Modifier.height(height = MaterialTheme.space.large))
+
+        Image(
+            painter = painterResource(R.drawable.img_qralarm_pro),
+            contentDescription = stringResource(
+                R.string.content_description_qralarm_pro_image
+            ),
             modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .background(
-                    brush = Brush.verticalGradient(
-                        listOf(Jacarta, BlueZodiac)
+                .size(size = MaterialTheme.space.run { xxLarge + large })
+                .align(Alignment.CenterHorizontally)
+        )
+
+        Text(
+            text = stringResource(R.string.qralarm_pro),
+            style = MaterialTheme.typography.displayLarge,
+            color = Color.White,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(
+                    start = MaterialTheme.space.large,
+                    top = MaterialTheme.space.medium,
+                    end = MaterialTheme.space.large,
+                    bottom = MaterialTheme.space.large
+                )
+        )
+
+        QRAlarmProFeaturesCarousel(
+            modifier = Modifier.padding(
+                start = MaterialTheme.space.medium,
+                end = MaterialTheme.space.medium,
+                bottom = MaterialTheme.space.medium
+            )
+        )
+    }
+}
+
+@Composable
+private fun ProOptions(
+    selectedDistributionSource: QRAlarmProDistributionSource,
+    onDistributionSourceSelected: (QRAlarmProDistributionSource) -> Unit,
+    onEvent: (QRAlarmProScreenUserEvent) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier) {
+        ProductPlanCard(
+            title = stringResource(R.string.standalone_app),
+            price = {
+                Text(
+                    text = stringResource(R.string.google_play),
+                    style = MaterialTheme.typography.displaySmall,
+                    color = Color.White,
+                    modifier = Modifier.basicMarquee()
+                )
+            },
+            selected = selectedDistributionSource is QRAlarmProDistributionSource.GooglePlay,
+            enabled = true,
+            onClick = {
+                onDistributionSourceSelected(QRAlarmProDistributionSource.GooglePlay)
+            },
+            modifier = Modifier
+                .padding(
+                    start = MaterialTheme.space.medium,
+                    end = MaterialTheme.space.medium,
+                    bottom = MaterialTheme.space.xLarge
+                )
+        )
+
+        Button(
+            onClick = {
+                onEvent(
+                    QRAlarmProScreenUserEvent.GetQRAlarmProClicked(
+                        qrAlarmProDistributionSource = selectedDistributionSource
                     )
+                )
+            },
+            colors = ButtonDefaults.buttonColors(
+                containerColor = ButterflyBush,
+                contentColor = Color.White
+            ),
+            modifier = Modifier
+                .height(height = MaterialTheme.space.xxLarge)
+                .align(Alignment.CenterHorizontally)
+                .fillMaxWidth()
+                .padding(horizontal = MaterialTheme.space.large)
+        ) {
+            Text(
+                text = stringResource(R.string.get_it_now),
+                style = MaterialTheme.typography.titleLarge
+            )
+        }
+
+        TextButton(
+            onClick = { onEvent(QRAlarmProScreenUserEvent.NotNowClicked) },
+            colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(
+                    top = MaterialTheme.space.medium,
+                    bottom = MaterialTheme.space.xxLarge
                 )
         ) {
-            Column(
-                modifier = Modifier
-                    .padding(paddingValues = paddingValues)
-                    .fillMaxWidth()
-                    .align(Alignment.Center)
-            ) {
-                Spacer(modifier = Modifier.height(height = MaterialTheme.space.large))
-
-                Image(
-                    painter = painterResource(R.drawable.img_qralarm_pro),
-                    contentDescription = stringResource(
-                        R.string.content_description_qralarm_pro_image
-                    ),
-                    modifier = Modifier
-                        .size(size = MaterialTheme.space.run { xxLarge + large })
-                        .align(Alignment.CenterHorizontally)
-                )
-
-                Text(
-                    text = stringResource(R.string.qralarm_pro),
-                    style = MaterialTheme.typography.displayLarge,
-                    color = Color.White,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(
-                            start = MaterialTheme.space.large,
-                            top = MaterialTheme.space.medium,
-                            end = MaterialTheme.space.large,
-                            bottom = MaterialTheme.space.large
-                        )
-                )
-
-                QRAlarmProFeaturesCarousel(
-                    modifier = Modifier.padding(
-                        start = MaterialTheme.space.medium,
-                        end = MaterialTheme.space.medium,
-                        bottom = MaterialTheme.space.medium
-                    )
-                )
-
-                QRAlarmProFeaturesRows(
-                    modifier = Modifier.padding(bottom = MaterialTheme.space.xLarge)
-                )
-
-                var selectedQRAlarmProDistributionSource by remember {
-                    mutableStateOf<QRAlarmProDistributionSource>(QRAlarmProDistributionSource.GooglePlay)
-                }
-
-                ProductPlanCard(
-                    title = stringResource(R.string.standalone_app),
-                    price = {
-                        Text(
-                            text = stringResource(R.string.google_play),
-                            style = MaterialTheme.typography.displaySmall,
-                            color = Color.White,
-                            modifier = Modifier.basicMarquee()
-                        )
-                    },
-                    selected = selectedQRAlarmProDistributionSource is QRAlarmProDistributionSource.GooglePlay,
-                    enabled = true,
-                    onClick = {
-                        selectedQRAlarmProDistributionSource =
-                            QRAlarmProDistributionSource.GooglePlay
-                    },
-                    modifier = Modifier
-                        .padding(
-                            start = MaterialTheme.space.medium,
-                            end = MaterialTheme.space.medium,
-                            bottom = MaterialTheme.space.xLarge
-                        )
-                )
-
-                Button(
-                    onClick = {
-                        onEvent(
-                            QRAlarmProScreenUserEvent.GetQRAlarmProClicked(
-                                qrAlarmProDistributionSource = selectedQRAlarmProDistributionSource
-                            )
-                        )
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = ButterflyBush,
-                        contentColor = Color.White
-                    ),
-                    modifier = Modifier
-                        .height(height = MaterialTheme.space.xxLarge)
-                        .align(Alignment.CenterHorizontally)
-                        .fillMaxWidth()
-                        .padding(horizontal = MaterialTheme.space.large)
-                ) {
-                    Text(
-                        text = stringResource(R.string.get_it_now),
-                        style = MaterialTheme.typography.titleLarge
-                    )
-                }
-
-                TextButton(
-                    onClick = { onEvent(QRAlarmProScreenUserEvent.NotNowClicked) },
-                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(
-                            top = MaterialTheme.space.medium,
-                            bottom = MaterialTheme.space.xxLarge
-                        )
-                ) {
-                    Text(
-                        text = stringResource(R.string.not_now),
-                        style = MaterialTheme.typography.labelLarge
-                    )
-                }
-            }
+            Text(
+                text = stringResource(R.string.not_now),
+                style = MaterialTheme.typography.labelLarge
+            )
         }
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun QRAlarmProScreenContentPreview() {
     QRAlarmTheme {

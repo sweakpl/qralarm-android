@@ -5,9 +5,9 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
@@ -31,6 +30,9 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.FillOrScrollColumn
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.compose_util.ObserveAsEvents
 import com.sweak.qralarm.features.emergency.task.components.AlarmMuteIndicator
 import com.sweak.qralarm.features.emergency.task.components.EmergencyInfoCard
@@ -97,6 +99,39 @@ fun EmergencyScreenContent(
                 )
                 .padding(paddingValues = paddingValues)
         ) {
+            FillOrScrollColumn(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center
+            ) {
+                AnimatedContent(
+                    targetState = state.isTaskStarted,
+                ) { isTaskStarted ->
+                    if (!isTaskStarted) {
+                        EmergencyInfoCard(
+                            onStartClick = {
+                                onEvent(EmergencyScreenUserEvent.OnTaskStarted)
+                            },
+                            modifier = Modifier
+                                .adaptiveContentWidth()
+                                .padding(all = MaterialTheme.space.medium)
+                        )
+                    } else {
+                        EmergencyTaskCard(
+                            emergencyTaskConfig = state.emergencyTaskConfig,
+                            onValueChanged = {
+                                onEvent(EmergencyScreenUserEvent.OnTaskValueChanged(it))
+                            },
+                            onValueSelected = {
+                                onEvent(EmergencyScreenUserEvent.OnTaskValueSelected)
+                            },
+                            modifier = Modifier
+                                .adaptiveContentWidth()
+                                .padding(all = MaterialTheme.space.medium)
+                        )
+                    }
+                }
+            }
+
             IconButton(
                 onClick = {
                     onEvent(EmergencyScreenUserEvent.OnCloseClicked)
@@ -121,40 +156,11 @@ fun EmergencyScreenContent(
                     progress = state.alarmMuteProgress ?: 0f
                 )
             }
-
-            AnimatedContent(
-                targetState = state.isTaskStarted,
-                modifier = Modifier.align(alignment = Alignment.Center)
-            ) { isTaskStarted ->
-                if (!isTaskStarted) {
-                    EmergencyInfoCard(
-                        onStartClick = {
-                            onEvent(EmergencyScreenUserEvent.OnTaskStarted)
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(all = MaterialTheme.space.medium)
-                    )
-                } else {
-                    EmergencyTaskCard(
-                        emergencyTaskConfig = state.emergencyTaskConfig,
-                        onValueChanged = {
-                            onEvent(EmergencyScreenUserEvent.OnTaskValueChanged(it))
-                        },
-                        onValueSelected = {
-                            onEvent(EmergencyScreenUserEvent.OnTaskValueSelected)
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(all = MaterialTheme.space.medium)
-                    )
-                }
-            }
         }
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun EmergencyScreenContentPreview() {
     QRAlarmTheme {
