@@ -52,6 +52,7 @@ import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.compose_util.ObserveAsEvents
 import com.sweak.qralarm.core.ui.compose_util.OnResume
+import com.sweak.qralarm.core.ui.compose_util.TimeTickReceiver
 import com.sweak.qralarm.core.ui.compose_util.rememberAlarmPermissionsRequester
 import com.sweak.qralarm.core.ui.model.AlarmPermission
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper.AlarmRepeatingMode.ONLY_ONCE
@@ -65,7 +66,6 @@ import com.sweak.qralarm.features.add_edit_alarm.destinations.add_edit.component
 import com.sweak.qralarm.features.add_edit_alarm.destinations.add_edit.components.MoreAlarmSettingsCard
 import com.sweak.qralarm.features.add_edit_alarm.model.AlarmDraft
 import com.sweak.qralarm.features.add_edit_alarm.util.writeDefaultCodeImage
-import com.sweak.qralarm.features.alarm.components.TimeTickReceiver
 import kotlinx.coroutines.launch
 
 @Composable

@@ -50,10 +50,10 @@ import com.sweak.qralarm.core.ui.components.CodeNameChip
 import com.sweak.qralarm.core.ui.components.MissingPermissionsBottomSheet
 import com.sweak.qralarm.core.ui.compose_util.ObserveAsEvents
 import com.sweak.qralarm.core.ui.compose_util.OnResume
+import com.sweak.qralarm.core.ui.compose_util.TimeTickReceiver
 import com.sweak.qralarm.core.ui.compose_util.UiText
 import com.sweak.qralarm.core.ui.compose_util.rememberAlarmPermissionsRequester
 import com.sweak.qralarm.core.ui.getTimeString
-import com.sweak.qralarm.features.alarm.components.TimeTickReceiver
 
 @Composable
 fun AlarmScreen(
