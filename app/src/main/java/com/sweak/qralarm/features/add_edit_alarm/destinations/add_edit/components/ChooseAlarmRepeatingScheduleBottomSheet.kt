@@ -20,8 +20,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLocale
@@ -52,10 +54,15 @@ fun ChooseAlarmRepeatingScheduleBottomSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
     )
 
-    var selectedAlarmRepeatingMode by remember {
+    var selectedAlarmRepeatingMode by rememberSaveable {
         mutableStateOf(initialAlarmRepeatingScheduleWrapper.alarmRepeatingMode)
     }
-    val selectedAlarmDaysOfWeek = remember {
+    val selectedAlarmDaysOfWeek = rememberSaveable(
+        saver = listSaver(
+            save = { it.toList() },
+            restore = { it.toMutableStateList() }
+        )
+    ) {
         mutableStateListOf(*initialAlarmRepeatingScheduleWrapper.alarmDaysOfWeek.toTypedArray())
     }
 

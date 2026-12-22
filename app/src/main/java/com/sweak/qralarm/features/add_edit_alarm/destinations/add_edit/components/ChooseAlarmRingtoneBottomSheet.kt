@@ -24,7 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,11 +59,11 @@ fun ChooseAlarmRingtoneConfigDialogBottomSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
     )
 
-    var selectedAlarmRingtone by remember(initialRingtone) { mutableStateOf(initialRingtone) }
-    var isUsingSystemVolume by remember(alarmVolumePercentage) {
+    var selectedAlarmRingtone by rememberSaveable(initialRingtone) { mutableStateOf(initialRingtone) }
+    var isUsingSystemVolume by rememberSaveable(alarmVolumePercentage) {
         mutableStateOf(alarmVolumePercentage == null)
     }
-    var selectedAlarmVolumePercentage by remember(alarmVolumePercentage) {
+    var selectedAlarmVolumePercentage by rememberSaveable(alarmVolumePercentage) {
         mutableIntStateOf(alarmVolumePercentage ?: 50)
     }
 
