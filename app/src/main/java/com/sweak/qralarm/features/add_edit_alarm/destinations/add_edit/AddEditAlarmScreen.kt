@@ -407,7 +407,7 @@ private fun AddEditAlarmSections(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = MaterialTheme.space.mediumLarge)
+                    .padding(vertical = MaterialTheme.space.xSmall)
             )
         }
 
