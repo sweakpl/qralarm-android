@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,6 +49,8 @@ import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
 import com.sweak.qralarm.core.domain.backup.defaultBackupFileName
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.compose_util.UiText
 
 @Composable
@@ -148,7 +149,11 @@ fun BackupScreenContent(
                 )
                 .verticalScroll(rememberScrollState())
         ) {
-            Column(modifier = Modifier.padding(paddingValues = paddingValues)) {
+            Column(
+                modifier = Modifier
+                    .padding(paddingValues = paddingValues)
+                    .adaptiveContentWidth()
+            ) {
                 BackupOptionCard(
                     icon = QRAlarmIcons.ExportBackup,
                     iconContentDescription =
@@ -332,7 +337,7 @@ private fun BackupActionButton(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun BackupScreenContentPreview() {
     QRAlarmTheme {

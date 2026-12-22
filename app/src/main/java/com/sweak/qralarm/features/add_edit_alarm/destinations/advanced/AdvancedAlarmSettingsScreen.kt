@@ -20,7 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
@@ -29,6 +28,8 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.components.ToggleSetting
 import com.sweak.qralarm.core.ui.compose_util.getCancelLockDurationAbbreviatedString
 import com.sweak.qralarm.core.ui.compose_util.getSecondsDurationString
@@ -96,7 +97,11 @@ private fun AdvancedAlarmSettingsScreenContent(
                 )
                 .verticalScroll(rememberScrollState())
         ) {
-            Column(modifier = Modifier.padding(paddingValues)) {
+            Column(
+                modifier = Modifier
+                    .padding(paddingValues = paddingValues)
+                    .adaptiveContentWidth()
+            ) {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -240,7 +245,7 @@ private fun AdvancedAlarmSettingsScreenContent(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun AdvancedAlarmSettingsScreenContentPreview() {
     QRAlarmTheme {
