@@ -38,7 +38,6 @@
             android:name=".app.activity.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:screenOrientation="portrait"
             android:theme="@style/Theme.QRAlarm.Splash">
 
             <intent-filter>
@@ -59,7 +58,6 @@
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:launchMode="singleTop"
-            android:screenOrientation="portrait"
             android:showForAllUsers="true"
             android:showOnLockScreen="true"
             android:showWhenLocked="true"
