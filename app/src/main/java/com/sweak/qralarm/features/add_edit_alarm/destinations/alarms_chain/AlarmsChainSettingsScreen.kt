@@ -3,9 +3,7 @@ package com.sweak.qralarm.features.add_edit_alarm.destinations.alarms_chain
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -17,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
@@ -26,6 +23,8 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptiveLazyColumn
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 import com.sweak.qralarm.features.add_edit_alarm.AlarmDraftHandle
 import com.sweak.qralarm.features.add_edit_alarm.destinations.alarms_chain.components.AddNewChainedAlarmCard
 import com.sweak.qralarm.features.add_edit_alarm.destinations.alarms_chain.components.OriginalAlarmCard
@@ -94,11 +93,7 @@ private fun AlarmsChainSettingsScreenContent(
                     else Modifier
                 )
         ) {
-            LazyColumn(
-                modifier = Modifier
-                    .padding(paddingValues = paddingValues)
-                    .fillMaxWidth()
-            ) {
+            AdaptiveLazyColumn(modifier = Modifier.padding(paddingValues = paddingValues)) {
                 item(key = "alarms_chain_description") {
                     Text(
                         text = stringResource(R.string.alarms_chain_description),
@@ -141,7 +136,7 @@ private fun AlarmsChainSettingsScreenContent(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun AlarmsChainSettingsScreenContentPreview() {
     QRAlarmTheme {
