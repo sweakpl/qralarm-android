@@ -36,7 +36,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -53,6 +52,8 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.components.EditCodeNameBottomSheet
 import com.sweak.qralarm.core.ui.compose_util.OnResume
 import com.sweak.qralarm.core.ui.model.Code
@@ -190,7 +191,7 @@ fun CodesManagementScreenContent(
                     modifier = Modifier
                         .padding(paddingValues = paddingValues)
                         .padding(bottom = MaterialTheme.space.mediumLarge)
-                        .fillMaxWidth()
+                        .adaptiveContentWidth()
                 ) {
                     Text(
                         text = stringResource(R.string.codes_management_description),
@@ -316,7 +317,7 @@ fun CodesManagementScreenContent(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun CodesManagementScreenContentPreview() {
     QRAlarmTheme {

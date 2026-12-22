@@ -27,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,6 +37,8 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.components.NavigationButton
 import com.sweak.qralarm.core.ui.components.ToggleSetting
 import com.sweak.qralarm.core.ui.compose_util.ObserveAsEvents
@@ -111,7 +112,11 @@ fun ThemeScreenContent(
                 )
                 .verticalScroll(rememberScrollState())
         ) {
-            Column(modifier = Modifier.padding(paddingValues)) {
+            Column(
+                modifier = Modifier
+                    .padding(paddingValues)
+                    .adaptiveContentWidth()
+            ) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     Card(
                         modifier = Modifier
@@ -201,7 +206,7 @@ fun ThemeScreenContent(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun ThemeScreenContentPreview() {
     QRAlarmTheme {

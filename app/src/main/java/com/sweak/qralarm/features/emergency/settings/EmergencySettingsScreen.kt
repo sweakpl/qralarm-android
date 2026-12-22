@@ -24,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,6 +35,8 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
+import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.components.NavigationButton
 import com.sweak.qralarm.core.ui.components.ToggleSetting
 import com.sweak.qralarm.core.ui.toLocalizedString
@@ -113,7 +114,7 @@ fun EmergencySettingsScreenContent(
             Column(
                 modifier = Modifier
                     .padding(paddingValues = paddingValues)
-                    .fillMaxWidth()
+                    .adaptiveContentWidth()
             ) {
                 Text(
                     text = stringResource(R.string.emergency_task_global_settings_description),
@@ -252,7 +253,7 @@ fun EmergencySettingsScreenContent(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 fun EmergencySettingsContentPreview() {
     QRAlarmTheme {
