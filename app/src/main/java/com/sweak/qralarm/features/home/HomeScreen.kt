@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -36,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
@@ -46,6 +44,8 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.ui.adaptive.AdaptiveLazyColumn
+import com.sweak.qralarm.core.ui.adaptive.AdaptivePreviews
 import com.sweak.qralarm.core.ui.compose_util.ObserveAsEvents
 import com.sweak.qralarm.core.ui.compose_util.OnResume
 import com.sweak.qralarm.core.ui.compose_util.getAlarmInString
@@ -246,7 +246,7 @@ private fun HomeScreenContent(
                     )
                 }
             } else {
-                LazyColumn(modifier = Modifier.padding(paddingValues = paddingValues)) {
+                AdaptiveLazyColumn(modifier = Modifier.padding(paddingValues = paddingValues)) {
                     item {
                         AlarmsListHeader(
                             onAddNewAlarmClicked = { onEvent(HomeScreenUserEvent.AddNewAlarm) },
@@ -397,7 +397,7 @@ private fun LazyListScope.alarmsSection(
     }
 }
 
-@Preview
+@AdaptivePreviews
 @Composable
 private fun HomeScreenContentPreview() {
     QRAlarmTheme {
