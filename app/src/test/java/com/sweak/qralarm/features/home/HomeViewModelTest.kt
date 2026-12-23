@@ -14,8 +14,8 @@ import com.sweak.qralarm.core.domain.alarm.CanManipulateAlarm
 import com.sweak.qralarm.core.domain.alarm.CopyAlarm
 import com.sweak.qralarm.core.domain.alarm.DeleteAlarm
 import com.sweak.qralarm.core.domain.alarm.DisableAlarm
-import com.sweak.qralarm.core.domain.alarm.RescheduleAlarms
 import com.sweak.qralarm.core.domain.alarm.SetAlarm
+import com.sweak.qralarm.core.domain.alarm.SetNextAlarmSkipped
 import com.sweak.qralarm.core.domain.fixture.alarm
 import com.sweak.qralarm.core.domain.fixture.epochMillisAt
 import com.sweak.qralarm.core.domain.fixture.fixedClock
@@ -73,10 +73,9 @@ class HomeViewModelTest {
 
     private fun viewModel() = HomeViewModel(
         alarmsRepository = alarmsRepository,
-        alarmScheduler = alarmScheduler,
         userDataRepository = userDataRepository,
-        rescheduleAlarms = mockk<RescheduleAlarms>(),
         setAlarm = setAlarm,
+        setNextAlarmSkipped = mockk<SetNextAlarmSkipped>(),
         disableAlarm = mockk<DisableAlarm>(),
         canManipulateAlarm = canManipulateAlarm,
         deleteAlarm = mockk<DeleteAlarm>(),

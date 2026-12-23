@@ -3,14 +3,13 @@ package com.sweak.qralarm.features.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sweak.qralarm.core.domain.alarm.Alarm
-import com.sweak.qralarm.core.domain.alarm.AlarmScheduler
 import com.sweak.qralarm.core.domain.alarm.AlarmsRepository
 import com.sweak.qralarm.core.domain.alarm.CanManipulateAlarm
 import com.sweak.qralarm.core.domain.alarm.CopyAlarm
 import com.sweak.qralarm.core.domain.alarm.DeleteAlarm
 import com.sweak.qralarm.core.domain.alarm.DisableAlarm
-import com.sweak.qralarm.core.domain.alarm.RescheduleAlarms
 import com.sweak.qralarm.core.domain.alarm.SetAlarm
+import com.sweak.qralarm.core.domain.alarm.SetNextAlarmSkipped
 import com.sweak.qralarm.core.domain.user.UserDataRepository
 import com.sweak.qralarm.core.domain.user.model.OptimizationGuideState
 import com.sweak.qralarm.core.ui.AlarmSaveMarker
@@ -34,10 +33,9 @@ import kotlin.time.Duration.Companion.milliseconds
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val alarmsRepository: AlarmsRepository,
-    private val alarmScheduler: AlarmScheduler,
     private val userDataRepository: UserDataRepository,
-    private val rescheduleAlarms: RescheduleAlarms,
     private val setAlarm: SetAlarm,
+    private val setNextAlarmSkipped: SetNextAlarmSkipped,
     private val disableAlarm: DisableAlarm,
     private val canManipulateAlarm: CanManipulateAlarm,
     private val deleteAlarm: DeleteAlarm,
@@ -296,12 +294,7 @@ class HomeViewModel @Inject constructor(
 
             is HomeScreenUserEvent.SkipNextAlarmChanged -> viewModelScope.launch {
                 if (canManipulateAlarm(alarmId = event.alarmId)) {
-                    alarmsRepository.setSkipNextAlarm(
-                        alarmId = event.alarmId,
-                        skip = event.skip
-                    )
-                    alarmScheduler.cancelUpcomingAlarmNotification(alarmId = event.alarmId)
-                    rescheduleAlarms()
+                    setNextAlarmSkipped(alarmId = event.alarmId, skipped = event.skip)
                 } else {
                     backendEventsChannel.send(HomeScreenBackendEvent.CanNotEditAlarm)
                 }
