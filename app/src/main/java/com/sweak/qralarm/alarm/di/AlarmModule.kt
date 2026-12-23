@@ -6,8 +6,10 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.media.AudioManager
+import com.sweak.qralarm.alarm.BroadcastAlarmMuter
 import com.sweak.qralarm.alarm.QRAlarmManager
 import com.sweak.qralarm.alarm.service.AlarmServiceRingingState
+import com.sweak.qralarm.core.domain.alarm.AlarmMuter
 import com.sweak.qralarm.core.domain.alarm.AlarmNotifier
 import com.sweak.qralarm.core.domain.alarm.AlarmRingingState
 import com.sweak.qralarm.core.domain.alarm.AlarmScheduler
@@ -35,6 +37,10 @@ object AlarmModule {
 
     @Provides
     fun provideAlarmNotifier(qrAlarmManager: QRAlarmManager): AlarmNotifier = qrAlarmManager
+
+    @Provides
+    fun provideAlarmMuter(broadcastAlarmMuter: BroadcastAlarmMuter): AlarmMuter =
+        broadcastAlarmMuter
 
     @Provides
     fun provideAlarmRingingState(

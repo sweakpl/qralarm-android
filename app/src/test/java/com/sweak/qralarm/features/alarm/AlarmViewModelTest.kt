@@ -2,8 +2,10 @@ package com.sweak.qralarm.features.alarm
 
 import assertk.assertThat
 import assertk.assertions.containsExactly
+import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import com.sweak.qralarm.core.domain.alarm.Alarm
+import com.sweak.qralarm.core.domain.alarm.AlarmMuter
 import com.sweak.qralarm.core.domain.alarm.AlarmsRepository
 import com.sweak.qralarm.core.domain.alarm.DismissAlarm
 import com.sweak.qralarm.core.domain.alarm.SnoozeAlarm
@@ -12,6 +14,7 @@ import com.sweak.qralarm.core.ui.model.PermissionsDialogState
 import com.sweak.qralarm.fixture.MainDispatcherRule
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -28,6 +31,7 @@ class AlarmViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val alarmsRepository = mockk<AlarmsRepository>()
+    private val alarmMuter = mockk<AlarmMuter>(relaxUnitFun = true)
 
     private fun viewModel(alarm: Alarm): AlarmViewModel {
         every { alarmsRepository.getAlarmFlow(ALARM_ID) } returns MutableStateFlow(alarm)
@@ -37,7 +41,8 @@ class AlarmViewModelTest {
             isTransient = false,
             alarmsRepository = alarmsRepository,
             snoozeAlarm = mockk<SnoozeAlarm>(),
-            dismissAlarm = mockk<DismissAlarm>()
+            dismissAlarm = mockk<DismissAlarm>(),
+            alarmMuter = alarmMuter
         )
     }
 
@@ -79,8 +84,8 @@ class AlarmViewModelTest {
             tryStopAlarm(viewModel, cameraPermissionStatus = true)
 
             // Then
+            verify(exactly = 1) { alarmMuter.muteTemporarily(durationInSeconds = 15) }
             assertThat(backendEvents).containsExactly(
-                AlarmScreenBackendEvent.TryTemporarilyMuteAlarm(muteDurationInSeconds = 15),
                 AlarmScreenBackendEvent.RequestCodeScanToStopAlarm
             )
             assertThat(viewModel.state.value.permissionsDialogState)
@@ -98,9 +103,8 @@ class AlarmViewModelTest {
             tryStopAlarm(viewModel, cameraPermissionStatus = false)
 
             // Then
-            assertThat(backendEvents).containsExactly(
-                AlarmScreenBackendEvent.TryTemporarilyMuteAlarm(muteDurationInSeconds = 15)
-            )
+            verify(exactly = 1) { alarmMuter.muteTemporarily(durationInSeconds = 15) }
+            assertThat(backendEvents).isEmpty()
             assertThat(viewModel.state.value.permissionsDialogState)
                 .isEqualTo(PermissionsDialogState(isVisible = true, cameraPermissionState = false))
         }
@@ -136,7 +140,7 @@ class AlarmViewModelTest {
             tryStopAlarm(viewModel, cameraPermissionStatus = true)
 
             // Then
-            assertThat(backendEvents.drop(1)).containsExactly(
+            assertThat(backendEvents).containsExactly(
                 AlarmScreenBackendEvent.RequestCodeScanToStopAlarm
             )
             assertThat(viewModel.state.value.permissionsDialogState)
@@ -148,15 +152,12 @@ class AlarmViewModelTest {
         runTest {
             // Given
             val viewModel = viewModel(ALARM_WITH_CODE)
+            every { alarmMuter.muteTemporarily(any()) } answers {
+                changeState(viewModel, isDeniedDialogVisible = true)
+            }
             val backendEvents = collectBackendEvents(
                 viewModel = viewModel,
-                onBackendEvent = {
-                    changeState(
-                        viewModel = viewModel,
-                        isDeniedDialogVisible =
-                            it is AlarmScreenBackendEvent.TryTemporarilyMuteAlarm
-                    )
-                }
+                onBackendEvent = { changeState(viewModel, isDeniedDialogVisible = false) }
             )
 
             // When
@@ -166,9 +167,9 @@ class AlarmViewModelTest {
 
             // Then
             assertThat(backendEvents).containsExactly(
-                AlarmScreenBackendEvent.TryTemporarilyMuteAlarm(muteDurationInSeconds = 15),
                 AlarmScreenBackendEvent.RequestCodeScanToStopAlarm
             )
+            verify(exactly = 1) { alarmMuter.muteTemporarily(durationInSeconds = 15) }
         }
 
     private companion object {

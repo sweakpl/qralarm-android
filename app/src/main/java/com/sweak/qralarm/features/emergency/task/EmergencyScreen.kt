@@ -1,6 +1,5 @@
 package com.sweak.qralarm.features.emergency.task
 
-import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -18,12 +17,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
-import com.sweak.qralarm.alarm.ACTION_EMERGENCY_TASK_ALARM_MUTE
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
 import com.sweak.qralarm.core.designsystem.preview.AdaptivePreviews
 import com.sweak.qralarm.core.designsystem.theme.BlueZodiac
@@ -49,7 +46,6 @@ fun EmergencyScreen(
             factory.create(idOfAlarmToCancel = idOfAlarmToCancel)
         }
     val emergencyScreenState by emergencyViewModel.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
 
     BackHandler { /* no-op */ }
 
@@ -57,14 +53,6 @@ fun EmergencyScreen(
         flow = emergencyViewModel.backendEvents,
         onEvent = { event ->
             when (event) {
-                is EmergencyScreenBackendEvent.TaskValueMatched -> {
-                    context.sendBroadcast(
-                        Intent(ACTION_EMERGENCY_TASK_ALARM_MUTE).apply {
-                            setPackage(context.packageName)
-                        }
-                    )
-                }
-
                 is EmergencyScreenBackendEvent.EmergencyTaskCompleted -> onEmergencyTaskCompleted()
             }
         }

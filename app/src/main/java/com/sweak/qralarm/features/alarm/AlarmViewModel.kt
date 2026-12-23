@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.domain.alarm.Alarm
+import com.sweak.qralarm.core.domain.alarm.AlarmMuter
 import com.sweak.qralarm.core.domain.alarm.AlarmsRepository
 import com.sweak.qralarm.core.domain.alarm.DismissAlarm
 import com.sweak.qralarm.core.domain.alarm.SnoozeAlarm
@@ -27,7 +28,8 @@ class AlarmViewModel @AssistedInject constructor(
     @Assisted private val isTransient: Boolean,
     private val alarmsRepository: AlarmsRepository,
     private val snoozeAlarm: SnoozeAlarm,
-    private val dismissAlarm: DismissAlarm
+    private val dismissAlarm: DismissAlarm,
+    private val alarmMuter: AlarmMuter
 ) : ViewModel() {
 
     private lateinit var alarm: Alarm
@@ -136,15 +138,7 @@ class AlarmViewModel @AssistedInject constructor(
                 }
 
                 if (!event.cameraPermissionStatus) {
-                    if (alarm.temporaryMuteDurationInSeconds > 0) {
-                        viewModelScope.launch {
-                            backendEventsChannel.send(
-                                AlarmScreenBackendEvent.TryTemporarilyMuteAlarm(
-                                    muteDurationInSeconds = alarm.temporaryMuteDurationInSeconds
-                                )
-                            )
-                        }
-                    }
+                    muteAlarmTemporarilyIfEnabled()
 
                     _state.update { currentState ->
                         currentState.copy(
@@ -158,13 +152,7 @@ class AlarmViewModel @AssistedInject constructor(
                 }
 
                 viewModelScope.launch {
-                    if (alarm.temporaryMuteDurationInSeconds > 0) {
-                        backendEventsChannel.send(
-                            AlarmScreenBackendEvent.TryTemporarilyMuteAlarm(
-                                muteDurationInSeconds = alarm.temporaryMuteDurationInSeconds
-                            )
-                        )
-                    }
+                    muteAlarmTemporarilyIfEnabled()
 
                     backendEventsChannel.send(
                         AlarmScreenBackendEvent.RequestCodeScanToStopAlarm
@@ -218,6 +206,12 @@ class AlarmViewModel @AssistedInject constructor(
 
             else -> { /* no-op */
             }
+        }
+    }
+
+    private fun muteAlarmTemporarilyIfEnabled() {
+        if (alarm.temporaryMuteDurationInSeconds > 0) {
+            alarmMuter.muteTemporarily(durationInSeconds = alarm.temporaryMuteDurationInSeconds)
         }
     }
 }

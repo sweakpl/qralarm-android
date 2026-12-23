@@ -1,6 +1,5 @@
 package com.sweak.qralarm.features.alarm
 
-import android.content.Intent
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -32,8 +31,6 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sweak.qralarm.R
-import com.sweak.qralarm.alarm.ACTION_TEMPORARY_ALARM_MUTE
-import com.sweak.qralarm.alarm.EXTRA_TEMPORARY_MUTE_DURATION_SECONDS
 import com.sweak.qralarm.core.designsystem.component.QRAlarmDialog
 import com.sweak.qralarm.core.designsystem.icon.QRAlarmIcons
 import com.sweak.qralarm.core.designsystem.preview.AdaptivePreviews
@@ -76,7 +73,6 @@ fun AlarmScreen(
             )
         }
     )
-    val context = LocalContext.current
 
     ObserveAsEvents(
         flow = alarmViewModel.backendEvents,
@@ -85,17 +81,6 @@ fun AlarmScreen(
                 is AlarmScreenBackendEvent.StopAlarm -> onStopAlarm()
                 is AlarmScreenBackendEvent.RequestCodeScanToStopAlarm -> onRequestCodeScan()
                 is AlarmScreenBackendEvent.SnoozeAlarm -> onSnoozeAlarm()
-                is AlarmScreenBackendEvent.TryTemporarilyMuteAlarm -> {
-                    context.sendBroadcast(
-                        Intent(ACTION_TEMPORARY_ALARM_MUTE).apply {
-                            setPackage(context.packageName)
-                            putExtra(
-                                EXTRA_TEMPORARY_MUTE_DURATION_SECONDS,
-                                event.muteDurationInSeconds
-                            )
-                        }
-                    )
-                }
             }
         }
     )

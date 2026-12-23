@@ -8,8 +8,8 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import com.sweak.qralarm.alarm.ACTION_EMERGENCY_TASK_ALARM_MUTE
 import com.sweak.qralarm.alarm.ACTION_TEMPORARY_ALARM_MUTE
-import com.sweak.qralarm.alarm.EMERGENCY_TASK_ALARM_MUTE_DURATION_SECONDS
 import com.sweak.qralarm.alarm.EXTRA_TEMPORARY_MUTE_DURATION_SECONDS
+import com.sweak.qralarm.core.domain.alarm.EMERGENCY_TASK_ALARM_MUTE_DURATION_IN_SECONDS
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -111,7 +111,7 @@ class AlarmMuteController @Inject constructor(
     internal sealed class MuteRequest(val durationSeconds: Int) {
         class Temporary(durationSeconds: Int) : MuteRequest(durationSeconds)
 
-        data object EmergencyTask : MuteRequest(EMERGENCY_TASK_ALARM_MUTE_DURATION_SECONDS)
+        data object EmergencyTask : MuteRequest(EMERGENCY_TASK_ALARM_MUTE_DURATION_IN_SECONDS)
     }
 
     private class Session(

@@ -2,10 +2,11 @@ package com.sweak.qralarm.features.emergency.task
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sweak.qralarm.alarm.EMERGENCY_TASK_ALARM_MUTE_DURATION_SECONDS
+import com.sweak.qralarm.core.domain.alarm.AlarmMuter
 import com.sweak.qralarm.core.domain.alarm.AlarmNotifier
 import com.sweak.qralarm.core.domain.alarm.AlarmRingingState
 import com.sweak.qralarm.core.domain.alarm.DismissAlarm
+import com.sweak.qralarm.core.domain.alarm.EMERGENCY_TASK_ALARM_MUTE_DURATION_IN_SECONDS
 import com.sweak.qralarm.core.domain.user.UserDataRepository
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -31,7 +32,8 @@ class EmergencyViewModel @AssistedInject constructor(
     private val dismissAlarm: DismissAlarm,
     private val alarmRingingState: AlarmRingingState,
     private val userDataRepository: UserDataRepository,
-    private val alarmNotifier: AlarmNotifier
+    private val alarmNotifier: AlarmNotifier,
+    private val alarmMuter: AlarmMuter
 ) : ViewModel() {
 
     @AssistedFactory
@@ -161,20 +163,18 @@ class EmergencyViewModel @AssistedInject constructor(
     private fun indicateAlarmMute() {
         alarmMuteIndicationJob?.cancel()
         alarmMuteIndicationJob = viewModelScope.launch {
-            backendEventsChannel.send(
-                EmergencyScreenBackendEvent.TaskValueMatched
-            )
+            alarmMuter.muteForEmergencyTask()
 
             _state.update { currentState ->
                 currentState.copy(alarmMuteProgress = 1f)
             }
 
-            repeat(EMERGENCY_TASK_ALARM_MUTE_DURATION_SECONDS) {
+            repeat(EMERGENCY_TASK_ALARM_MUTE_DURATION_IN_SECONDS) {
                 delay(1.seconds)
                 _state.update { currentState ->
                     currentState.copy(
                         alarmMuteProgress =
-                            0.1f * (EMERGENCY_TASK_ALARM_MUTE_DURATION_SECONDS - it - 1)
+                            0.1f * (EMERGENCY_TASK_ALARM_MUTE_DURATION_IN_SECONDS - it - 1)
                     )
                 }
             }
