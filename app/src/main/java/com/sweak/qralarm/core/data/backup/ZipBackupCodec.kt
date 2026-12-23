@@ -2,11 +2,11 @@ package com.sweak.qralarm.core.data.backup
 
 import android.content.Context
 import androidx.core.net.toUri
-import com.sweak.qralarm.BuildConfig
 import com.sweak.qralarm.core.data.backup.dto.AlarmsDto
 import com.sweak.qralarm.core.data.backup.dto.CodesDto
 import com.sweak.qralarm.core.data.backup.dto.ManifestDto
 import com.sweak.qralarm.core.data.backup.dto.PreferencesDto
+import com.sweak.qralarm.core.domain.app.AppInfo
 import com.sweak.qralarm.core.domain.backup.BackupBundle
 import com.sweak.qralarm.core.domain.backup.BackupCodec
 import com.sweak.qralarm.core.domain.backup.BackupFormatException
@@ -32,7 +32,8 @@ import javax.inject.Inject
  * back and forth and what the user picked can be anywhere - on a memory card, in a cloud drive.
  */
 class ZipBackupCodec @Inject constructor(
-    @param:ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context,
+    private val appInfo: AppInfo
 ) : BackupCodec {
 
     private val json = Json {
@@ -147,10 +148,10 @@ class ZipBackupCodec @Inject constructor(
     private fun currentBackupMetadata(): BackupMetadata = BackupMetadata(
         backupFormatVersion = CURRENT_BACKUP_FORMAT_VERSION,
         createdAtEpochMillis = System.currentTimeMillis(),
-        applicationId = BuildConfig.APPLICATION_ID,
+        applicationId = appInfo.applicationId,
         flavor = BACKUP_FLAVOR,
-        versionCode = BuildConfig.VERSION_CODE,
-        versionName = BuildConfig.VERSION_NAME,
+        versionCode = appInfo.versionCode,
+        versionName = appInfo.versionName,
         databaseSchemaVersion = QRALARM_DATABASE_VERSION
     )
 
