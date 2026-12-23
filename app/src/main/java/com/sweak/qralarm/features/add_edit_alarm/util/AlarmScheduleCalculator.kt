@@ -1,6 +1,7 @@
 package com.sweak.qralarm.features.add_edit_alarm.util
 
 import com.sweak.qralarm.core.domain.alarm.Alarm
+import com.sweak.qralarm.core.domain.alarm.getNextAlarmOccurrence
 import com.sweak.qralarm.core.ui.getEarliestOnlyOnceAlarmDate
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper.AlarmRepeatingMode.CUSTOM
@@ -23,39 +24,14 @@ class AlarmScheduleCalculator @Inject constructor(
         repeatingScheduleWrapper: AlarmRepeatingScheduleWrapper,
         onlyOnceAlarmDateInMillis: Long
     ): Long {
-        val currentDateTime = ZonedDateTime.now(clock)
-
-        return when (val repeatingMode = repeatingScheduleWrapper.toRepeatingMode()) {
-            is Alarm.RepeatingMode.Once -> {
-                var alarmDateTime = Instant.ofEpochMilli(onlyOnceAlarmDateInMillis)
-                    .atZone(clock.zone)
-                    .toLocalDate()
-                    .atTime(hourOfDay, minute)
-                    .atZone(clock.zone)
-
-                if (alarmDateTime <= currentDateTime) {
-                    alarmDateTime = alarmDateTime.plusDays(1)
-                }
-
-                alarmDateTime.toInstant().toEpochMilli()
-            }
-
-            is Alarm.RepeatingMode.Days -> {
-                var alarmDateTime = currentDateTime
-                    .withHour(hourOfDay)
-                    .withMinute(minute)
-                    .withSecond(0)
-                    .withNano(0)
-
-                while (alarmDateTime <= currentDateTime ||
-                    alarmDateTime.dayOfWeek !in repeatingMode.repeatingDaysOfWeek
-                ) {
-                    alarmDateTime = alarmDateTime.plusDays(1)
-                }
-
-                alarmDateTime.toInstant().toEpochMilli()
-            }
-        }
+        return getNextAlarmOccurrence(
+            hourOfDay = hourOfDay,
+            minute = minute,
+            repeatingMode = repeatingScheduleWrapper.toRepeatingMode(),
+            onlyOnceAlarmDateInMillis = onlyOnceAlarmDateInMillis,
+            skipUntilTimeInMillis = null,
+            now = ZonedDateTime.now(clock)
+        ).toInstant().toEpochMilli()
     }
 
     fun resolveOnlyOnceAlarmDateInMillis(

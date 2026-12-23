@@ -72,6 +72,23 @@ class AlarmScheduleCalculatorTest {
     }
 
     @Test
+    fun `given one-time alarm dated several days back, when computing next alarm time, then it is the next occurrence from now`() {
+        // Given
+        val calculator = calculator(now = SATURDAY.atTime(10, 0))
+
+        // When
+        val result = calculator.computeNextAlarmTimeInMillis(
+            hourOfDay = 7,
+            minute = 30,
+            repeatingScheduleWrapper = AlarmRepeatingScheduleWrapper(alarmRepeatingMode = ONLY_ONCE),
+            onlyOnceAlarmDateInMillis = epochMillisAt(SATURDAY.minusDays(5).atTime(7, 30))
+        )
+
+        // Then
+        assertThat(result).isEqualTo(epochMillisAt(SUNDAY.atTime(7, 30)))
+    }
+
+    @Test
     fun `given Monday to Friday alarm on Saturday, when computing next alarm time, then it is Monday`() {
         // Given
         val calculator = calculator(now = SATURDAY.atTime(6, 0))

@@ -1,7 +1,6 @@
 package com.sweak.qralarm.core.domain.alarm
 
 import java.time.Clock
-import java.time.Instant
 import java.time.ZonedDateTime
 import javax.inject.Inject
 
@@ -14,47 +13,23 @@ class SetAlarm @Inject constructor(
     suspend operator fun invoke(alarmId: Long, isReschedulingMissedAlarm: Boolean): Result {
         val alarm = alarmsRepository.getAlarm(alarmId = alarmId) ?: return Result.Failure
         val currentDateTime = ZonedDateTime.now(clock)
-        var alarmDateTime = currentDateTime
-            .withHour(alarm.alarmHourOfDay)
-            .withMinute(alarm.alarmMinute)
-            .withSecond(0)
-            .withNano(0)
-
-        val alarmTimeInMillis = if (isReschedulingMissedAlarm) {
-            alarmDateTime.toInstant().toEpochMilli()
+        val alarmDateTime = if (isReschedulingMissedAlarm) {
+            currentDateTime
+                .withHour(alarm.alarmHourOfDay)
+                .withMinute(alarm.alarmMinute)
+                .withSecond(0)
+                .withNano(0)
         } else {
-            when (alarm.repeatingMode) {
-                is Alarm.RepeatingMode.Once -> {
-                    val storedDate = Instant.ofEpochMilli(alarm.nextAlarmTimeInMillis)
-                        .atZone(currentDateTime.zone)
-                        .toLocalDate()
-                    alarmDateTime = storedDate
-                        .atTime(alarm.alarmHourOfDay, alarm.alarmMinute)
-                        .atZone(currentDateTime.zone)
-                        .withSecond(0)
-                        .withNano(0)
-
-                    while (alarmDateTime <= currentDateTime) {
-                        alarmDateTime = alarmDateTime.plusDays(1)
-                    }
-
-                    alarmDateTime.toInstant().toEpochMilli()
-                }
-
-                is Alarm.RepeatingMode.Days -> {
-                    while (alarmDateTime <= currentDateTime ||
-                        alarmDateTime.dayOfWeek !in alarm.repeatingMode.repeatingDaysOfWeek ||
-                        alarm.skipAlarmUntilTimeInMillis?.run {
-                            return@run alarmDateTime.toInstant().toEpochMilli() <= this
-                        } == true
-                    ) {
-                        alarmDateTime = alarmDateTime.plusDays(1)
-                    }
-
-                    alarmDateTime.toInstant().toEpochMilli()
-                }
-            }
+            getNextAlarmOccurrence(
+                hourOfDay = alarm.alarmHourOfDay,
+                minute = alarm.alarmMinute,
+                repeatingMode = alarm.repeatingMode,
+                onlyOnceAlarmDateInMillis = alarm.nextAlarmTimeInMillis,
+                skipUntilTimeInMillis = alarm.skipAlarmUntilTimeInMillis,
+                now = currentDateTime
+            )
         }
+        val alarmTimeInMillis = alarmDateTime.toInstant().toEpochMilli()
 
         alarmsRepository.addOrEditAlarm(
             alarm = alarm.copy(nextAlarmTimeInMillis = alarmTimeInMillis)
