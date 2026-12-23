@@ -36,12 +36,12 @@ import com.sweak.qralarm.core.designsystem.theme.Jacarta
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
+import com.sweak.qralarm.core.domain.user.EMERGENCY_AVAILABLE_REQUIRED_MATCHES
+import com.sweak.qralarm.core.domain.user.EMERGENCY_AVAILABLE_SLIDER_RANGES
 import com.sweak.qralarm.core.ui.adaptive.adaptiveContentWidth
 import com.sweak.qralarm.core.ui.components.NavigationButton
 import com.sweak.qralarm.core.ui.components.ToggleSetting
 import com.sweak.qralarm.core.ui.toLocalizedString
-import com.sweak.qralarm.features.emergency.settings.util.EMERGENCY_AVAILABLE_REQUIRED_MATCHES
-import com.sweak.qralarm.features.emergency.settings.util.EMERGENCY_AVAILABLE_SLIDER_RANGES
 
 @Composable
 fun EmergencySettingsScreen(

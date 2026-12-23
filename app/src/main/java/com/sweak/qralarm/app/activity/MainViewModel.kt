@@ -7,11 +7,10 @@ import com.sweak.qralarm.core.domain.alarm.AlarmsRepository
 import com.sweak.qralarm.core.domain.alarm.CodesRepository
 import com.sweak.qralarm.core.domain.alarm.MigrateCustomRingtonesToDeviceProtectedStorage
 import com.sweak.qralarm.core.domain.alarm.RescheduleAlarms
-import com.sweak.qralarm.core.domain.user.EMERGENCY_DEFAULT_REQUIRED_MATCHES
+import com.sweak.qralarm.core.domain.user.ResetUnavailableEmergencyRequiredMatches
 import com.sweak.qralarm.core.domain.user.ShouldShowWhatsNew
 import com.sweak.qralarm.core.domain.user.UserDataRepository
 import com.sweak.qralarm.core.domain.user.WHATS_NEW_VERSION_CODE
-import com.sweak.qralarm.features.emergency.settings.util.EMERGENCY_AVAILABLE_REQUIRED_MATCHES
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -31,6 +30,7 @@ class MainViewModel @Inject constructor(
     private val codesRepository: CodesRepository,
     private val rescheduleAlarms: RescheduleAlarms,
     private val shouldShowWhatsNew: ShouldShowWhatsNew,
+    private val resetUnavailableEmergencyRequiredMatches: ResetUnavailableEmergencyRequiredMatches,
     private val migrateCustomRingtonesToDeviceProtectedStorage: MigrateCustomRingtonesToDeviceProtectedStorage
 ) : ViewModel() {
 
@@ -47,7 +47,7 @@ class MainViewModel @Inject constructor(
             rescheduleAlarms(rescheduleAlarmsIfMissedByFiveMinutes = false)
             codesRepository.migrateLegacyDefaultAlarmCode()
             migrateCustomRingtonesToDeviceProtectedStorage()
-            migrateToNewEmergencyRequiredMatches()
+            resetUnavailableEmergencyRequiredMatches()
 
             val isIntroductionFinished = userDataRepository.isIntroductionFinished.first()
             val isWhatsNewDialogVisible = shouldShowWhatsNew()
@@ -67,16 +67,6 @@ class MainViewModel @Inject constructor(
                     currentState.copy(theme = theme)
                 }
             }
-        }
-    }
-
-    private suspend fun migrateToNewEmergencyRequiredMatches() {
-        val currentEmergencyRequiredMatches = userDataRepository.emergencyRequiredMatches.first()
-
-        if (currentEmergencyRequiredMatches !in EMERGENCY_AVAILABLE_REQUIRED_MATCHES) {
-            userDataRepository.setEmergencyRequiredMatches(
-                matches = EMERGENCY_DEFAULT_REQUIRED_MATCHES
-            )
         }
     }
 
