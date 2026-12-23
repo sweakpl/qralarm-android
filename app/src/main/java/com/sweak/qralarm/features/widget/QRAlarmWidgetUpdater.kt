@@ -12,8 +12,8 @@ import androidx.glance.appwidget.state.updateAppWidgetState
 import com.sweak.qralarm.R
 import com.sweak.qralarm.alarm.ACTION_WIDGET_MIDNIGHT_UPDATE
 import com.sweak.qralarm.alarm.WIDGET_MIDNIGHT_UPDATE_REQUEST_CODE
-import com.sweak.qralarm.core.domain.alarm.Alarm
 import com.sweak.qralarm.core.domain.alarm.AlarmsRepository
+import com.sweak.qralarm.core.domain.alarm.GetNextAlarm
 import com.sweak.qralarm.core.ui.getDayString
 import com.sweak.qralarm.core.ui.getTimeString
 import com.sweak.qralarm.features.widget.QRAlarmWidget.Companion.BOTTOM_TEXT_KEY
@@ -28,7 +28,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
@@ -40,6 +39,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @Singleton
 class QRAlarmWidgetUpdater @Inject constructor(
     private val alarmsRepository: AlarmsRepository,
+    private val getNextAlarm: GetNextAlarm,
     private val alarmManager: AlarmManager,
     @param:ApplicationContext private val appContext: Context
 ) {
@@ -91,37 +91,31 @@ class QRAlarmWidgetUpdater @Inject constructor(
     }
 
     private suspend fun resolveWidgetData(): ResolvedWidgetData {
-        val (nextAlarm, isSnoozed) = getNextAlarm()
+        val nextAlarm = getNextAlarm()
         val is24h = DateFormat.is24HourFormat(appContext)
 
-        return when {
-            nextAlarm == null -> ResolvedWidgetData(
+        return when (nextAlarm) {
+            null -> ResolvedWidgetData(
                 state = WidgetState.NO_ALARM,
                 topLabel = appContext.getString(R.string.no_alarms),
                 timeText = NO_TIME_PLACEHOLDER,
                 bottomText = appContext.getString(R.string.widget_tap_to_add)
             )
 
-            isSnoozed -> {
-                val timeMillis = nextAlarm.snoozeConfig.nextSnoozedAlarmTimeInMillis ?: 0L
-                ResolvedWidgetData(
-                    state = WidgetState.SNOOZED,
-                    topLabel = appContext.getString(R.string.snooze),
-                    timeText = getTimeString(timeMillis, is24h),
-                    bottomText = resolveDayString(timeMillis)
-                )
-            }
+            is GetNextAlarm.NextAlarm.Snoozed -> ResolvedWidgetData(
+                state = WidgetState.SNOOZED,
+                topLabel = appContext.getString(R.string.snooze),
+                timeText = getTimeString(nextAlarm.timeInMillis, is24h),
+                bottomText = resolveDayString(nextAlarm.timeInMillis)
+            )
 
-            else -> {
-                val timeMillis = nextAlarm.nextAlarmTimeInMillis
-                ResolvedWidgetData(
-                    state = WidgetState.NORMAL,
-                    topLabel = nextAlarm.alarmLabel
-                        ?: appContext.getString(R.string.widget_next_alarm),
-                    timeText = getTimeString(timeMillis, is24h),
-                    bottomText = resolveDayString(timeMillis)
-                )
-            }
+            is GetNextAlarm.NextAlarm.Regular -> ResolvedWidgetData(
+                state = WidgetState.NORMAL,
+                topLabel = nextAlarm.alarm.alarmLabel
+                    ?: appContext.getString(R.string.widget_next_alarm),
+                timeText = getTimeString(nextAlarm.timeInMillis, is24h),
+                bottomText = resolveDayString(nextAlarm.timeInMillis)
+            )
         }
     }
 
@@ -134,33 +128,6 @@ class QRAlarmWidgetUpdater @Inject constructor(
             today -> appContext.getString(R.string.widget_today)
             today.plusDays(1) -> appContext.getString(R.string.widget_tomorrow)
             else -> getDayString(timeMillis)
-        }
-    }
-
-    private suspend fun getNextAlarm(): Pair<Alarm?, Boolean> {
-        val alarmsList = alarmsRepository.getAllAlarms().first()
-
-        val enabledNextAlarm: Alarm? = alarmsList
-            .filter { it.isAlarmEnabled }
-            .minByOrNull { it.nextAlarmTimeInMillis }
-
-        val snoozedNextAlarm = alarmsList
-            .filter {
-                it.snoozeConfig.nextSnoozedAlarmTimeInMillis != null &&
-                        it.snoozeConfig.isAlarmSnoozed
-            }
-            .minByOrNull { it.snoozeConfig.nextSnoozedAlarmTimeInMillis ?: Long.MAX_VALUE }
-
-        val enabledNextAlarmTime = enabledNextAlarm?.nextAlarmTimeInMillis ?: Long.MAX_VALUE
-        val snoozedNextAlarmTime = snoozedNextAlarm?.snoozeConfig?.nextSnoozedAlarmTimeInMillis
-            ?: Long.MAX_VALUE
-
-        return if (enabledNextAlarm == null && snoozedNextAlarm == null) {
-            Pair(null, false)
-        } else if (enabledNextAlarmTime < snoozedNextAlarmTime) {
-            Pair(enabledNextAlarm, false)
-        } else {
-            Pair(snoozedNextAlarm, true)
         }
     }
 
