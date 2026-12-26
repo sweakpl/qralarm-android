@@ -250,6 +250,8 @@
     <string name="alarms_chain_description">Link alarms together to stay awake and active - disable each one by scanning codes in different places.</string>
     <string name="this_alarm">This alarm</string>
     <string name="add_next_alarm_in_chain">+ Add next alarm in chain</string>
+    <string name="early_chain_dismissal">Early dismissal</string>
+    <string name="early_chain_dismissal_description">Allow scanning the code of the next alarm in chain before it rings. When this is off, only the emergency task can end the chain early.</string>
     <string name="failed_to_initialize_camera">Failed to initialize camera</string>
     <string name="emergency_disabled_repeating_alarm_notification_title">Repeating alarm disabled!</string>
     <string name="emergency_disabled_repeating_alarm_notification_text">Emergency task has disabled your repeating alarm. In order to schedule it again visit the alarms page.</string>

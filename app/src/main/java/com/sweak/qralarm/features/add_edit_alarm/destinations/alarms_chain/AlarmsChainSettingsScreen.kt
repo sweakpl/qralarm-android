@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,6 +26,7 @@ import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.isQRAlarmTheme
 import com.sweak.qralarm.core.designsystem.theme.space
 import com.sweak.qralarm.core.ui.adaptive.AdaptiveLazyColumn
+import com.sweak.qralarm.core.ui.components.ToggleSetting
 import com.sweak.qralarm.features.add_edit_alarm.AlarmDraftHandle
 import com.sweak.qralarm.features.add_edit_alarm.destinations.alarms_chain.components.AddNewChainedAlarmCard
 import com.sweak.qralarm.features.add_edit_alarm.destinations.alarms_chain.components.OriginalAlarmCard
@@ -46,6 +48,7 @@ fun AlarmsChainSettingsScreen(
                     onCancelClicked()
                 }
 
+                is AlarmsChainSettingsScreenUserEvent.TryUseEarlyChainDismissal,
                 is AlarmsChainSettingsScreenUserEvent.AddNewChainedAlarmClicked -> {
                     onRedirectToQRAlarmPro()
                 }
@@ -106,6 +109,26 @@ private fun AlarmsChainSettingsScreenContent(
                                 bottom = MaterialTheme.space.large
                             )
                     )
+                }
+
+                item(key = "early_chain_dismissal_setting") {
+                    Card(
+                        modifier = Modifier
+                            .padding(
+                                start = MaterialTheme.space.medium,
+                                end = MaterialTheme.space.medium,
+                                bottom = MaterialTheme.space.large
+                            )
+                    ) {
+                        ToggleSetting(
+                            isChecked = false,
+                            onCheckedChange = {
+                                onEvent(AlarmsChainSettingsScreenUserEvent.TryUseEarlyChainDismissal)
+                            },
+                            title = stringResource(R.string.early_chain_dismissal),
+                            description = stringResource(R.string.early_chain_dismissal_description)
+                        )
+                    }
                 }
 
                 item(key = "original_alarm_card") {
