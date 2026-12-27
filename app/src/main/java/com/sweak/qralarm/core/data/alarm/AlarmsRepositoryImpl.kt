@@ -42,7 +42,7 @@ class AlarmsRepositoryImpl @Inject constructor(
                     if (alarm.alarmVolumeMode is Alarm.AlarmVolumeMode.Custom) {
                         alarm.alarmVolumeMode.volumePercentage
                     } else 0,
-                areVibrationsEnabled = alarm.areVibrationsEnabled,
+                vibrationIntensityPercentage = alarm.vibrationIntensityPercentage,
                 isUsingCode = alarm.isUsingCode,
                 assignedCodeId = alarm.assignedCode?.codeId,
                 isOpenCodeLinkEnabled = alarm.isOpenCodeLinkEnabled,
@@ -179,7 +179,7 @@ class AlarmsRepositoryImpl @Inject constructor(
                 if (this < 10) Alarm.AlarmVolumeMode.System
                 else Alarm.AlarmVolumeMode.Custom(volumePercentage = this)
             },
-            areVibrationsEnabled = alarmEntity.areVibrationsEnabled,
+            vibrationIntensityPercentage = alarmEntity.vibrationIntensityPercentage,
             isUsingCode = alarmEntity.isUsingCode,
             assignedCode = resolveCode(alarmEntity.assignedCodeId),
             isOpenCodeLinkEnabled = alarmEntity.isOpenCodeLinkEnabled,

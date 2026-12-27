@@ -39,7 +39,13 @@ data class AlarmDto(
      */
     val hasCustomRingtoneFile: Boolean = false,
     val alarmVolumePercentage: Int = 0,
+    /**
+     * Superseded by [vibrationIntensityPercentage]. Still written for the versions of the app that
+     * know only this field, and read from the backups they made.
+     */
     val areVibrationsEnabled: Boolean = true,
+    /** Null in a backup made before the intensity could be chosen. */
+    val vibrationIntensityPercentage: Int? = null,
     val isUsingCode: Boolean = false,
     val assignedCodeId: Long? = null,
     val isOpenCodeLinkEnabled: Boolean = false,

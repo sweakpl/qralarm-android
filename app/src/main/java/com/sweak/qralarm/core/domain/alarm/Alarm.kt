@@ -14,7 +14,7 @@ data class Alarm(
     val ringtone: Ringtone,
     val customRingtoneUriString: String?,
     val alarmVolumeMode: AlarmVolumeMode,
-    val areVibrationsEnabled: Boolean,
+    val vibrationIntensityPercentage: Int,
     val isUsingCode: Boolean,
     val assignedCode: Code?,
     val isOpenCodeLinkEnabled: Boolean,

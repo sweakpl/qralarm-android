@@ -14,6 +14,9 @@ class RingtonePreviewController @Inject constructor(
     private val _playingRingtone = MutableStateFlow<Ringtone?>(null)
     val playingRingtone: StateFlow<Ringtone?> = _playingRingtone.asStateFlow()
 
+    val isVibrationIntensitySupported: Boolean
+        get() = alarmRingtonePlayer.isVibrationIntensitySupported
+
     suspend fun getAvailableRingtones(): List<Ringtone> {
         val isSystemDefaultAvailable = alarmRingtonePlayer.isSystemDefaultAlarmRingtoneAvailable()
 
@@ -44,6 +47,10 @@ class RingtonePreviewController @Inject constructor(
                 onPreviewCompleted = onPreviewCompleted
             )
         }
+    }
+
+    fun previewVibration(intensityPercentage: Int) {
+        alarmRingtonePlayer.vibrateOnce(intensityPercentage)
     }
 
     fun stop() {

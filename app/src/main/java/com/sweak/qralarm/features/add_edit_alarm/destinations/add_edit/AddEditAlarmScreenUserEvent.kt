@@ -75,7 +75,19 @@ sealed class AddEditAlarmScreenUserEvent {
         val customRingtoneUri: Uri?
     ) : AddEditAlarmScreenUserEvent()
 
+    data class ChooseVibrationIntensityDialogVisible(
+        val isVisible: Boolean
+    ) : AddEditAlarmScreenUserEvent()
+
+    data class VibrationIntensitySelected(
+        val newVibrationIntensityPercentage: Int
+    ) : AddEditAlarmScreenUserEvent()
+
     data class VibrationsEnabledChanged(val areEnabled: Boolean) : AddEditAlarmScreenUserEvent()
+    data class PreviewVibration(
+        val vibrationIntensityPercentage: Int
+    ) : AddEditAlarmScreenUserEvent()
+
     data class CodeEnabledChanged(val isEnabled: Boolean) : AddEditAlarmScreenUserEvent()
     data class AssignCodeDialogVisible(val isVisible: Boolean) : AddEditAlarmScreenUserEvent()
     data class EditCodeNameDialogVisible(val isVisible: Boolean) : AddEditAlarmScreenUserEvent()

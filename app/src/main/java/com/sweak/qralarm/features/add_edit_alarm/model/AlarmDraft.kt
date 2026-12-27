@@ -7,6 +7,7 @@ import com.sweak.qralarm.core.domain.alarm.DEFAULT_CANCEL_LOCK_DURATION_IN_MINUT
 import com.sweak.qralarm.core.domain.alarm.DEFAULT_GENTLE_WAKE_UP_DURATION_IN_SECONDS
 import com.sweak.qralarm.core.domain.alarm.DEFAULT_SNOOZE_NUMBER_TO_DURATION_PAIR
 import com.sweak.qralarm.core.domain.alarm.DEFAULT_TEMPORARY_MUTE_DURATION_IN_SECONDS
+import com.sweak.qralarm.core.domain.alarm.DEFAULT_VIBRATION_INTENSITY_PERCENTAGE
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper
 import com.sweak.qralarm.core.ui.model.Code
 import kotlinx.parcelize.Parcelize
@@ -24,7 +25,7 @@ data class AlarmDraft(
     val currentCustomAlarmRingtoneUri: Uri? = null,
     val temporaryCustomAlarmRingtoneUri: Uri? = null,
     val alarmVolumePercentage: Int? = null,
-    val areVibrationsEnabled: Boolean = true,
+    val vibrationIntensityPercentage: Int = DEFAULT_VIBRATION_INTENSITY_PERCENTAGE,
     val isCodeEnabled: Boolean = true,
     val currentlyAssignedCode: Code? = null,
     val temporaryAssignedCode: Code? = null,

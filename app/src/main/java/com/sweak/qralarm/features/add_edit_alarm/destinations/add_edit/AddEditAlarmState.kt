@@ -29,6 +29,8 @@ data class AddEditAlarmUiState(
     val isChooseAlarmSnoozeConfigurationDialogVisible: Boolean = false,
     val availableRingtones: List<Ringtone> = emptyList(),
     val isChooseAlarmRingtoneConfigDialogVisible: Boolean = false,
+    val isVibrationIntensitySupported: Boolean = true,
+    val isChooseVibrationIntensityDialogVisible: Boolean = false,
     val isAssignCodeDialogVisible: Boolean = false,
     val editCodeNameDialogState: EditCodeNameDialogState = EditCodeNameDialogState(),
     val isCameraPermissionDeniedDialogVisible: Boolean = false,

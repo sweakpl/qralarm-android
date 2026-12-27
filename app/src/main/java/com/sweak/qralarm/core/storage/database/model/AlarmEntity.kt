@@ -35,7 +35,7 @@ data class AlarmEntity(
     val ringtone: String,
     val customRingtoneUriString: String?,
     @ColumnInfo(defaultValue = "0") val alarmVolumePercentage: Int,
-    val areVibrationsEnabled: Boolean,
+    val vibrationIntensityPercentage: Int,
     val isUsingCode: Boolean,
     val assignedCodeId: Long?,
     @ColumnInfo(defaultValue = "FALSE") val isOpenCodeLinkEnabled: Boolean,

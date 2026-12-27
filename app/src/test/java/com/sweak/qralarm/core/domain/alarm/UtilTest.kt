@@ -83,6 +83,16 @@ class UtilTest {
         assertThat(result).isEqualTo(11 to 5)
     }
 
+    @Test
+    fun `given zero vibration intensity, when checking vibrations, then they are disabled`() {
+        assertThat(areVibrationsEnabled(intensityPercentage = 0)).isFalse()
+    }
+
+    @Test
+    fun `given the lowest vibration intensity above zero, when checking vibrations, then they are enabled`() {
+        assertThat(areVibrationsEnabled(intensityPercentage = 10)).isTrue()
+    }
+
     private companion object {
         val TODAY: LocalDate = LocalDate.of(2026, 10, 17)
     }

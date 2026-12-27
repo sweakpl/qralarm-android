@@ -45,7 +45,7 @@ fun alarm(
     ringtone = ringtone,
     customRingtoneUriString = customRingtoneUriString,
     alarmVolumeMode = Alarm.AlarmVolumeMode.System,
-    areVibrationsEnabled = true,
+    vibrationIntensityPercentage = 100,
     isUsingCode = isUsingCode,
     assignedCode = assignedCode,
     isOpenCodeLinkEnabled = false,

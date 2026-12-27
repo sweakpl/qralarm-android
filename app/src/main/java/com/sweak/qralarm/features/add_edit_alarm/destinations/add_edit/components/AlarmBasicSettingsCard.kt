@@ -9,9 +9,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.designsystem.theme.QRAlarmTheme
 import com.sweak.qralarm.core.domain.alarm.Alarm.Ringtone
+import com.sweak.qralarm.core.domain.alarm.areVibrationsEnabled
 import com.sweak.qralarm.core.ui.components.ToggleSetting
 import com.sweak.qralarm.core.ui.compose_util.getAlarmRepeatingScheduleString
 import com.sweak.qralarm.core.ui.compose_util.getAlarmRingtoneString
+import com.sweak.qralarm.core.ui.compose_util.getVibrationIntensityString
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper
 import com.sweak.qralarm.features.add_edit_alarm.components.ChoiceSetting
 import com.sweak.qralarm.features.add_edit_alarm.components.SettingDivider
@@ -21,10 +23,12 @@ fun AlarmBasicSettingsCard(
     alarmRepeatingScheduleWrapper: AlarmRepeatingScheduleWrapper,
     snoozeNumberToDurationPair: Pair<Int, Int>,
     ringtone: Ringtone,
-    areVibrationsEnabled: Boolean,
+    vibrationIntensityPercentage: Int,
+    isVibrationIntensitySupported: Boolean,
     onRepeatingClicked: () -> Unit,
     onSnoozeClicked: () -> Unit,
     onRingtoneClicked: () -> Unit,
+    onVibrationsClicked: () -> Unit,
     onVibrationsEnabledChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -53,12 +57,20 @@ fun AlarmBasicSettingsCard(
 
         SettingDivider()
 
-        ToggleSetting(
-            isChecked = areVibrationsEnabled,
-            onCheckedChange = onVibrationsEnabledChanged,
-            title = stringResource(R.string.vibrations),
-            compactHeight = true
-        )
+        if (isVibrationIntensitySupported) {
+            ChoiceSetting(
+                onClick = onVibrationsClicked,
+                title = stringResource(R.string.vibrations),
+                choiceName = getVibrationIntensityString(vibrationIntensityPercentage)
+            )
+        } else {
+            ToggleSetting(
+                isChecked = areVibrationsEnabled(vibrationIntensityPercentage),
+                onCheckedChange = onVibrationsEnabledChanged,
+                title = stringResource(R.string.vibrations),
+                compactHeight = true
+            )
+        }
     }
 }
 
@@ -84,10 +96,12 @@ private fun AlarmBasicSettingsCardPreview() {
             alarmRepeatingScheduleWrapper = AlarmRepeatingScheduleWrapper(),
             snoozeNumberToDurationPair = 3 to 10,
             ringtone = Ringtone.GENTLE_GUITAR,
-            areVibrationsEnabled = true,
+            vibrationIntensityPercentage = 100,
+            isVibrationIntensitySupported = true,
             onRepeatingClicked = {},
             onSnoozeClicked = {},
             onRingtoneClicked = {},
+            onVibrationsClicked = {},
             onVibrationsEnabledChanged = {}
         )
     }

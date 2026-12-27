@@ -6,6 +6,8 @@ import com.sweak.qralarm.core.domain.alarm.AddOrEditAlarm
 import com.sweak.qralarm.core.domain.alarm.Alarm.Ringtone
 import com.sweak.qralarm.core.domain.alarm.AlarmScheduler
 import com.sweak.qralarm.core.domain.alarm.CodesRepository
+import com.sweak.qralarm.core.domain.alarm.DEFAULT_VIBRATION_INTENSITY_PERCENTAGE
+import com.sweak.qralarm.core.domain.alarm.DISABLED_VIBRATION_INTENSITY_PERCENTAGE
 import com.sweak.qralarm.core.domain.alarm.DeleteAlarm
 import com.sweak.qralarm.core.domain.alarm.SetAlarm
 import com.sweak.qralarm.core.domain.user.UserDataRepository
@@ -155,7 +157,9 @@ class AddEditAlarmViewModel @AssistedInject constructor(
             currentUiState.copy(
                 isLoading = false,
                 isEditingExistingAlarm = idOfAlarm != 0L,
-                availableRingtones = availableRingtones
+                availableRingtones = availableRingtones,
+                isVibrationIntensitySupported =
+                    ringtonePreviewController.isVibrationIntensitySupported
             ).withRefreshedAlarmCountdown()
         }
     }
@@ -399,10 +403,38 @@ class AddEditAlarmViewModel @AssistedInject constructor(
                 }
             }
 
-            is AddEditAlarmScreenUserEvent.VibrationsEnabledChanged -> {
-                alarmDraftHandle.updateDraft { draft ->
-                    draft.copy(areVibrationsEnabled = event.areEnabled)
+            is AddEditAlarmScreenUserEvent.ChooseVibrationIntensityDialogVisible -> {
+                uiState.update { currentUiState ->
+                    currentUiState.copy(isChooseVibrationIntensityDialogVisible = event.isVisible)
                 }
+            }
+
+            is AddEditAlarmScreenUserEvent.VibrationIntensitySelected -> {
+                ringtonePreviewController.stop()
+
+                alarmDraftHandle.updateDraft { draft ->
+                    draft.copy(vibrationIntensityPercentage = event.newVibrationIntensityPercentage)
+                }
+
+                uiState.update { currentUiState ->
+                    currentUiState.copy(isChooseVibrationIntensityDialogVisible = false)
+                }
+            }
+
+            is AddEditAlarmScreenUserEvent.VibrationsEnabledChanged -> {
+                val newVibrationIntensityPercentage =
+                    if (event.areEnabled) DEFAULT_VIBRATION_INTENSITY_PERCENTAGE
+                    else DISABLED_VIBRATION_INTENSITY_PERCENTAGE
+
+                alarmDraftHandle.updateDraft { draft ->
+                    draft.copy(vibrationIntensityPercentage = newVibrationIntensityPercentage)
+                }
+            }
+
+            is AddEditAlarmScreenUserEvent.PreviewVibration -> {
+                ringtonePreviewController.previewVibration(
+                    intensityPercentage = event.vibrationIntensityPercentage
+                )
             }
 
             is AddEditAlarmScreenUserEvent.CodeEnabledChanged -> {

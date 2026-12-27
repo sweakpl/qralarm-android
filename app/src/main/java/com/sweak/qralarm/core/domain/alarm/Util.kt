@@ -6,6 +6,9 @@ import java.time.ZoneId
 fun Alarm.isSnoozeAvailable() =
     snoozeConfig.numberOfSnoozesLeft > 0 && !snoozeConfig.isAlarmSnoozed
 
+fun areVibrationsEnabled(intensityPercentage: Int): Boolean =
+    intensityPercentage > DISABLED_VIBRATION_INTENSITY_PERCENTAGE
+
 fun getHourAndMinuteOfAlarmTimeInMillis(
     alarmTimeInMillis: Long,
     zoneId: ZoneId

@@ -5,9 +5,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.domain.alarm.Alarm.Ringtone
+import com.sweak.qralarm.core.domain.alarm.areVibrationsEnabled
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper.AlarmRepeatingMode
 import com.sweak.qralarm.core.ui.shortName
+import com.sweak.qralarm.core.ui.toLocalizedPercentageString
 import java.time.DayOfWeek
 
 @Composable
@@ -79,6 +81,15 @@ fun getAlarmRingtoneString(ringtone: Ringtone): String {
         Ringtone.AIR_HORN -> stringResource(R.string.air_horn)
         Ringtone.SYSTEM_DEFAULT -> stringResource(R.string.system_default_ringtone)
         Ringtone.CUSTOM_SOUND -> stringResource(R.string.custom_sound)
+    }
+}
+
+@Composable
+fun getVibrationIntensityString(vibrationIntensityPercentage: Int): String {
+    return if (areVibrationsEnabled(vibrationIntensityPercentage)) {
+        vibrationIntensityPercentage.toLocalizedPercentageString()
+    } else {
+        stringResource(R.string.disabled)
     }
 }
 

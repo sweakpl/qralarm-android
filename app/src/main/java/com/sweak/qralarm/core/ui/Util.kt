@@ -9,6 +9,7 @@ import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper.AlarmRepeat
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper.AlarmRepeatingMode.ONLY_ONCE
 import com.sweak.qralarm.core.ui.model.AlarmRepeatingScheduleWrapper.AlarmRepeatingMode.SAT_SUN
 import java.text.DateFormat
+import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.time.DayOfWeek
 import java.time.Instant
@@ -29,6 +30,9 @@ fun String.toBidiIsolated(): String = BidiFormatter.getInstance().unicodeWrap(th
 
 // Uses the locale's digits, consistent with %d in string resources
 fun Int.toLocalizedString(): String = String.format(Locale.getDefault(), "%d", this)
+
+fun Int.toLocalizedPercentageString(): String =
+    NumberFormat.getPercentInstance().format(this / 100.0)
 
 private fun localizedDateTimeFormatter(pattern: String): DateTimeFormatter =
     DateTimeFormatter.ofPattern(pattern).withDecimalStyle(DecimalStyle.ofDefaultLocale())

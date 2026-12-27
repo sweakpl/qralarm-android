@@ -207,7 +207,7 @@ class AlarmDraftMapperTest {
             cancelLockDurationInMinutes = 30
         ).copy(
             alarmVolumeMode = Alarm.AlarmVolumeMode.Custom(volumePercentage = 60),
-            areVibrationsEnabled = false,
+            vibrationIntensityPercentage = 30,
             isOpenCodeLinkEnabled = true,
             isEmergencyTaskEnabled = true,
             alarmLabel = "Gym",
@@ -226,7 +226,7 @@ class AlarmDraftMapperTest {
         assertThat(result.ringtone).isEqualTo(Ringtone.ROOSTER)
         assertThat(result.currentCustomAlarmRingtoneUri).isNull()
         assertThat(result.alarmVolumePercentage).isEqualTo(60)
-        assertThat(result.areVibrationsEnabled).isFalse()
+        assertThat(result.vibrationIntensityPercentage).isEqualTo(30)
         assertThat(result.isCodeEnabled).isTrue()
         assertThat(result.currentlyAssignedCode)
             .isEqualTo(Code(id = 5, value = "BATHROOM-QR", name = "Bathroom"))
@@ -296,7 +296,7 @@ class AlarmDraftMapperTest {
             ringtone = Ringtone.ROOSTER,
             currentCustomAlarmRingtoneUri = null,
             alarmVolumePercentage = 60,
-            areVibrationsEnabled = false,
+            vibrationIntensityPercentage = 30,
             isCodeEnabled = true,
             currentlyAssignedCode = Code(id = 5, value = "BATHROOM-QR", name = "Bathroom"),
             temporaryAssignedCode = null,
@@ -333,7 +333,7 @@ class AlarmDraftMapperTest {
                 ringtone = Ringtone.ROOSTER,
                 customRingtoneUriString = null,
                 alarmVolumeMode = Alarm.AlarmVolumeMode.Custom(volumePercentage = 60),
-                areVibrationsEnabled = false,
+                vibrationIntensityPercentage = 30,
                 isUsingCode = true,
                 assignedCode = DomainCode(codeId = 5, value = "BATHROOM-QR", name = "Bathroom"),
                 isOpenCodeLinkEnabled = true,

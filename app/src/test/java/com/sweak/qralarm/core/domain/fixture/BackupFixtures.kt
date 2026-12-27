@@ -27,7 +27,7 @@ fun backupAlarm(
     },
     hasCustomRingtoneFile = hasCustomRingtoneFile,
     alarmVolumePercentage = 0,
-    areVibrationsEnabled = true,
+    vibrationIntensityPercentage = 100,
     isUsingCode = false,
     assignedCodeId = null,
     isOpenCodeLinkEnabled = false,

@@ -3,6 +3,7 @@ package com.sweak.qralarm.alarm.service.session
 import androidx.annotation.MainThread
 import androidx.core.net.toUri
 import com.sweak.qralarm.core.domain.alarm.Alarm
+import com.sweak.qralarm.core.domain.alarm.areVibrationsEnabled
 import com.sweak.qralarm.core.ui.sound.AlarmRingtonePlayer
 import javax.inject.Inject
 import javax.inject.Provider
@@ -63,8 +64,11 @@ class RingingSession private constructor(
             )
         }
 
-        if (alarm.areVibrationsEnabled) {
-            alarmRingtonePlayer.startVibration(alarm.gentleWakeUpDurationInSeconds)
+        if (areVibrationsEnabled(alarm.vibrationIntensityPercentage)) {
+            alarmRingtonePlayer.startVibration(
+                intensityPercentage = alarm.vibrationIntensityPercentage,
+                delaySeconds = alarm.gentleWakeUpDurationInSeconds
+            )
         }
     }
 

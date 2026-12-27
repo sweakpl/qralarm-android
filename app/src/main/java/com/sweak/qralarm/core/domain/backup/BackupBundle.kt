@@ -51,7 +51,7 @@ data class BackupAlarm(
     val ringtone: String,
     val hasCustomRingtoneFile: Boolean,
     val alarmVolumePercentage: Int,
-    val areVibrationsEnabled: Boolean,
+    val vibrationIntensityPercentage: Int,
     val isUsingCode: Boolean,
     val assignedCodeId: Long?,
     val isOpenCodeLinkEnabled: Boolean,

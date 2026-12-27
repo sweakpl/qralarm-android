@@ -18,6 +18,7 @@ import androidx.media3.common.Player.COMMAND_SET_VOLUME
 import androidx.media3.exoplayer.ExoPlayer
 import com.sweak.qralarm.R
 import com.sweak.qralarm.core.domain.alarm.Alarm.Ringtone
+import com.sweak.qralarm.core.domain.alarm.MAX_VIBRATION_INTENSITY_PERCENTAGE
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -50,6 +51,9 @@ class AlarmRingtonePlayer(
 
     lateinit var volumeIncreaseJob: Job
     lateinit var vibrationJob: Job
+
+    val isVibrationIntensitySupported: Boolean
+        get() = vibrator.hasAmplitudeControl()
 
     private fun initializePlayer() {
         if (player == null) {
@@ -251,7 +255,7 @@ class AlarmRingtonePlayer(
         }
     }
 
-    fun startVibration(delaySeconds: Int) {
+    fun startVibration(intensityPercentage: Int, delaySeconds: Int) {
         if (::vibrationJob.isInitialized) vibrationJob.cancel()
 
         vibrationJob = playerScope.launch {
@@ -260,17 +264,20 @@ class AlarmRingtonePlayer(
             }
 
             while (isActive) {
-                startVibrationInternal()
+                vibrateOnce(intensityPercentage)
                 delay(2.seconds)
             }
         }
     }
 
     @Suppress("DEPRECATION")
-    private fun startVibrationInternal() {
+    fun vibrateOnce(intensityPercentage: Int) {
         val vibrationEffect = VibrationEffect.createWaveform(
             longArrayOf(1000, 1000),
-            intArrayOf(255, 0),
+            intArrayOf(
+                MAX_VIBRATION_AMPLITUDE * intensityPercentage / MAX_VIBRATION_INTENSITY_PERCENTAGE,
+                0
+            ),
             -1
         )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -337,6 +344,7 @@ class AlarmRingtonePlayer(
     }
 
     companion object {
+        private const val MAX_VIBRATION_AMPLITUDE = 255
         private val SYSTEM_DEFAULT_RINGTONE_LOOKUP_TIMEOUT = 3.seconds
     }
 }

@@ -43,6 +43,7 @@ import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.SettingsSuggest
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -78,6 +79,7 @@ object QRAlarmIcons {
     val AppSettings = Icons.Outlined.AppSettingsAlt
     val SpecialAppSettings = Icons.Outlined.AppShortcut
     val Star = Icons.Outlined.Star
+    val Vibration = Icons.Outlined.Vibration
     val DoNotLeaveAlarm = Icons.Outlined.PhonelinkLock
     val PowerOffGuard = Icons.Outlined.GppGood
     val WaitGuard = Icons.Outlined.Autorenew

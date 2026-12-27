@@ -139,6 +139,26 @@ fun AddEditAlarmDialogs(
         )
     }
 
+    if (ui.isChooseVibrationIntensityDialogVisible) {
+        ChooseVibrationIntensityBottomSheet(
+            initialVibrationIntensityPercentage = draft.vibrationIntensityPercentage,
+            onPreviewVibration = { vibrationIntensityPercentage ->
+                onEvent(
+                    AddEditAlarmScreenUserEvent.PreviewVibration(
+                        vibrationIntensityPercentage = vibrationIntensityPercentage
+                    )
+                )
+            },
+            onDismissRequest = { newVibrationIntensityPercentage ->
+                onEvent(
+                    AddEditAlarmScreenUserEvent.VibrationIntensitySelected(
+                        newVibrationIntensityPercentage = newVibrationIntensityPercentage
+                    )
+                )
+            }
+        )
+    }
+
     if (ui.isCameraPermissionDeniedDialogVisible) {
         QRAlarmDialog(
             title = stringResource(R.string.camera_permission_required),

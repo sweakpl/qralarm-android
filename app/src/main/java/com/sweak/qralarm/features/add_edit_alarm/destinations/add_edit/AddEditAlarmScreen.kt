@@ -425,7 +425,8 @@ private fun AddEditAlarmSections(
             alarmRepeatingScheduleWrapper = draft.alarmRepeatingScheduleWrapper,
             snoozeNumberToDurationPair = draft.snoozeNumberToDurationPair,
             ringtone = draft.ringtone,
-            areVibrationsEnabled = draft.areVibrationsEnabled,
+            vibrationIntensityPercentage = draft.vibrationIntensityPercentage,
+            isVibrationIntensitySupported = state.ui.isVibrationIntensitySupported,
             onRepeatingClicked = {
                 onEvent(
                     AddEditAlarmScreenUserEvent
@@ -441,6 +442,12 @@ private fun AddEditAlarmSections(
             onRingtoneClicked = {
                 onEvent(
                     AddEditAlarmScreenUserEvent.ChooseAlarmRingtoneDialogVisible(isVisible = true)
+                )
+            },
+            onVibrationsClicked = {
+                onEvent(
+                    AddEditAlarmScreenUserEvent
+                        .ChooseVibrationIntensityDialogVisible(isVisible = true)
                 )
             },
             onVibrationsEnabledChanged = {

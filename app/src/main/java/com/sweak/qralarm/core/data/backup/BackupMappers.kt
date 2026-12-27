@@ -8,6 +8,10 @@ import com.sweak.qralarm.core.data.backup.dto.IntRangeDto
 import com.sweak.qralarm.core.data.backup.dto.ManifestDto
 import com.sweak.qralarm.core.data.backup.dto.PreferencesDto
 import com.sweak.qralarm.core.domain.alarm.Alarm
+import com.sweak.qralarm.core.domain.alarm.DEFAULT_VIBRATION_INTENSITY_PERCENTAGE
+import com.sweak.qralarm.core.domain.alarm.DISABLED_VIBRATION_INTENSITY_PERCENTAGE
+import com.sweak.qralarm.core.domain.alarm.MAX_VIBRATION_INTENSITY_PERCENTAGE
+import com.sweak.qralarm.core.domain.alarm.areVibrationsEnabled
 import com.sweak.qralarm.core.domain.backup.BackupAlarm
 import com.sweak.qralarm.core.domain.backup.BackupCode
 import com.sweak.qralarm.core.domain.backup.BackupMetadata
@@ -28,7 +32,7 @@ fun AlarmEntity.toBackupAlarm(): BackupAlarm = BackupAlarm(
     ringtone = ringtone,
     hasCustomRingtoneFile = customRingtoneUriString != null,
     alarmVolumePercentage = alarmVolumePercentage,
-    areVibrationsEnabled = areVibrationsEnabled,
+    vibrationIntensityPercentage = vibrationIntensityPercentage,
     isUsingCode = isUsingCode,
     assignedCodeId = assignedCodeId,
     isOpenCodeLinkEnabled = isOpenCodeLinkEnabled,
@@ -68,7 +72,7 @@ fun BackupAlarm.toAlarmEntity(assignedCodeId: Long?): AlarmEntity = AlarmEntity(
     // Rebuilt by RestoreBackup once the file has been unpacked to its new location.
     customRingtoneUriString = null,
     alarmVolumePercentage = alarmVolumePercentage,
-    areVibrationsEnabled = areVibrationsEnabled,
+    vibrationIntensityPercentage = vibrationIntensityPercentage,
     isUsingCode = isUsingCode,
     assignedCodeId = assignedCodeId,
     isOpenCodeLinkEnabled = isOpenCodeLinkEnabled,
@@ -115,7 +119,8 @@ fun BackupAlarm.toAlarmDto(): AlarmDto = AlarmDto(
     ringtone = ringtone,
     hasCustomRingtoneFile = hasCustomRingtoneFile,
     alarmVolumePercentage = alarmVolumePercentage,
-    areVibrationsEnabled = areVibrationsEnabled,
+    areVibrationsEnabled = areVibrationsEnabled(vibrationIntensityPercentage),
+    vibrationIntensityPercentage = vibrationIntensityPercentage,
     isUsingCode = isUsingCode,
     assignedCodeId = assignedCodeId,
     isOpenCodeLinkEnabled = isOpenCodeLinkEnabled,
@@ -143,7 +148,13 @@ fun AlarmDto.toBackupAlarm(): BackupAlarm = BackupAlarm(
         ?: Alarm.Ringtone.GENTLE_GUITAR).name,
     hasCustomRingtoneFile = hasCustomRingtoneFile,
     alarmVolumePercentage = alarmVolumePercentage,
-    areVibrationsEnabled = areVibrationsEnabled,
+    vibrationIntensityPercentage = vibrationIntensityPercentage
+        ?.coerceIn(
+            DISABLED_VIBRATION_INTENSITY_PERCENTAGE,
+            MAX_VIBRATION_INTENSITY_PERCENTAGE
+        )
+        ?: if (areVibrationsEnabled) DEFAULT_VIBRATION_INTENSITY_PERCENTAGE
+        else DISABLED_VIBRATION_INTENSITY_PERCENTAGE,
     isUsingCode = isUsingCode,
     assignedCodeId = assignedCodeId,
     isOpenCodeLinkEnabled = isOpenCodeLinkEnabled,

@@ -27,6 +27,7 @@
     <string name="content_description_skip_next_alarm_icon">Skip next alarm icon</string>
     <string name="content_description_label_icon">Label icon</string>
     <string name="content_description_sound_icon">Sound icon</string>
+    <string name="content_description_vibration_icon">Vibration icon</string>
     <string name="content_description_copy_icon">Copy icon</string>
     <string name="content_description_clock_icon">Clock icon</string>
     <string name="content_description_emergency_icon">Emergency triangle icon</string>

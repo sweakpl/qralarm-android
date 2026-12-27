@@ -27,6 +27,7 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
+import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -274,4 +275,112 @@ class AddEditAlarmViewModelTest {
             assertThat(viewModel.state.value.availableRingtonesWithPlaybackState.values.none { it })
                 .isTrue()
         }
+
+    @Test
+    fun `given the vibration sheet is open, when an intensity is previewed, then it vibrates once and the draft is unchanged`() {
+        // Given
+        val alarmDraftHandle = FakeAlarmDraftHandle(
+            AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0, vibrationIntensityPercentage = 100)
+        )
+        val viewModel = viewModel(idOfAlarmToEdit = 5, alarmDraftHandle = alarmDraftHandle)
+        viewModel.onEvent(
+            AddEditAlarmScreenUserEvent.ChooseVibrationIntensityDialogVisible(isVisible = true)
+        )
+
+        // When
+        viewModel.onEvent(
+            AddEditAlarmScreenUserEvent.PreviewVibration(vibrationIntensityPercentage = 30)
+        )
+
+        // Then
+        verify(exactly = 1) { alarmRingtonePlayer.vibrateOnce(intensityPercentage = 30) }
+        assertThat(viewModel.state.value.draft.vibrationIntensityPercentage).isEqualTo(100)
+        assertThat(viewModel.state.value.ui.isChooseVibrationIntensityDialogVisible).isTrue()
+    }
+
+    @Test
+    fun `given the vibration sheet is open, when an intensity is selected, then the draft is updated, the preview stops and the sheet closes`() {
+        // Given
+        val alarmDraftHandle = FakeAlarmDraftHandle(
+            AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0, vibrationIntensityPercentage = 100)
+        )
+        val viewModel = viewModel(idOfAlarmToEdit = 5, alarmDraftHandle = alarmDraftHandle)
+        viewModel.onEvent(
+            AddEditAlarmScreenUserEvent.ChooseVibrationIntensityDialogVisible(isVisible = true)
+        )
+
+        // When
+        viewModel.onEvent(
+            AddEditAlarmScreenUserEvent.VibrationIntensitySelected(
+                newVibrationIntensityPercentage = 30
+            )
+        )
+
+        // Then
+        verify(exactly = 1) { alarmRingtonePlayer.stop() }
+        assertThat(viewModel.state.value.draft.vibrationIntensityPercentage).isEqualTo(30)
+        assertThat(viewModel.state.value.ui.isChooseVibrationIntensityDialogVisible).isFalse()
+    }
+
+    @Test
+    fun `given a device that cannot vary vibration strength, when the screen loads, then vibration intensity is not supported`() {
+        // Given
+        every { alarmRingtonePlayer.isVibrationIntensitySupported } returns false
+
+        // When
+        val viewModel = viewModel(
+            idOfAlarmToEdit = 5,
+            alarmDraftHandle = FakeAlarmDraftHandle(AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0))
+        )
+
+        // Then
+        assertThat(viewModel.state.value.ui.isLoading).isFalse()
+        assertThat(viewModel.state.value.ui.isVibrationIntensitySupported).isFalse()
+    }
+
+    @Test
+    fun `given a device that can vary vibration strength, when the screen loads, then vibration intensity is supported`() {
+        // Given
+        every { alarmRingtonePlayer.isVibrationIntensitySupported } returns true
+
+        // When
+        val viewModel = viewModel(
+            idOfAlarmToEdit = 5,
+            alarmDraftHandle = FakeAlarmDraftHandle(AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0))
+        )
+
+        // Then
+        assertThat(viewModel.state.value.ui.isLoading).isFalse()
+        assertThat(viewModel.state.value.ui.isVibrationIntensitySupported).isTrue()
+    }
+
+    @Test
+    fun `given vibrations are off, when they are switched on, then the intensity is the maximum`() {
+        // Given
+        val alarmDraftHandle = FakeAlarmDraftHandle(
+            AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0, vibrationIntensityPercentage = 0)
+        )
+        val viewModel = viewModel(idOfAlarmToEdit = 5, alarmDraftHandle = alarmDraftHandle)
+
+        // When
+        viewModel.onEvent(AddEditAlarmScreenUserEvent.VibrationsEnabledChanged(areEnabled = true))
+
+        // Then
+        assertThat(viewModel.state.value.draft.vibrationIntensityPercentage).isEqualTo(100)
+    }
+
+    @Test
+    fun `given vibrations are on, when they are switched off, then the intensity is zero`() {
+        // Given
+        val alarmDraftHandle = FakeAlarmDraftHandle(
+            AlarmDraft(alarmHourOfDay = 7, alarmMinute = 0, vibrationIntensityPercentage = 40)
+        )
+        val viewModel = viewModel(idOfAlarmToEdit = 5, alarmDraftHandle = alarmDraftHandle)
+
+        // When
+        viewModel.onEvent(AddEditAlarmScreenUserEvent.VibrationsEnabledChanged(areEnabled = false))
+
+        // Then
+        assertThat(viewModel.state.value.draft.vibrationIntensityPercentage).isEqualTo(0)
+    }
 }

@@ -81,6 +81,39 @@ class RingingSessionTest {
     }
 
     @Test
+    fun `given an alarm with vibration intensity, when it rings, then it vibrates with that intensity`() {
+        // Given
+        val session = factory.create(
+            alarm = alarm().copy(
+                vibrationIntensityPercentage = 40,
+                gentleWakeUpDurationInSeconds = 30
+            )
+        )
+
+        // When
+        session.start()
+
+        // Then
+        verify(exactly = 1) {
+            players.single().startVibration(intensityPercentage = 40, delaySeconds = 30)
+        }
+    }
+
+    @Test
+    fun `given an alarm with zero vibration intensity, when it rings, then it does not vibrate`() {
+        // Given
+        val session = factory.create(alarm = alarm().copy(vibrationIntensityPercentage = 0))
+
+        // When
+        session.start()
+
+        // Then
+        verify(exactly = 0) {
+            players.single().startVibration(intensityPercentage = any(), delaySeconds = any())
+        }
+    }
+
+    @Test
     fun `given a stopped session, when stopped again, then nothing is torn down twice`() {
         // Given
         val session = factory.create(alarm = alarm().copy(alarmId = 7L))
