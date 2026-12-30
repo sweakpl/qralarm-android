@@ -279,4 +279,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">נעילת ביטול פעילה — יש להשתמש במתג כדי להשבית אותה</string>
     <string name="non_stop_mode">מצב רציף</string>
     <string name="non_stop_mode_description">מסך השעון המעורר נשאר פתוח בזמן נודניק ובין שעונים מעוררים עוקבים, כדי שההגדרות המיוחדות ימשיכו לפעול בזמן ההמתנה.</string>
+    <string name="early_chain_dismissal">סיום מוקדם</string>
+    <string name="early_chain_dismissal_description">אפשר לסרוק את הקוד של השעון המעורר הבא בשרשרת לפני שהוא מצלצל. כשהאפשרות הזו כבויה, רק משימת החירום יכולה לסיים את השרשרת מוקדם.</string>
 </resources>

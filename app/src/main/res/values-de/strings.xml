@@ -269,4 +269,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Sperre gegen Beenden aktiv – zum Deaktivieren den Schalter verwenden.</string>
     <string name="non_stop_mode">Dauerbetrieb</string>
     <string name="non_stop_mode_description">Alarmbildschirm während des Schlummerns und zwischen aufeinanderfolgenden Alarmen geöffnet lassen, damit spezielle Einstellungen während der Wartezeit weiterhin funktionieren.</string>
+    <string name="early_chain_dismissal">Vorzeitiges Beenden</string>
+    <string name="early_chain_dismissal_description">Erlaube, den Code des nächsten Alarms in der Kette zu scannen, bevor er klingelt. Ist diese Option deaktiviert, kann die Kette nur mit der Notfallaufgabe vorzeitig beendet werden.</string>
 </resources>

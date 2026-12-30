@@ -259,4 +259,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Khóa chống hủy đang bật — dùng nút bật/tắt để tắt.</string>
     <string name="non_stop_mode">Chế độ liên tục</string>
     <string name="non_stop_mode_description">Giữ màn hình báo thức hiển thị trong lúc báo lại và giữa các báo thức nối tiếp, để các cài đặt đặc biệt tiếp tục hoạt động trong khi chờ.</string>
+    <string name="early_chain_dismissal">Dừng sớm</string>
+    <string name="early_chain_dismissal_description">Cho phép quét mã của báo thức tiếp theo trong chuỗi trước khi báo thức reo. Khi tắt tùy chọn này, chỉ nhiệm vụ khẩn cấp mới có thể kết thúc chuỗi sớm.</string>
 </resources>

@@ -269,4 +269,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Annuleringsslot actief — gebruik de schakelaar om het uit te schakelen.</string>
     <string name="non_stop_mode">Non-stopmodus</string>
     <string name="non_stop_mode_description">Houd het alarmscherm open tijdens het sluimeren en tussen opeenvolgende alarmen, zodat speciale instellingen actief blijven terwijl je wacht.</string>
+    <string name="early_chain_dismissal">Vroegtijdig stoppen</string>
+    <string name="early_chain_dismissal_description">Sta toe dat je de code van het volgende alarm in de reeks scant voordat het afgaat. Als dit uitstaat, kan alleen de noodtaak de reeks voortijdig beëindigen.</string>
 </resources>

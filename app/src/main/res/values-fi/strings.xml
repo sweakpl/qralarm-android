@@ -269,4 +269,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Peruutuslukko käytössä – poista käytöstä kytkinpainikkeella</string>
     <string name="non_stop_mode">Keskeytymätön tila</string>
     <string name="non_stop_mode_description">Pidä herätysnäyttö näkyvissä torkun aikana ja ketjutettujen herätysten välillä, jotta erikoisasetukset toimivat odottaessasi.</string>
+    <string name="early_chain_dismissal">Ennenaikainen lopetus</string>
+    <string name="early_chain_dismissal_description">Salli ketjun seuraavan herätyksen koodin skannaaminen ennen kuin se soi. Kun tämä ei ole käytössä, vain hätätehtävä voi päättää ketjun ennenaikaisesti.</string>
 </resources>

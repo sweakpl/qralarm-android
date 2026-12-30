@@ -289,4 +289,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Блокування скасування активне — вимкніть його перемикачем</string>
     <string name="non_stop_mode">Безперервний режим</string>
     <string name="non_stop_mode_description">Залишайте екран будильника відкритим під час відкладання та між послідовними будильниками, щоб спеціальні налаштування працювали, поки ви чекаєте.</string>
+    <string name="early_chain_dismissal">Дострокове вимкнення</string>
+    <string name="early_chain_dismissal_description">Дозволити сканувати код наступного будильника в ланцюжку до того, як він задзвонить. Якщо вимкнено, лише екстрене завдання може достроково завершити ланцюжок.</string>
 </resources>

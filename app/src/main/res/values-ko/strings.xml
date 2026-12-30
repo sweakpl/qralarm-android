@@ -259,4 +259,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">취소 잠금 활성화됨 — 토글 버튼을 눌러 해제하세요.</string>
     <string name="non_stop_mode">중단 없는 모드</string>
     <string name="non_stop_mode_description">스누즈 중이거나 연속 알람 사이에도 알람 화면을 계속 표시해 대기 중에도 특수 설정이 작동하도록 합니다.</string>
+    <string name="early_chain_dismissal">조기 종료</string>
+    <string name="early_chain_dismissal_description">다음 알람이 울리기 전에 코드를 스캔할 수 있도록 허용합니다. 이 옵션을 끄면 비상 작업만 알람 연속 실행을 조기에 종료할 수 있습니다.</string>
 </resources>
