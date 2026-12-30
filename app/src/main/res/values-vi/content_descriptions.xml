@@ -41,4 +41,5 @@
     <string name="content_description_checked_circle_icon">Biểu tượng hình tròn đã chọn</string>
     <string name="content_description_unchecked_circle_icon">Biểu tượng hình tròn chưa chọn</string>
     <string name="content_description_qralarm_pro_image">Hình biểu tượng ứng dụng QRAlarm PRO</string>
+    <string name="content_description_vibration_icon">Biểu tượng rung</string>
 </resources>

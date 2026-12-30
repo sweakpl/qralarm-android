@@ -41,4 +41,5 @@
     <string name="content_description_export_backup_icon">Back-up exporteren (bestandsdownload) pictogram</string>
     <string name="content_description_import_backup_icon">Back-up importeren (bestandsupload) pictogram</string>
     <string name="content_description_warning_icon">Waarschuwing driehoek pictogram</string>
+    <string name="content_description_vibration_icon">Trillingspictogram</string>
 </resources>

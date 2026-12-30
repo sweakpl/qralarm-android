@@ -41,4 +41,5 @@
     <string name="content_description_export_backup_icon">Icona esporta backup (scaricamento file)</string>
     <string name="content_description_warning_icon">Icona triangolo di avviso</string>
     <string name="content_description_import_backup_icon">Icona importa backup (caricamento file)</string>
+    <string name="content_description_vibration_icon">Icona della vibrazione</string>
 </resources>

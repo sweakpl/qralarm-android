@@ -41,4 +41,5 @@
     <string name="content_description_import_backup_icon">أيقونة استيراد النسخة الاحتياطية (تحميل ملف)</string>
     <string name="content_description_warning_icon">أيقونة مثلث التحذير</string>
     <string name="content_description_five_stars_image">صورة خمس نجوم ذهبية</string>
+    <string name="content_description_vibration_icon">أيقونة الاهتزاز</string>
 </resources>
