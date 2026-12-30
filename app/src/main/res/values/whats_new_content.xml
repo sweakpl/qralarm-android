@@ -4,6 +4,6 @@
     <string name="whats_new_entry_1">Non-stop mode</string>
     <string name="whats_new_entry_1_note_1">The alarm screen stays up during snooze and between chained alarms</string>
     <string name="whats_new_entry_1_note_2">No more cheating while you wait for the next ring</string>
-    <string name="whats_new_entry_2">Improved efficiency of Power-off guard</string>
-    <string name="whats_new_entry_3">Chain alarms up to 60 minutes apart</string>
+    <string name="whats_new_entry_2">Set how strongly each alarm vibrates</string>
+    <string name="whats_new_entry_3">Screens now adapt to tablets, foldables and landscape</string>
 </resources>
