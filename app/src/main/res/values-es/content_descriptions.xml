@@ -41,4 +41,5 @@
     <string name="content_description_export_backup_icon">Icono de exportar copia de seguridad (descargar archivo)</string>
     <string name="content_description_import_backup_icon">Icono de importar copia de seguridad (subir archivo)</string>
     <string name="content_description_warning_icon">Icono de triángulo de advertencia</string>
+    <string name="content_description_vibration_icon">Icono de vibración</string>
 </resources>

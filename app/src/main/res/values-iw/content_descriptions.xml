@@ -41,4 +41,5 @@
     <string name="content_description_import_backup_icon">סמל ייבוא גיבוי (העלאת קובץ)</string>
     <string name="content_description_warning_icon">סמל משולש אזהרה</string>
     <string name="content_description_five_stars_image">תמונה של חמישה כוכבי זהב</string>
+    <string name="content_description_vibration_icon">סמל הרטט</string>
 </resources>

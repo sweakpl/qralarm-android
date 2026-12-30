@@ -41,4 +41,5 @@
     <string name="content_description_export_backup_icon">백업 내보내기(파일 다운로드) 아이콘</string>
     <string name="content_description_import_backup_icon">백업 가져오기(파일 업로드) 아이콘</string>
     <string name="content_description_warning_icon">경고 삼각형 아이콘</string>
+    <string name="content_description_vibration_icon">진동 아이콘</string>
 </resources>

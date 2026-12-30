@@ -41,4 +41,5 @@
     <string name="content_description_checked_circle_icon">Ikon bulatan bertanda</string>
     <string name="content_description_unchecked_circle_icon">Ikon bulatan tidak bertanda</string>
     <string name="content_description_qralarm_pro_image">Imej ikon aplikasi QRAlarm PRO</string>
+    <string name="content_description_vibration_icon">Ikon getaran</string>
 </resources>

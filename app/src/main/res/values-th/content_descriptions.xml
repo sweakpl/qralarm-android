@@ -41,4 +41,5 @@
     <string name="content_description_checked_circle_icon">ไอคอนวงกลมที่มีเครื่องหมายถูก</string>
     <string name="content_description_unchecked_circle_icon">ไอคอนวงกลมที่ยังไม่เลือก</string>
     <string name="content_description_qralarm_pro_image">รูปไอคอนแอป QRAlarm PRO</string>
+    <string name="content_description_vibration_icon">ไอคอนการสั่น</string>
 </resources>

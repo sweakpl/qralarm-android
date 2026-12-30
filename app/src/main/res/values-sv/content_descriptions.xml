@@ -41,4 +41,5 @@
     <string name="content_description_checked_circle_icon">Ikon med markerad cirkel</string>
     <string name="content_description_unchecked_circle_icon">Ikon med omarkerad cirkel</string>
     <string name="content_description_qralarm_pro_image">Bild av QRAlarm PRO-appens ikon</string>
+    <string name="content_description_vibration_icon">Vibrationsikon</string>
 </resources>
