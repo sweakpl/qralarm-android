@@ -1,0 +1,2 @@
+* Set how strongly each alarm vibrates,
+* Screens now adapt to tablets, foldables and landscape.

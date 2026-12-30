@@ -1,2 +1,0 @@
-* Non-stop mode feature communication,
-* Performance improvements.
