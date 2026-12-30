@@ -259,4 +259,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">ล็อกการยกเลิกเปิดอยู่ — ใช้ปุ่มสลับเพื่อปิด</string>
     <string name="non_stop_mode">โหมดต่อเนื่อง</string>
     <string name="non_stop_mode_description">คงหน้าจอการปลุกไว้ระหว่างเลื่อนปลุกและระหว่างการปลุกที่ตั้งต่อเนื่อง เพื่อให้การตั้งค่าพิเศษยังทำงานระหว่างรอ</string>
+    <string name="early_chain_dismissal">หยุดก่อนเวลา</string>
+    <string name="early_chain_dismissal_description">อนุญาตให้สแกนโค้ดของการปลุกถัดไปในชุดก่อนที่การปลุกนั้นจะดัง หากปิดตัวเลือกนี้ จะมีเพียงภารกิจฉุกเฉินเท่านั้นที่หยุดชุดการปลุกก่อนเวลาได้</string>
 </resources>

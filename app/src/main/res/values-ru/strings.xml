@@ -289,4 +289,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Блокировка отмены активна — отключите её переключателем.</string>
     <string name="non_stop_mode">Непрерывный режим</string>
     <string name="non_stop_mode_description">Экран будильника остаётся открытым, пока будильник отложен и между последовательными будильниками, чтобы специальные настройки продолжали работать, пока вы ждёте.</string>
+    <string name="early_chain_dismissal">Досрочная остановка</string>
+    <string name="early_chain_dismissal_description">Разрешить сканировать код следующего будильника в цепочке до его звонка. Если выключено, досрочно завершить цепочку можно только с помощью экстренной задачи.</string>
 </resources>

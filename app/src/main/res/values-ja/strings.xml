@@ -259,4 +259,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">キャンセルロックが有効です。トグルボタンで無効にしてください。</string>
     <string name="non_stop_mode">ノンストップモード</string>
     <string name="non_stop_mode_description">スヌーズ中や連続するアラームの間もアラーム画面を表示したままにし、待機中も特別な設定が機能するようにします。</string>
+    <string name="early_chain_dismissal">早期停止</string>
+    <string name="early_chain_dismissal_description">次のアラームが鳴る前に、連続するアラームのコードをスキャンできるようにします。オフにすると、連続を早く終了できるのは緊急タスクのみです。</string>
 </resources>

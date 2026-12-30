@@ -269,4 +269,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Avbrytningsspärr aktiv – använd växlingsknappen för att inaktivera den</string>
     <string name="non_stop_mode">Oavbrutet läge</string>
     <string name="non_stop_mode_description">Låt alarmskärmen vara öppen när du snoozar och mellan seriekopplade alarm, så fortsätter specialinställningarna att fungera medan du väntar.</string>
+    <string name="early_chain_dismissal">Tidig avstängning</string>
+    <string name="early_chain_dismissal_description">Tillåt skanning av koden för nästa alarm i kedjan innan det ringer. När det här är avstängt kan bara nöduppgiften avsluta kedjan i förtid.</string>
 </resources>

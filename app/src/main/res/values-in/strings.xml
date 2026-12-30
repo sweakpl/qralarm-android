@@ -259,4 +259,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Kunci pembatalan aktif — gunakan tombol sakelar untuk menonaktifkannya</string>
     <string name="non_stop_mode">Mode tanpa henti</string>
     <string name="non_stop_mode_description">Layar alarm tetap terbuka selama alarm ditunda dan di antara alarm berantai, agar setelan khusus tetap berfungsi saat Anda menunggu.</string>
+    <string name="early_chain_dismissal">Penghentian lebih awal</string>
+    <string name="early_chain_dismissal_description">Izinkan pemindaian kode alarm berikutnya dalam rangkaian sebelum alarm berbunyi. Jika dinonaktifkan, hanya tugas darurat yang dapat mengakhiri rangkaian lebih awal.</string>
 </resources>

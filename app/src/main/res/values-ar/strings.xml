@@ -309,4 +309,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">قفل الإلغاء مفعّل — استخدم زر التبديل لتعطيله</string>
     <string name="non_stop_mode">وضع الاستمرار</string>
     <string name="non_stop_mode_description">أبقِ شاشة المنبه مفتوحة أثناء الغفوة وبين المنبهات المتتابعة، لتظل الإعدادات الخاصة فعّالة أثناء الانتظار.</string>
+    <string name="early_chain_dismissal">الإيقاف المبكر</string>
+    <string name="early_chain_dismissal_description">السماح بمسح رمز المنبه التالي في السلسلة قبل أن يرن. عند إيقاف هذا الخيار، لا يمكن إنهاء السلسلة مبكرًا إلا عبر مهمة الطوارئ.</string>
 </resources>

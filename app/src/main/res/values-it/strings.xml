@@ -279,4 +279,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Blocco di annullamento attivo: usa l’interruttore per disattivarlo.</string>
     <string name="non_stop_mode">Modalità continua</string>
     <string name="non_stop_mode_description">Mantieni aperta la schermata della sveglia durante il posticipo e tra sveglie concatenate, così le impostazioni speciali continuano a funzionare mentre aspetti.</string>
+    <string name="early_chain_dismissal">Interruzione anticipata</string>
+    <string name="early_chain_dismissal_description">Consenti di scansionare il codice della sveglia successiva nella sequenza prima che suoni. Se disattivata, solo l’attività di emergenza può terminare la sequenza in anticipo.</string>
 </resources>

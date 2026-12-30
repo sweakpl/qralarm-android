@@ -279,4 +279,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Bloqueo de cancelación activo: usa el interruptor para desactivarlo.</string>
     <string name="non_stop_mode">Modo continuo</string>
     <string name="non_stop_mode_description">Mantiene visible la pantalla de la alarma mientras está pospuesta y entre alarmas encadenadas, para que los ajustes especiales sigan funcionando mientras esperas.</string>
+    <string name="early_chain_dismissal">Detención anticipada</string>
+    <string name="early_chain_dismissal_description">Permite escanear el código de la siguiente alarma de la cadena antes de que suene. Si está desactivado, solo la tarea de emergencia puede finalizar la cadena antes de tiempo.</string>
 </resources>

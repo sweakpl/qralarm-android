@@ -289,4 +289,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">Blokada anulowania aktywna — użyj przełącznika, aby ją wyłączyć</string>
     <string name="non_stop_mode">Tryb ciągły</string>
     <string name="non_stop_mode_description">Ekran alarmu pozostaje otwarty podczas drzemki i między alarmami ustawionymi jeden po drugim, dzięki czemu specjalne ustawienia działają podczas oczekiwania.</string>
+    <string name="early_chain_dismissal">Wcześniejsze wyłączenie alarmu</string>
+    <string name="early_chain_dismissal_description">Umożliw skanowanie kodu kolejnego alarmu w łańcuchu, zanim zacznie dzwonić. Gdy ta opcja jest wyłączona, tylko zadanie awaryjne może wcześniej zakończyć łańcuch.</string>
 </resources>

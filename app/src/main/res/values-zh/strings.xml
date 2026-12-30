@@ -259,4 +259,6 @@
     <string name="cancellation_lock_active_use_toggle_to_disable">取消锁定已启用，请使用开关按钮将其关闭</string>
     <string name="non_stop_mode">持续模式</string>
     <string name="non_stop_mode_description">稍后再响期间及连续闹钟之间保持闹钟界面显示，让特殊设置在等待期间继续生效。</string>
+    <string name="early_chain_dismissal">提前停止</string>
+    <string name="early_chain_dismissal_description">允许在下一个闹钟响铃前扫描其代码。关闭此选项后，只有紧急任务可以提前结束闹钟链。</string>
 </resources>
